@@ -1,5 +1,5 @@
 """Turns card text into effects/auto.arcana. Wording it doesn't recognise completely is left out, never guessed.
-Hand-written files in effects/ always win over this one."""
+Hand-written files in effects/ always win over this one. effects/more.arcana wins part by part, so a card can use both."""
 import glob, json, os, re, sys
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(here, 'tools'))
 from arcana_parser import parse
@@ -302,19 +302,21 @@ def ability(text):
     return None
 
 if __name__ == '__main__':
-    done = set()
+    done, half = set(), {}
+    for s in parse(open(os.path.join(here, 'effects', 'more.arcana'), encoding='utf8').read()): half[s['args'][0][1]] = {m['args'][0][1] for m in s['args'][1][1] if m['name'] in ('ability', 'move')}
     for f in glob.glob(os.path.join(here, 'effects', '*.arcana')):
-        if not f.endswith('auto.arcana'): done |= {s['args'][0][1] for s in parse(open(f, encoding='utf8').read())}
+        if not f.endswith(('auto.arcana', 'more.arcana')): done |= {s['args'][0][1] for s in parse(open(f, encoding='utf8').read())}
     out, full, left = ['// Written by tools/translate_effects.py from the card text. Do not edit: put corrections in another file.'], 0, []
     for cid, c in cards.items():
         if cid in done or c['kind'] != 'pokemon': continue
         parts, miss = [], 0
         for a in c['abilities']:
+            if a['name'] in half.get(cid, ()): continue
             z = ability(a['text']); miss += not z
             if z: parts.append(f'    ability "{a["name"]}", {{\n        {z}\n    }}')
             else: left.append(('ABL', cid, a['text']))
         for a in c['attacks']:
-            if not a['text']: continue
+            if not a['text'] or a['name'] in half.get(cid, ()): continue
             z = attack(a['text'], a['damage'] or ''); miss += not z
             if isinstance(z, tuple): parts.append(f'    move "{a["name"]}", {{ requires {z[1]}; onAttack {{ {z[2]} }} }}')
             elif z: parts.append(f'    move "{a["name"]}", {{ onAttack {{ {z} }} }}')

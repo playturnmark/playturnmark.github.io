@@ -2,7 +2,7 @@
 Non-commercial fan deck tester for Pokémon TCG Pocket.
 
 **Done:** deck builder, battle screen, rules engine, computer player, simulator, battle logs, replay links, and top tournament decks.
-**Not built yet:** 95 of the 2,573 cards still need their effect text added, and 2-player games online.
+**Not built yet:** 2-player games online.
 
 Try it: on Windows double-click `START-TURNMARK.bat` (needs Python), or run `npm run site` and open http://localhost:8080
 

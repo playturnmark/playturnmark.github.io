@@ -1,11 +1,11 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
 import { Game, type Mon, type P } from "../src/engine.ts";
 const read = (f: string) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"));
-const db = read("../data/cards.json"), fx = read("../data/effects.json").effects, decks = read("../site/presets.json").decks;
+const db = read("../data/cards.json"), fx = read("../data/effects.json").effects, decks = read("./decks.json").decks;
 const mon = (id: string, en: string[] = [], x: Partial<Mon> = {}): Mon => ({ id, under: [], dmg: 0, en, tool: null, st: [], since: 0, used: {}, fx: [], byAtk: false, ...x });
 /** A game paused on a normal turn, with the board swapped for the one we want to test. */
 function at(turn: number, me: Mon, op: Mon, x: { bench?: Mon[]; opBench?: Mon[]; hand?: string[]; deck?: any } = {}) {
-  const d = x.deck ?? decks[0], g = new Game(db, fx, [d, d], "0123456789abcdef0123456789abcdef");
+  const d = x.deck ?? decks[0], g = new Game(db, fx, [d, d], "0123456789abcdef0123456789abcdef"); g.words = null;
   while (g.ask && !(g.ask.kind === "turn" && g.turn === turn)) g.answer(g.ask.opts.find(o => o.k === "ready" || o.k === "end")?.k ?? g.ask.opts[0].k);
   const p = g.who, o = (1 - p) as P, fill = (b: Mon[] = []) => [0, 1, 2].map(i => b[i] ?? null);
   g.side[p].act = me; g.side[p].bench = fill(x.bench); g.side[o].act = op; g.side[o].bench = fill(x.opBench); g.side[p].hand = x.hand ?? []; g.side[p].cur = null;

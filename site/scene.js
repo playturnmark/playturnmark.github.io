@@ -26,8 +26,8 @@ export function scene(host, { face, chip, cardOf, esc, cap }) {
     const c = cardOf(m.id), left = Math.max(0, m.max - m.dmg), at = `${k.p}:${k.w}`, b = k.el.querySelector(".body3");
     if (k.id !== m.id) { k.el.querySelector(".pic").innerHTML = face(m.id, k.w === "active" ? "large" : "small"); k.id = m.id; k.el.classList.toggle("ex", !!c.ex); }
     b.dataset.at = at; b.setAttribute("aria-label", `${c.name}, ${left} of ${m.max} HP`); k.el.classList.toggle("can", o.can.has(at)); k.el.classList.toggle("sel", o.sel === at); k.el.classList.toggle("sleep", m.st.includes("asleep") || m.st.includes("paralyzed"));
-    const sig = [m.id, left, m.max, m.en, m.tool, m.st].join("|"); if (sig === k.sig) return; k.sig = sig;
-    k.el.querySelector(".tag").innerHTML = `<span class="hp"><i style="width:${left / m.max * 100}%"></i><b>${left}</b></span><span class="en">${m.en.map(chip).join("")}${m.tool ? `<i class="e trainer" title="${esc(cardOf(m.tool).name)}">T</i>` : ""}</span>${m.st.length ? `<span class="st">${m.st.map(cap).map(esc).join(" ")}</span>` : ""}`;
+    const sig = [m.id, left, m.max, m.en, m.tool, m.tool2, m.st].join("|"); if (sig === k.sig) return; k.sig = sig;
+    k.el.querySelector(".tag").innerHTML = `<span class="hp"><i style="width:${left / m.max * 100}%"></i><b>${left}</b></span><span class="en">${m.en.map(chip).join("")}${[m.tool, m.tool2].filter(Boolean).map(t => `<i class="e trainer" title="${esc(cardOf(t).name)}">T</i>`).join("")}</span>${m.st.length ? `<span class="st">${m.st.map(cap).map(esc).join(" ")}</span>` : ""}`;
   }
   /** Moves every card to where it now belongs. `o.kos` lists the spots that were just Knocked Out, `o.lag` waits for the attack to land. */
   function update(v, o) {

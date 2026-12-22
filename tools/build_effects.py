@@ -16,11 +16,11 @@ for f in sorted(glob.glob(os.path.join(here, 'effects', '*.arcana'))):
         cid, body = s['args'][0][1], s['args'][1][1]
         c = cards.get(cid)
         if not c: bad.append(f'{cid}: no such playable card'); continue
-        if cid in out: bad.append(f'{cid}: scripted twice')
+        if cid in out and not f.endswith('more.arcana'): bad.append(f'{cid}: scripted twice')
         have = {x['name'] for x in c.get('attacks', []) + c.get('abilities', [])}
         for m in body:
             if m['name'] in ('move', 'ability') and m['args'][0][1] not in have: bad.append(f'{cid}: {c["name"]} has no "{m["args"][0][1]}"')
-        out[cid] = clean(body)
+        out[cid] = out.get(cid, []) + clean(body)
 if bad: sys.exit('\n'.join(bad))
 json.dump({'format': 'turnmark-effects', 'v': 1, 'effects': out}, open(os.path.join(here, 'data', 'effects.json'), 'w'), ensure_ascii=False, indent=1)
 plain = sum(c['kind'] == 'pokemon' and not c['abilities'] and all(not a['text'] for a in c['attacks']) for c in cards.values())

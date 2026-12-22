@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.9.1 (2026-12-22)
+- Mega Rayquaza ex + Dragonair joins the top decks. Limitless counts it as two decks, which had kept it off the list.
+- Splits like that are now one deck, with their plays and wins added together. Miraidon ex + Magnezone, Suicune ex + Blastoise and Mega Eelektross ex + Raikou ex were split too.
+- Togekiss + Mega Kangaskhan ex and Mega Greninja ex + Greninja ex join for the same reason.
+- More decks to try, under the top decks: Hoopa ex + Venomoth, Rayquaza ex + Oricorio, Mega Gardevoir ex + Mega Diancie ex with Peculiar Plaza, and the starter deck. Each says whether it comes from a tournament.
+- The list now holds every deck with 10 or more plays: 32 right now.
+- The daily refresh does the same, and understands Dragon decks that run two Energy types.
+
+## v0.9.0 (2026-12-22)
+- 30 top decks, up from 7, led by the most played: all from Legend of the Silver Ocean tournaments. Lugia ex + Piplup ex is one of them.
+- New Top decks screen: play count, win rate, where each list finished and when. Search by deck or card, sort by most played or best win rate.
+- Play it puts a top deck straight into Play. Edit a copy adds it to your decks.
+- Decks played fewer than 30 times are marked as a small sample.
+- The top decks can refresh daily once a Limitless access key is added. Without one, the saved list stays.
+- Mega Altaria ex + Greninja now runs Psychic Energy only, like the real lists.
+- Alolan Muk also hides Abilities from attacks that do more to a Pokémon with one.
+- Tests check that every top deck is legal and plays to the end.
+
+## v0.8.0 (2026-12-21)
+- Every card in the game now has its effect: the last 95 are done, 2,573 of 2,573.
+- Energy that counts twice (Serperior), Pokémon with two types (both Urshifu), and attacks from earlier Evolutions (Celebi, Memory Light).
+- Two Tools on one Pokémon (Revavroom), and Tools that go back to the hand or deck (Elesa, Hoopa).
+- Flip again choices for Victini and Gholdengo.
+- Supporters and attacks borrowed from the other player's cards (Penny, Smeargle, Mew).
+- Ultra Beasts, Ancient and Future Pokémon are recognized by the cards that need them.
+- Attacks that hit twice (Mega Kangaskhan ex), cost less in some cases (Boltund, Veluza) or get weaker after use (Deoxys).
+- Putting deck cards back in any order (Hiker, Morty), and cards that change hands (Team Rocket's Thieving Machine).
+- Lucky Mittens now counts for Ambipom.
+- The computer player understands the new choices.
+- The battle log lists Energy that changes type or owner, and which Tool came off.
+- Simulate stays quick: rules that neither deck can use are skipped.
+- More tests: what each of the trickiest cards does is checked against its text.
+
 ## v0.7.1 (2026-12-21)
 - Hold any card to see it nearly full screen: in your hand, on the field, in the card list, in a test hand or in a deck list. On a computer, right-click works too.
 - Pinch, scroll or double-tap to zoom in up to 5 times, then drag to move around. Tap outside the card to close.

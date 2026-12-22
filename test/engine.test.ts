@@ -1,13 +1,13 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
 import { Game, type P } from "../src/engine.ts"; import { botPick } from "../src/bot.ts"; import { Rng } from "../src/rng.ts"; import { boardAt, toBattleLog, type Replay } from "../src/replay.ts"; import { checkDeck } from "../src/deck.ts";
 const read = (f: string) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"));
-const db = read("../data/cards.json"), fx = read("../data/effects.json").effects, decks = read("../site/presets.json").decks;
+const db = read("../data/cards.json"), fx = read("../data/effects.json").effects, decks = read("./decks.json").decks;
 const seed = (i: number) => (i * 2654435761 >>> 0).toString(16).padStart(8, "0").repeat(4);
 function check(g: Game) {
   const b = boardAt(g.events, 999);
   for (const p of [0, 1] as P[]) {
     const s = g.side[p], v = b.sides[p], mons = g.inPlay(p).map(x => x[1]);
-    const n = s.deck.length + s.hand.length + s.discard.length + mons.reduce((k, m) => k + 1 + m.under.length + (m.tool ? 1 : 0), 0) + (g.stadium?.p === p ? 1 : 0);
+    const n = s.deck.length + s.hand.length + s.discard.length + mons.reduce((k, m) => k + 1 + m.under.length + (m.tool ? 1 : 0) + (m.tool2 ? 1 : 0), 0) + (g.stadium?.p === p ? 1 : 0);
     assert.equal(n, 20, "cards lost or copied"); assert.ok(s.hand.length <= 20);
     assert.deepEqual([...v.hand].sort(), [...s.hand].sort()); assert.deepEqual([...v.discard].sort(), [...s.discard].sort()); assert.equal(v.points, s.pts);
     [s.act, ...s.bench].forEach((m, i) => { const w = i ? v.bench[i - 1] : v.active; if (!m || !w) return assert.equal(!!m, !!w); assert.deepEqual([w.card, w.damage, w.hp, [...w.energy].sort(), w.tool ?? null, w.status], [m.id, m.dmg, g.maxHp(m), [...m.en].sort(), m.tool, m.st]); });

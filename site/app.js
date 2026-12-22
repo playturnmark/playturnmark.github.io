@@ -132,16 +132,30 @@ function take(raw) {
 }
 const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); if (v === "hand" && !hand) newHand(); if (v === "play") play?.fill(); else play?.quiet(); };
 
+// ---------- top decks
+const day = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+const when = `${presets.decks.filter(d => d.played).length} most played decks from ${db.sets.find(s => s.id === presets.set)?.name ?? presets.set} tournaments on Limitless TCG, as of ${day(presets.updated)}.`;
+/** The one or two Pokémon a deck is named after. */
+const stars = d => d.name.split(" + ").map(n => d.cards.find(([p]) => cardOf(p).name === n)?.[0]).filter(Boolean);
+function topDecks() {
+  const q = $("t-q").value.trim().toLowerCase(), by = $("t-sort").value, few = d => d.played < 30;
+  const l = presets.decks.map((d, i) => ({ d, i })).filter(({ d }) => !q || d.name.toLowerCase().includes(q) || d.cards.some(([p]) => cardOf(p).name.toLowerCase().includes(q))).sort((a, b) => by === "win" ? (b.d.win ?? -1) - (a.d.win ?? -1) : 0);
+  $("t-when").textContent = `The ${when}`; $("t-list").innerHTML = l.map(({ d, i }, n) => `${!d.played && l[n - 1]?.d.played !== undefined || !d.played && !n ? `<h3 class="tmore">More decks to try</h3>` : ""}<div class="tdeck"><b>${d.played ? i + 1 : ""}</b><div class="tpics">${stars(d).map(p => `<button class="open" data-look="${p}" aria-label="${esc(cardOf(p).name)}">${face(p)}</button>`).join("")}</div><div><h3>${esc(d.name)} ${d.energy.map(chip).join("")}</h3><p>${d.played ? `<b>${d.win.toFixed(1)}%</b> wins · played ${d.played} times${few(d) ? ` <span class="soft few">(small sample)</span>` : ""}` : esc(d.note ?? "")}</p><p class="soft">${d.date ? `This list: ${esc(d.source)}, ${day(d.date)}` : ""}</p></div><div class="row"><button data-tadd="${i}">Edit a copy</button><button class="go" data-tplay="${i}">Play it</button></div></div>`).join("") || `<p>No top deck matches that. Try a Pokémon's name.</p>`;
+}
+$("t-q").oninput = topDecks; $("t-sort").onchange = topDecks; $("t-x").onclick = () => $("top").close(); $("p-when").textContent = `These are the ${when}`;
+const addTop = i => { const { name, energy, cards } = structuredClone(presets.decks[i]); change(() => { store.decks.push({ name, energy, cards }); store.at = store.decks.length - 1; }); say(`${name} added to your decks. List: ${presets.decks[i].source}.`); };
+
 // ---------- events
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.add) add(d.add, 1); else if (d.less) add(d.less, -1); else if (d.open) (look && e.target.closest("#play,#drawn") ? look : detail)(d.open); else if (d.v) view(d.v);
+  if ("top" in d) { topDecks(); $("top").showModal(); } else if (d.look) look(d.look); else if (d.tadd) { $("top").close(); addTop(+d.tadd); view("deck"); } else if (d.tplay) { $("top").close(); view("play"); play.pick(+d.tplay); }
+  else if (d.add) add(d.add, 1); else if (d.less) add(d.less, -1); else if (d.open) (look && e.target.closest("#play,#drawn") ? look : detail)(d.open); else if (d.v) view(d.v);
   else if (d.e) { const on = deck().energy.includes(d.e); if (!on && deck().energy.length === 3) return say("A deck can use up to 3 Energy types."); change(() => { deck().energy = on ? deck().energy.filter(x => x !== d.e) : [...deck().energy, d.e]; }); }
 });
 let wait; $("q").oninput = () => { clearTimeout(wait); wait = setTimeout(search, 120); };
 for (const f of ["kind", "type", "set", "sort", "art"]) $("f-" + f).onchange = search;
 $("more").onclick = more; $("d-x").onclick = () => $("dlg").close(); $("i-x").onclick = () => $("imp").close();
-$("pick").onchange = e => { const v = e.target.value; if (v[0] === "m") { const { name, energy, cards } = structuredClone(presets.decks[+v.slice(1)]); change(() => { store.decks.push({ name, energy, cards }); store.at = store.decks.length - 1; }); return say(`${name} added to your decks. ${presets.decks[+v.slice(1)].source}.`); } store.at = +e.target.value; save(); drawDeck(); };
+$("pick").onchange = e => { const v = e.target.value; if (v[0] === "m") return addTop(+v.slice(1)); store.at = +e.target.value; save(); drawDeck(); };
 $("name").onchange = e => change(() => { deck().name = e.target.value.trim() || "Untitled deck"; });
 $("new").onclick = () => { change(() => { store.decks.push({ name: "New deck", energy: [], cards: [] }); store.at = store.decks.length - 1; }); say("New deck started."); };
 $("copy").onclick = () => change(() => { const d = structuredClone(deck()); d.name += " copy"; store.decks.push(d); store.at = store.decks.length - 1; });

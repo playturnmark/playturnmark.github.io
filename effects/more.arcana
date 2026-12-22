@@ -1,0 +1,96 @@
+// The last cards: effects that needed their own rule. A card here can share the job with auto.arcana, which fills in its other attacks.
+effect "A1a-006", { ability "Jungle Totem", { doubleEnergy "Grass" } }   // Serperior
+effect "A1a-019", { ability "Wash Out", { oncePerTurn; often; requires activeIsType("Water") && countInPlayWhere(!isActive && typeIs("Water") && hasEnergy("Water") >= 1) >= 1; onActivate { moveEnergy energyType: "Water", where: typeIs("Water") } } }   // Vaporeon
+effect "A1a-046", { ability "Primeval Law", { noActiveEvolve } }   // Aerodactyl ex
+effect "A2-072", { ability "Shadow Void", { oncePerTurn; often; requires countInPlayWhere(damaged && !isSelf) >= 1; onActivate { moveDamage 999, where: !isSelf } } }   // Dusknoir
+effect "A2-123", { ability "Reckless Shearing", { oncePerTurn; requires handSize >= 1 && deckSize >= 1; onActivate { discardHand 1; draw 1 } } }   // Garchomp
+effect "A2-129", { move "Buggy Beam", { onAttack { damage 80; rerollZone } } }   // Porygon-Z
+effect "A2a-034", { ability "CHECK", { oncePerTurn; onActivate { peekEither } } }   // Unown
+effect "A3-084", { move "Energy Arrow", { onAttack { damagePerEnergy 20 } } }   // Tapu Lele
+effect "A3a-062", { ability "Ultra Thrusters", { oncePerTurn; requires activeWhere(isUltraBeast) && countInPlayWhere(!isActive && isUltraBeast) >= 1; onActivate { switchSelf where: isUltraBeast } } }   // Celesteela
+effect "A3a-063", { requires oppPoints == 0; onPlay { guardTurn 20, where: isUltraBeast } }   // Beast Wall
+effect "A3a-065", { when KNOCKED_OUT, { if selfIsActive && selfIsType("Lightning") { scatterOut 2, energyType: "Lightning" } } }   // Electrical Cord
+effect "A3a-066", { boostSelf 10 * myPoints, where: isUltraBeast }   // Beastite
+effect "A3a-068", { onPlay { revealOppDeck where: isSupporter } }   // Looker
+effect "A3a-069", { requires oppPoints >= 1 && countInPlayWhere(isUltraBeast) >= 1 && energyInDiscard() >= 1; onPlay { pickMine where: isUltraBeast; fromDiscard 2, to: PICKED } }   // Lusamine
+effect "A3b-066", { requires countInPlayWhere(evolvesFrom("Eevee")) >= 1; onPlay { choice "Attacks do +10 damage|Heal 20 damage from each"; if pick == 0 { turnBoost 10, where: evolvesFrom("Eevee") }; if pick == 1 { healEach 20, where: evolvesFrom("Eevee") } } }   // Eevee Bag
+effect "A3b-069", { requires oppInDeck(isSupporter && !nameIs("Penny")) >= 1; onPlay { useSupporter from: OPP_DECK, except: "Penny" } }   // Penny
+effect "A4-023", { ability "En-fruits-iastic", { costLessGrass 1, cond: selfHasTool } }   // Cherubi
+effect "A4-034", { move "Phoenix Turbo", { onAttack { damage 80; attachPick 1, energyType: "Fire", to: BENCH, where: isBasic; attachPick 1, energyType: "Water", to: BENCH, where: isBasic; attachPick 1, energyType: "Lightning", to: BENCH, where: isBasic } } }   // Ho-Oh ex
+effect "A4-045", { move "Wild Swing", { onAttack { discardMons 3, where: typeIs("Water"); damage 20 + 40 * paid } } }   // Gyarados
+effect "A4-084", { ability "GUARD", { takeLessTeam 10, cond: countInPlayWhere(nameIs("Unown") && !abilityNamed("GUARD")) >= 1 } }   // Unown
+effect "A4-085", { ability "POWER", { boostDamage 10, where: countInPlayWhere(nameIs("Unown") && !abilityNamed("POWER")) >= 1 } }   // Unown
+effect "A4-148", { move "Splatter Coating", { onAttack { damage 50; recolorOpp } } }   // Smeargle
+effect "A4-155", { rescue 1 }   // Rescue Scarf
+effect "A4-161", { requires countInPlayWhere(typeIs("Fighting")) >= 1 && deckSize >= 1; onPlay { arrange countInPlayWhere(typeIs("Fighting")) } }   // Hiker
+effect "A4a-018", { move "Litter", { onAttack { discardHand 2, upTo: 1, where: isTool; damage 50 * paid } } }   // Slowking
+effect "A4a-031", { move "Defiant Spark", { altCost "Lightning", cond: selfDamage > 0; onAttack { damage 70 } } }   // Boltund
+effect "A4a-041", { move "Cliff Crumbler", { onAttack { millSelf 1, where: isPokemon && typeIs("Fighting"); damage 40 + 60 * milled } } }   // Dugtrio
+effect "A4a-068", { recall 1 }   // Memory Light
+effect "A4a-071", { requires countInPlayWhere(typeIs("Psychic")) >= 1; onPlay { arrange countInPlayWhere(typeIs("Psychic")), from: OPP } }   // Morty
+effect "B1-007", { move "Select Powder", { onAttack { damage 60; choice "Poisoned|Confused"; if pick == 0 { applyStatus POISONED }; if pick == 1 { applyStatus CONFUSED } } } }   // Dustox
+effect "B1-081", { ability "Electromagnetic Wall", { zoneShock 20 } }   // Jolteon ex
+effect "B1-114", { move "Stellar Cradle", { onAttack { damage 70; addEffect DROWSY, on: OPP_ACTIVE, turns: 1 } } }   // Gothitelle
+effect "B1-120", { ability "Dismantling Keys", { oncePerTurn; requires !selfIsActive && oppHasTool; onActivate { discardOppTools; discardMon from: SELF } } }   // Klefki
+effect "B1-124", { move "Quick Straight", { onAttack { pure 3; damage 50 } } }   // Hitmonchan ex
+effect "B1-134", { move "Wild Spin", { onAttack { damageEach 20 + primed(), from: OPP_ANY; addEffect PRIMED, on: SELF, turns: 2, n: 20 } } }   // Archeops
+effect "B1-150", { move "Ominous Claw", { onAttack { flip 1; damage 50; if h == 1 { oppHandDiscard 1, where: isSupporter } } } }   // Absol
+effect "B1-186", { move "Excited Tail", { onAttack { flip ifElse(selfToolIs("Lucky Mittens"), 4, 2); damage 30 * h } } }   // Ambipom
+effect "B1-213", { onPlay { prank } }   // Prank Spinner
+effect "B1-222", { onPlay { saveTurn where: nameIs("Hariyama") || nameIs("Crabominable") } }   // Hala
+effect "B1-223", { requires inDeck(isPokemon) >= 1; onPlay { takeRandom 2, where: isPokemon; handToDeck got, where: isPokemon } }   // May
+effect "P-B-049", { ability "Victory Star", { flipAgainFire } }   // Victini
+effect "P-B-060", { move "Dark Vengeance", { onAttack { damage 40 + ifElse(koLastTurnWhere(typeIs("Darkness")), 80, 0) } } }   // Zarude
+effect "P-B-070", { move "Jeweled Gift", { onAttack { pickMine from: BENCH; attachPicked 1, energyType: "random" } } }   // Sableye
+effect "P-B-079", { ability "Time Recall", { recallTeam 1 } }   // Celebi
+effect "P-B-085", { move "Crackling Snap", { onAttack { millSelf 1, where: isItem; damage 30 + 20 * milled } } }   // Pachirisu
+effect "P-B-096", { ability "Coordinated Unit", { boostSelf 20, cond: countInPlayWhere(nameIs("Falinks")) >= 2; takeLess 20, cond: countInPlayWhere(nameIs("Falinks")) >= 2 } }   // Falinks
+effect "P-B-100", { move "Energy Blender", { onAttack { damage 50; blendEnergy } } }   // Delcatty
+effect "B1a-067", { requires turnsPlayed > 2 && countInPlayWhere(typeIs("Grass") && !isNew) >= 1; onPlay { pickMine where: typeIs("Grass") && !isNew; evolveRandom to: PICKED, where: typeIs("Grass") } }   // Quick-Grow Extract
+effect "B2-075", { ability "Refreshing Tea", { optional; when EVOLVED, { oppNewHand 3 - oppPoints } } }   // Polteageist
+effect "B2-097", { ability "Power of Alchemy", { muteBasics } }   // Alolan Muk
+effect "B2-104", { move "Whiny Voice", { onAttack { flip 1; if h == 1 { oppRandomToDeck 1 } } } }   // Purrloin
+effect "B2-117", { move "Snapping Trap", { onAttack { damage 40; addEffect TRAP, on: SELF, turns: 1, n: 40 } } }   // Galarian Stunfisk
+effect "B2-127", { move "Double-Punching Family", { onAttack { damage 80; secondStrike 40 } } }   // Mega Kangaskhan ex
+effect "B2-130", { ability "Portrait", { oncePerTurn; requires selfIsActive && oppInHand(isSupporter) >= 1; onActivate { useSupporter from: OPP_HAND } } }   // Smeargle
+effect "B2a-018", { ability "Passionate Voice", { oncePerTurn; requires energyOnSelf("Fire") >= 1; onActivate { discardEnergy 1, energyType: "Fire"; turnBoost 50, type: "Fire" } } }   // Skeledirge
+effect "B2a-031", { move "Shedding Spiral", { altCost "Water", cond: deckSize == 0; onAttack { damage 90 } } }   // Veluza
+effect "B2b-016", { move "Laundry-Go-Round", { onAttack { flip 3; damage 90; damageEach 20 * h, from: OPP_BENCH } } }   // Mega Slowbro ex
+effect "B2b-030", { move "Miraculous Memory", { onAttack { copyAttack from: OPP_CARDS } } }   // Mew
+effect "B2b-046", { move "Enormous Explosion", { onAttack { damage 100; damageSelf 100; damageEach 50, from: OPP_BENCH; damageEach 50, from: MY_BENCH } } }   // Forretress
+effect "B2b-067", { onPlay { bounty where: nameIs("Haxorus") } }   // Iris
+effect "B3-022", { move "Eruption", { onAttack { flip 3; discardEnergy h, energyType: "Fire"; damage 60 + 30 * lost } } }   // Camerupt
+effect "B3-045", { move "Reflect Energy", { onAttack { damage 70; moveToBench 2, random: 1 } } }   // Regice
+effect "B3-051", { ability "Double Type", { alsoType "Fighting"; alsoType "Water" } }   // Rapid Strike Urshifu
+effect "B3-073", { ability "Accept Pain", { oncePerTurn; requires !selfIsActive && activeWhere(damaged); onActivate { moveDamage 30, fromActive: 1 } } }   // Brambleghast
+effect "B3-113", { ability "Double Type", { alsoType "Fighting"; alsoType "Darkness" } }   // Single Strike Urshifu
+effect "B3-155", { doubleWeakness }   // Bounded Field
+effect "B3a-027", { ability "Future System", { costLessTeam 1, where: isFuture } }   // Iron Valiant
+effect "B3a-036", { ability "Legendary Drive", { optional; when PLAYED_FROM_HAND, { switchSelfIn; moveAllEnergyToSelf } } }   // Koraidon ex
+effect "B3a-069", { hpBonus 40, where: isAncient }   // Ancient Booster Energy Capsule
+effect "B3a-072", { requires countInPlayWhere(isAncient) >= 1 && energyInDiscard() >= 1; onPlay { attachMixed 3, where: isAncient } }   // Professor Sada
+effect "B3b-001", { ability "Quick Growth", { when OPP_TURN_END, { if selfIsActive { evolveRandom } } } }   // Caterpie
+effect "B3b-037", { move "Amnesia", { onAttack { damage 60; muteAttack } } }   // Quagsire
+effect "B3b-066", { requires anyTools; onPlay { returnTools } }   // Elesa
+effect "B4-011", { move "Chase Order", { onAttack { discardMons 1, where: isBasic && typeIs("Grass"); damage 70 + 70 * paid } } }   // Vespiquen ex
+effect "B4-044", { ability "Stance", { optional; when EVOLVED, { addEffect IMMUNE, on: SELF, turns: 1 } } }   // Samurott
+effect "B4-077", { move "Mischievous Ring", { onAttack { stowOppTools each: 1; damage 20 } } }   // Hoopa
+effect "B4-115", { ability "Dual Customization", { twoTools } }   // Revavroom
+effect "B4-117", { ability "Dragon's Blessing", { oncePerTurn; requires !selfIsActive && activeIsType("Dragon") && energyInDiscard() >= 1; onActivate { fromDiscard 1, pick: 1, to: ACTIVE } } }   // Dragonair
+effect "B4-120", { move "Mega Burst", { onAttack { discardEnergy ALL, energyType: "Fire"; discardEnergy ALL, energyType: "Lightning"; damage 50 * lost } } }   // Mega Rayquaza ex
+effect "B4-130", { ability "Treasure Collecting", { optional; when EVOLVED, { takeTop 4, where: isItem } } }   // Raticate
+effect "B4-150", { requires activeWhere(hasMove("Psychic")) && countOppWhere(!isActive && hasAnyEnergy) >= 1; onPlay { oppPushEnergy } }   // Psychic
+effect "B4-151", { onPlay { extraMeteor 1 } }   // Drayden
+effect "B4a-051", { ability "Luxury Coin", { flipAgainTrainer } }   // Gholdengo
+effect "B4a-059", { ability "Thieving Incisors", { optional; when EVOLVED, { stealEnergy } } }   // Team Rocket's Raticate ex
+effect "B4a-062", { ability "Spy Ops", { oncePerTurn; requires oppHandSize >= 1; onActivate { peekOppHand } } }   // Team Rocket's Kecleon
+effect "B4a-067", { requires oppInDiscard(isItem && !nameIs("Team Rocket's Thieving Machine")) >= 1; onPlay { fromOppPile where: isItem && !nameIs("Team Rocket's Thieving Machine") } }   // Team Rocket's Thieving Machine
+effect "B4a-071", { requires oppHandSize >= 1; onPlay { oppBenchFromHand } }   // Team Rocket's Boss
+effect "C1-008", { move "Honey Rush", { onAttack { damage 50 * inHand(nameIs("Sweet Honey")) } } }   // Vespiquen
+effect "C1-015", { ability "Honey Gather", { oncePerTurn; requires handSize < 10; onActivate { conjure "C1-119" } } }   // Ribombee
+effect "C1-023", { ability "Jumping Coach", { jumpCoach 3 } }   // Raboot
+effect "C1-051", { move "Soothing Lullaby", { onAttack { damage 30; applyStatus ASLEEP; if oppIs("Asleep") { addEffect DEEP_SLEEP, on: OPP_ACTIVE, turns: 99 } } } }   // Jigglypuff
+effect "C1-062", { move "Psycho Boost", { onAttack { damage 100; addEffect PLUS, on: SELF, turns: 2, n: 0 - 50, s: "Psycho Boost" } } }   // Deoxys
+effect "C1-066", { move "Wings of the Moone", { onAttack { damage 110; spreadEnergy } } }   // Lunala
+effect "C2-049", { move "Poltergeist", { onAttack { revealHand; damage 40 * oppInHand(isTrainer) } } }   // Polteageist
+effect "C2-084", { when OPP_TURN_END, { discardTool }; when DAMAGED, { if selfIsActive && took >= 120 { damageAttacker 80 } } }   // Giant Bomb
