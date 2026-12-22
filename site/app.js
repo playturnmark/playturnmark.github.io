@@ -31,16 +31,16 @@ function picture(p, q, s = 0) {
   while (s < db.images.length && miss[s + setOf(p)] >= 2) s++;
   const src = db.images[s]; if (!src || !pictures) return "";
   const u = x => x.replaceAll("{set}", setOf(p)).replaceAll("{n}", p.slice(p.lastIndexOf("-") + 1));
-  return `<img data-p="${p}" data-q="${q}" data-s="${s}" src="${u(src[q])}" ${q === "small" ? `srcset="${u(src.small)} ${src.widths[0]}w, ${u(src.large)} ${src.widths[1]}w" sizes="180px"` : ""} alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  return `<img data-p="${p}" data-q="${q}" data-s="${s}" src="${u(src[q])}" ${q === "small" ? `srcset="${u(src.small)} ${src.widths[0]}w, ${u(src.large)} ${src.widths[1]}w" sizes="180px"` : ""} alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer">`;
 }
 function face(p, q = "small") {
   const c = cardOf(p), poke = c.kind === "pokemon";
   const body = poke ? c.abilities.map(a => `<p>${esc(a.name)}</p><q>${rich(a.text)}</q>`).join("") + c.attacks.map(a => `<p><span>${a.cost.map(chip).join(" ")} ${esc(a.name)}</span><span>${esc(a.damage)}</span></p>${a.text ? `<q>${rich(a.text)}</q>` : ""}`).join("") : `<q style="-webkit-line-clamp:12">${rich(c.effect)}</q>`;
-  return `<span class="face ${poke ? c.type : "trainer"}"><b><span>${esc(c.name)}</span>${poke ? `<span>${c.hp}</span>` : ""}</b><div>${body}</div><small>${poke ? STAGE[c.stage] : cap(c.trainer)} · ${p}</small></span>${picture(p, q)}`;
+  return `<span data-f="${p}" class="face ${poke ? c.type : "trainer"}"><b><span>${esc(c.name)}</span>${poke ? `<span>${c.hp}</span>` : ""}</b><div>${body}</div><small>${poke ? STAGE[c.stage] : cap(c.trainer)} · ${p}</small></span>${picture(p, q)}`;
 }
 
 // ---------- decks
-let play = null; const presets = await fetch("presets.json").then(r => r.json());
+let play = null, look = null; const presets = await fetch("presets.json").then(r => r.json());
 const KEY = "turnmark.v1", SAMPLE = { name:"Lightning sample", energy:["lightning"], cards:[["A1-096",2],["A1-104",2],["A1-105",2],["A1-106",2],["P-A-007",2],["P-A-005",2],["A1-223",2],["A1-225",2],["P-A-001",2],["P-A-002",2]] };
 const okDeck = d => d && typeof d.name === "string" && Array.isArray(d.energy) && Array.isArray(d.cards);
 let store = { decks: [SAMPLE], at: 0 }, past = [];
@@ -135,7 +135,7 @@ const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav 
 // ---------- events
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.add) add(d.add, 1); else if (d.less) add(d.less, -1); else if (d.open) detail(d.open); else if (d.v) view(d.v);
+  if (d.add) add(d.add, 1); else if (d.less) add(d.less, -1); else if (d.open) (look && e.target.closest("#play,#drawn") ? look : detail)(d.open); else if (d.v) view(d.v);
   else if (d.e) { const on = deck().energy.includes(d.e); if (!on && deck().energy.length === 3) return say("A deck can use up to 3 Energy types."); change(() => { deck().energy = on ? deck().energy.filter(x => x !== d.e) : [...deck().energy, d.e]; }); }
 });
 let wait; $("q").oninput = () => { clearTimeout(wait); wait = setTimeout(search, 120); };
@@ -153,6 +153,7 @@ $("i-go").onclick = () => { try { take($("i-text").value); $("imp").close(); vie
 $("h-new").onclick = newHand; $("h-draw").onclick = () => { if (pile.length) { hand.push(pile.shift()); drawHand(); } };
 
 view("cards"); drawDeck(); search();
-play = await (await import("./play.js")).start({ db, esc, chip, cap, face, picture, cardOf, detail, myDecks: () => store.decks, presets, copy, view });
+look = (await import("./zoom.js")).zoomer({ face, esc, cardOf, detail });
+play = await (await import("./play.js")).start({ db, esc, chip, cap, face, picture, cardOf, look, myDecks: () => store.decks, presets, copy, view });
 function fromLink() { const g = /^#g-([\w.-]+)(?:~(\d+))?$/.exec(location.hash); if (g) { view("play"); play.open(g[1], g[2] === undefined ? null : +g[2]); history.replaceState(null, "", location.pathname); return; } if (/^#d-/.test(location.hash)) { try { take(location.hash); view("deck"); say("Shared deck opened and saved to your decks."); } catch { say("That deck link is damaged."); view("deck"); } history.replaceState(null, "", location.pathname); } }
 fromLink(); addEventListener("hashchange", fromLink);

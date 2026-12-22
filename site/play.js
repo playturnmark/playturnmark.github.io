@@ -8,7 +8,7 @@ import { scene } from "./scene.js";
 import { sounds } from "./sound.js";
 import { encodeDeck, decodeDeck, checkDeck } from "./lib/deck.js";
 const $ = id => document.getElementById(id);
-export async function start({ db, esc, chip, cap, face, picture, cardOf, detail, myDecks, presets, copy, view }) {
+export async function start({ db, esc, chip, cap, face, picture, cardOf, look, myDecks, presets, copy, view }) {
   const fx = (await fetch("effects.json").then(r => r.json())).effects;
   let g = null, mode = "solo", decks = [], names = [], marks = new Set(), seen = null, sel = null, timer = 0, paused = false, botRng = null, flash = 0, stop = false;
   const bot = p => mode === "watch" || (mode === "ai" && p === 1);
@@ -111,7 +111,7 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     } else $("p-table").innerHTML = bar(b.sides[1], 1) + row(1, "top") + `<div class="arena"><div class="l">${slot(b.sides[0].act, 0, "active", hits)}</div><div class="mid"><span>Turn</span><b>${seen === null ? g.turn : seen}</b>${b.stadium ? `<button data-open="${b.stadium}">${esc(cardOf(b.stadium).name)}</button>` : ""}</div><div class="r">${slot(b.sides[1].act, 1, "active", hits)}</div></div>` + row(0, "low") + bar(b.sides[0], 0);
     const hand = b.sides[me].hand, show = mode !== "watch" || $("p-hands").checked, use = c => seen === null && g.ask && !bot(g.ask.p) && g.ask.opts.some(o => o.card === c && o.hand !== undefined);
     $("p-hand").innerHTML = show ? hand.filter(c => c !== "?").map(c => `<button class="open ${use(c) ? "can" : ""} ${sel === `hand:${c}` ? "sel" : ""}" ${use(c) ? `data-hand="${c}"` : `data-open="${c}"`} aria-label="${esc(cardOf(c).name)}">${face(c)}</button>`).join("") : "";
-    $("p-handof").textContent = show ? `${names[me]}'s hand` : ""; actions();
+    $("p-handof").textContent = show ? `${names[me]}'s hand. Hold any card to see it up close.` : ""; actions();
     $("p-line").innerHTML = Array.from({ length: T + 1 }, (_, i) => `<button data-turn="${i}" aria-label="Turn ${i}${marks.has(i) ? ", marked" : ""}" aria-pressed="${(seen ?? T) === i}" class="${marks.has(i) ? "mk" : ""}">${i || "Start"}</button>`).join("");
     const on = $("p-line").querySelector("[aria-pressed=true]"); if (on) $("p-line").scrollLeft = on.offsetLeft - $("p-line").clientWidth / 2;
     let html = "", t = 0; const upto = seen ?? 999, rows = []; for (const e of g.events) { if (e.t === "turn") { t++; if (t > upto) break; rows.push(`<h4>Turn ${t}: ${esc(names[e.p - 1])}</h4>`); } const w = words(e); if (w) rows.push(`<p>${w}</p>`); } $("p-log").innerHTML = rows.join(""); $("p-log").scrollTop = 1e6;
@@ -169,12 +169,12 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     if ("back" in d) { seen = null; draw(); return tick(); } if ("from" in d) return fromHere(); if ("clear" in d) { sel = null; return draw(); } if ("again" in d) return begin(mode, newSeed(), decks);
     if ("new" in d) { clearTimeout(timer); $("p-game").hidden = true; $("p-setup").hidden = false; large(false); fxs.clear(); audio(); return fill(); }
     if ("sample" in d) return sample(); if ("energy" in d) { sel = sel === "pool" ? null : "pool"; return draw(); }
-    if ("info" in d) return detail(sel.startsWith("hand:") ? sel.slice(5) : g.mon(+sel[0], sel.slice(2)).id);
+    if ("info" in d) return look(sel.startsWith("hand:") ? sel.slice(5) : g.mon(+sel[0], sel.slice(2)).id);
     if (d.hand) { const os = g.ask.opts.filter(o => o.hand !== undefined && o.card === d.hand); if (g.ask.kind !== "turn" && os.length === 1) return answer(os[0].k); sel = sel === `hand:${d.hand}` ? null : `hand:${d.hand}`; return draw(); }
     if (d.at) { const [p, w] = d.at.split(":"), os = seen === null && g.ask && !bot(g.ask.p) ? g.ask.opts.filter(o => o.at?.join(":") === d.at) : []; const m = seen === null ? g.mon(+p, w) : null;
       if (sel === "pool") { const o = os.find(z => z.do === "energy"); if (o) return answer(o.k); }
       if (sel?.startsWith("hand:")) { const o = os.find(z => z.card === sel.slice(5)); if (o) return answer(o.k); }
-      if (os.length === 1 && g.ask.kind !== "turn") return answer(os[0].k); if (os.length) { sel = sel === d.at ? null : d.at; return draw(); } const s = past(seen ?? 999).sides[p]; return detail(m?.id ?? (w === "active" ? s.act : s.bench[+w[5]]).id); }
+      if (os.length === 1 && g.ask.kind !== "turn") return answer(os[0].k); if (os.length) { sel = sel === d.at ? null : d.at; return draw(); } const s = past(seen ?? 999).sides[p]; return look(m?.id ?? (w === "active" ? s.act : s.bench[+w[5]]).id); }
   });
   $("p-a").onchange = $("p-b").onchange = warn; $("p-sim").onclick = () => { if ($("p-sim").textContent === "Stop") stop = true; else simulate(); };
   $("p-undo").onclick = undo; $("p-pause").onclick = () => { paused = !paused; draw(); tick(); }; $("p-hands").onchange = () => draw();

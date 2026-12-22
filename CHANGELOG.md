@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.1 (2026-12-21)
+- Hold any card to see it nearly full screen: in your hand, on the field, in the card list, in a test hand or in a deck list. On a computer, right-click works too.
+- Pinch, scroll or double-tap to zoom in up to 5 times, then drag to move around. Tap outside the card to close.
+- Previous and Next arrows step through the rest of your hand or the card list.
+- The browser's save image menu no longer appears on cards.
+- See card, and tapping a card that has nothing to do, open the same big view. Card details is one tap away.
+
 ## v0.7.0 (2026-12-21)
 - Card effects: 2,478 of 2,573 cards now do what their text says, up from about 970.
 - Attack and Ability text is turned into scripts by rules. Text the rules don't fully understand is left out and named before a game starts.
