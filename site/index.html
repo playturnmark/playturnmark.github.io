@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turnmark deck builder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free fan-made deck builder for Pokémon TCG Pocket.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f6,#1d0a14);--panel:light-dark(#fff,#2b111f);--ink:light-dark(#2a0a1a,#fbe9ef);--soft:light-dark(#75495c,#d0a5b7);--line:light-dark(#ecd2da,#4c2437);--brand:#5b1538;--mark:#d9f24b;--warn:light-dark(#b3261e,#ffb4a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);padding:0 12px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}
+.go{background:var(--mark);border-color:var(--mark);color:#2a0a1a}
+:focus-visible{outline:3px solid light-dark(#8a1f55,#d9f24b);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;font-stretch:115%;font-weight:800;line-height:1.1}
+[hidden]{display:none!important}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.soft{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--brand);color:#fff;padding:0 16px;display:flex;align-items:center;gap:12px;flex:none}
+header svg{width:26px;height:46px;align-self:flex-start;flex:none}
+header h1{font-size:24px;font-stretch:125%;font-weight:800;margin-right:auto;padding:10px 0}
+nav{display:flex;gap:4px}nav button{white-space:nowrap;background:none;border:0;color:#fff;padding:0 10px;border-radius:0;border-bottom:4px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--mark)}
+@media(max-width:420px){header h1{font-size:19px}nav button{padding:0 7px}}
+</style>
+<header><svg viewBox="0 0 26 46" aria-hidden="true"><path d="M0 0h26v46L13 35 0 46z" fill="#d9f24b"/><path d="M8 9v14l11-7z" fill="#5b1538"/></svg>
+<h1>Turnmark</h1><nav aria-label="Views"><button id="nav-cards" data-v="cards">Cards</button><button id="nav-deck" data-v="deck">Deck <span id="count"></span></button><button id="nav-hand" data-v="hand">Hand</button></nav></header>
+<style>
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}main>section{overflow-y:auto;padding:14px 16px 28px}
+body[data-v=cards] main>:not(#cards),body[data-v=deck] main>:not(#deck),body[data-v=hand] main>:not(#hand){display:none}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}#q{grid-column:1/-1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-top:10px}
+.tile{display:flex;flex-direction:column;gap:6px}.open{all:unset;cursor:pointer;display:block;border-radius:10px;aspect-ratio:600/825;overflow:hidden;position:relative}.open:focus-visible{outline:3px solid var(--mark)}
+.face{--t:#9b8b92;position:absolute;inset:0;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;display:flex;flex-direction:column;font-size:13px;line-height:1.25;overflow:hidden}
+.face>b{background:var(--t);color:var(--tx,#fff);padding:8px;font-size:15px;font-stretch:105%;line-height:1.1;display:flex;justify-content:space-between;gap:6px}
+.face>div{padding:6px 8px;display:grid;gap:5px;align-content:start;overflow:hidden;flex:1}.face small{font-size:13px;color:var(--soft);padding:5px 8px;border-top:1px solid var(--line)}
+.face p{display:flex;justify-content:space-between;gap:4px;font-weight:600}.face q{quotes:none;color:var(--soft);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}.open img.ok{opacity:1}
+.nopics .open{aspect-ratio:auto;min-height:210px;flex:1}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:700}.step button{padding:0;font-size:20px}
+.e{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--t);color:var(--tx,#fff);font-size:13px;font-weight:700;font-style:normal;line-height:1;vertical-align:middle}
+.grass{--t:#2f7d3a}.fire{--t:#c43d17}.water{--t:#1f6fb5}.lightning{--t:#f0c419;--tx:#2a0a1a}.psychic{--t:#8b3fa3}.fighting{--t:#8f4a22}.darkness{--t:#2f3440}.metal{--t:#66737d}.dragon{--t:#8a7413}.colorless{--t:#d9cfd3;--tx:#2a0a1a}.trainer{--t:#5b1538}
+#more{width:100%;margin-top:14px}
+@media(min-width:900px){body[data-v=cards] main{grid-template-columns:minmax(0,1fr) 380px}body[data-v=cards] main>#deck{display:block!important;border-left:1.5px solid var(--line)}}
+</style>
+<main>
+<section id="cards" aria-label="Cards"><div id="filters"><input id="q" type="search" placeholder="Search name, attack or card text" aria-label="Search cards">
+<select id="f-kind" aria-label="Card kind"><option value="">All cards<option value="pokemon">Pokémon<option value="basic">Basic<option value="stage1">Stage 1<option value="stage2">Stage 2<option value="ex">Pokémon ex<option value="mega">Mega ex<option value="supporter">Supporters<option value="item">Items<option value="tool">Tools<option value="stadium">Stadiums<option value="fossil">Fossils</select>
+<select id="f-type" aria-label="Type"><option value="">Any type</select><select id="f-set" aria-label="Set"><option value="">Every set</select>
+<select id="f-sort" aria-label="Sort"><option value="new">Newest first<option value="old">Oldest first<option value="name">Name<option value="hp">Highest HP</select>
+<select id="f-art" aria-label="Versions"><option value="">One of each card<option value="all">Every version</select></div>
+<p class="soft" id="found" role="status">Loading cards…</p><div id="list"></div><button id="more" hidden>Show more</button></section>
+<style>
+#deck{background:var(--panel)}#name{width:100%;font-size:20px;font-weight:800;margin:8px 0}
+#bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0 6px}#bar i{display:block;height:100%;background:light-dark(#8a1f55,#d9f24b)}
+#energy{margin:12px 0}#energy button{display:flex;align-items:center;gap:6px;padding:0 9px}#energy button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#issues{margin:0;padding:0;list-style:none;color:var(--warn);font-weight:600}
+#lines h3{font-size:15px;margin:14px 0 2px;color:var(--soft)}.line{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 24px 44px;align-items:center;gap:6px;border-top:1px solid var(--line);padding:4px 0;text-align:center}
+.line>:nth-child(2){all:unset;cursor:pointer;text-align:left;padding:6px 0;overflow-wrap:anywhere}.line>:nth-child(2):focus-visible{outline:3px solid var(--mark)}.line button{padding:0}
+#share{margin-top:16px}
+</style>
+<section id="deck" aria-label="Your deck"><div class="row"><select id="pick" aria-label="Saved decks" style="flex:1"></select><button id="new">New</button><button id="copy">Copy</button><button id="del">Delete</button></div>
+<input id="name" maxlength="50" aria-label="Deck name"><div id="bar"><i></i></div><p id="sum" class="soft"></p><ul id="issues" role="status"></ul>
+<div id="energy" class="row" role="group" aria-label="Energy Zone types"></div><div id="lines"></div>
+<div id="share" class="row"><button class="go" id="s-link">Copy link</button><button id="s-code">Copy code</button><button id="s-text">Copy as text</button><button id="s-in">Import</button><button id="undo">Undo</button></div><p id="said" class="soft" role="status"></p>
+<p class="soft" style="margin-top:18px">Decks are saved in this browser only. Copy a link or code to keep one safe.</p></section>
+<style>#drawn{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}#odds{display:grid;gap:8px;max-width:640px;margin-top:10px}.odd{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:2px 10px}.odd i{grid-column:1/-1;height:8px;background:linear-gradient(light-dark(#8a1f55,#d9f24b) 0 0) 0/var(--w) 100% no-repeat var(--line);border-radius:4px}</style>
+<section id="hand" aria-label="Test hand"><h2>Opening hand</h2><p class="soft" id="h-note"></p><div class="row" style="margin-top:12px"><button class="go" id="h-new">New hand</button><button id="h-draw">Draw a card</button></div><div id="drawn"></div>
+<h2>Chance to start with it</h2><p class="soft">How often each Basic Pokémon shows up in your first 5 cards, counted over 20,000 shuffles.</p><div id="odds"></div></section>
+</main>
+<style>dialog{border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:18px;width:min(760px,calc(100vw - 24px));max-height:88vh}dialog::backdrop{background:#1d0a14b3}
+#d-in{display:grid;gap:16px}@media(min-width:620px){#d-in.two{grid-template-columns:260px 1fr}}#d-in .open{max-width:260px;width:100%;margin:auto;cursor:default}
+#d-in h3{font-size:17px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}#d-in ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}#d-in li button{font-size:14px}#d-in li [aria-pressed=true]{border-color:var(--ink)}
+dialog textarea{width:100%;min-height:180px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:10px}
+footer{flex:none;padding:6px 16px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}footer summary{cursor:pointer;min-height:24px}footer a{color:inherit}</style>
+<dialog id="dlg" aria-label="Card details"><div id="d-in"></div><div class="row" style="margin-top:16px"><div class="step" id="d-step" style="width:150px"></div><button id="d-x" style="margin-left:auto">Close</button></div></dialog>
+<dialog id="imp" aria-label="Import a deck"><h2>Import a deck</h2><p class="soft" style="margin:6px 0 10px">Paste a Turnmark link, a deck code, or a list like “2 Pikachu ex A1 096”.</p><textarea id="i-text" aria-label="Deck to import"></textarea><p id="i-err" role="alert" style="color:var(--warn)"></p><div class="row" style="margin-top:10px"><button class="go" id="i-go">Import</button><button id="i-x">Cancel</button></div></dialog>
+<footer><details><summary>Fan-made, free, not official. Credits</summary>Card data: <a href="https://github.com/bcollazo/deckgym-core">DeckGym</a>, <a href="https://tcgdex.dev">TCGdex</a> and <a href="https://github.com/flibustier/pokemon-tcg-pocket-database">flibustier</a>. Card pictures load straight from TCGdex and <a href="https://pocket.limitlesstcg.com/cards">Limitless TCG</a> and aren't stored here. Turnmark isn't affiliated with or endorsed by The Pokémon Company, Nintendo, Creatures or DeNA. Card names, text and art belong to their owners. Code: AGPL-3.0.</details></footer>
+<script type="module" src="app.js"></script></body></html>

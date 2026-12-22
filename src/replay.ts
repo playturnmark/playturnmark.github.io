@@ -1,0 +1,69 @@
+// A replay keeps BOTH what players chose (actions) and what happened (events).
+// Viewing uses events only, so old links keep working after rules or cards are fixed.
+import type { Deck } from "./deck.ts";
+export type Where = "active" | "bench0" | "bench1" | "bench2";
+export type Ev = { t: string; p?: 1 | 2; [k: string]: any };
+export type Replay = {
+  format: "turnmark-replay"; v: 1; engine: string; cards: string;
+  mode: "solo" | "ai" | "online"; seed: string; commit?: { hash: string; salt: string };
+  from?: { replay: string; turn: number };           // "play on from here" branches
+  players: [{ name: string; deck: Deck }, { name: string; deck: Deck }];
+  actions: { p: 1 | 2; do: string; [k: string]: any }[];
+  events: Ev[]; result?: { winner: 0 | 1 | 2; why: string };
+};
+export type Mon = { card: string; under: string[]; hp: number; damage: number; energy: string[]; tool?: string; status: string[] };
+export type Side = { active: Mon | null; bench: (Mon | null)[]; hand: string[]; discard: string[]; points: number };
+export type Board = { turn: number; toPlay: 0 | 1 | 2; sides: [Side, Side]; stadium: string | null; winner: 0 | 1 | 2 | null };
+
+const side = (): Side => ({ active: null, bench: [null, null, null], hand: [], discard: [], points: 0 });
+export const newBoard = (): Board => ({ turn: 0, toPlay: 0, sides: [side(), side()], stadium: null, winner: null });
+
+export function apply(b: Board, e: Ev): Board {
+  const s = e.p ? b.sides[e.p - 1] : b.sides[0];
+  const get = (w: Where, o = s): Mon => { const m = w === "active" ? o.active : o.bench[Number(w[5])]; if (!m) throw new Error(`${e.t}: nothing in ${w}`); return m; };
+  const set = (w: Where, m: Mon | null, o = s) => { if (w === "active") o.active = m; else o.bench[Number(w[5])] = m; };
+  const fromHand = (c: string) => { let i = s.hand.indexOf(c); if (i < 0) i = s.hand.indexOf("?"); if (i >= 0) s.hand.splice(i, 1); };
+  const mon = (): Mon => ({ card: e.card, under: [], hp: e.hp, damage: 0, energy: [], status: [] });
+  switch (e.t) {
+    case "turn": b.turn++; b.toPlay = e.p!; break;
+    case "hand": s.hand = e.cards.map((c: any) => c.card ?? "?"); break;
+    case "draw": s.hand.push(e.card ?? "?"); break;
+    case "active": fromHand(e.card); set("active", mon()); break;
+    case "bench": fromHand(e.card); set(`bench${e.slot}` as Where, mon()); break;
+    case "evolve": { fromHand(e.card); const m = get(e.target); m.under.push(m.card); m.card = e.card; m.hp = e.hp; m.status = []; break; }
+    case "energy": get(e.target).energy.push(e.type); break;
+    case "discard_energy": { const m = get(e.target), i = m.energy.indexOf(e.type); if (i < 0) throw new Error(`no ${e.type} energy to discard`); m.energy.splice(i, 1); break; }
+    case "supporter": case "item": fromHand(e.card); s.discard.push(e.card); break;
+    case "tool": fromHand(e.card); get(e.target).tool = e.card; break;
+    case "stadium": fromHand(e.card); b.stadium = e.card; break;
+    case "damage": get(e.target).damage += e.amount; break;      // p = whose Pokémon is hurt
+    case "heal": { const m = get(e.target); m.damage = Math.max(0, m.damage - e.amount); break; }
+    case "status": get(e.target).status = e.now; break;
+    case "ko": { const m = get(e.target); s.discard.push(...m.under, m.card, ...(m.tool ? [m.tool] : [])); set(e.target, null); break; }
+    case "promote": { const w = `bench${e.from}` as Where; set("active", get(w)); set(w, null); break; }
+    case "switch": { const w = `bench${e.with}` as Where, a = get("active"), m = get(w); a.status = []; set("active", m); set(w, a); break; }
+    case "point": s.points += e.amount; break;
+    case "win": b.winner = (e.p ?? 0) as 0 | 1 | 2; break;
+    case "attack": case "ability": case "coin": case "shuffle": break;   // shown, but the board change is its own event
+    default: throw new Error(`unknown event ${e.t}`);
+  }
+  return b;
+}
+/** Board at the END of a turn. turn 0 = setup. This is what /r/<id>?t=<turn> opens. */
+export function boardAt(events: Ev[], turn: number): Board {
+  const b = newBoard();
+  for (const e of events) { if (e.t === "turn" && b.turn === turn) break; apply(b, e); }
+  return b;
+}
+export function lastTurn(events: Ev[]): number { return events.filter(e => e.t === "turn").length; }
+
+/** What one player may see during a live game. The other player's hidden cards never leave the server. */
+export function redact(e: Ev, viewer: 1 | 2): Ev {
+  if (e.p === viewer || !["hand", "draw"].includes(e.t)) return e;
+  return e.t === "hand" ? { ...e, cards: e.cards.map(() => ({})) } : { t: "draw", p: e.p };
+}
+/** Plain battle log, one event per line, for replay viewers and video tools. */
+export function toBattleLog(r: Replay): string {
+  const known = new Set(["turn","hand","draw","active","bench","evolve","energy","discard_energy","supporter","item","attack","ko","promote","point","coin","win"]);
+  return r.events.filter(e => known.has(e.t)).map(e => JSON.stringify(e)).join("\n") + "\n";
+}

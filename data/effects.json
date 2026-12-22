@@ -1,0 +1,201 @@
+{
+ "format": "turnmark-effects",
+ "v": 1,
+ "effects": {
+  "A1-033": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Ember"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              30
+             ]
+            ]
+           },
+           {
+            "name": "discardEnergy",
+            "args": [
+             [
+              "num",
+              1
+             ]
+            ],
+            "kw": {
+             "from": [
+              "name",
+              "SELF"
+             ],
+             "energyType": [
+              "str",
+              "Fire"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-096": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Circle Circuit"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "*",
+              [
+               "num",
+               30
+              ],
+              [
+               "call",
+               "countInPlayWhere",
+               [
+                [
+                 "bin",
+                 "&&",
+                 [
+                  "not",
+                  [
+                   "name",
+                   "isActive"
+                  ]
+                 ],
+                 [
+                  "call",
+                  "typeIs",
+                  [
+                   [
+                    "str",
+                    "Lightning"
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-129": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Psydrive"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              150
+             ]
+            ]
+           },
+           {
+            "name": "discardEnergy",
+            "args": [
+             [
+              "num",
+              2
+             ]
+            ],
+            "kw": {
+             "from": [
+              "name",
+              "SELF"
+             ],
+             "energyType": [
+              "str",
+              "Psychic"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-007": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "draw",
+        "args": [
+         [
+          "num",
+          2
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}

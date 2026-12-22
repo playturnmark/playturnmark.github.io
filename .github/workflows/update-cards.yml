@@ -1,0 +1,25 @@
+name: Check for new cards
+on: { schedule: [{ cron: "23 7 * * *" }], workflow_dispatch: {} }
+permissions: { contents: write, actions: write }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          pip install pyjson5==2.1.0
+          git clone -q --depth 1 https://github.com/bcollazo/deckgym-core /tmp/deckgym
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/tcgdex/cards-database /tmp/tcgdex
+          git -C /tmp/tcgdex sparse-checkout set "data/Pokémon TCG Pocket"
+          mkdir /tmp/stats && curl -fsS -o /tmp/stats/sets.json https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/sets.json
+          python tools/build_cards.py --deckgym /tmp/deckgym --tcgdex /tmp/tcgdex --stats /tmp/stats
+          python tools/build_effects.py && node tools/build_site.mjs && npm test
+      - name: Save and publish if anything changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add data site src
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update cards"
+          git push && gh workflow run pages.yml

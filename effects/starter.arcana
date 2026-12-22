@@ -1,0 +1,13 @@
+// Turnmark card effects, in Arcana Native. Stats and printed text come from cards.json,
+// so a script only says what the card DOES. The id is the card's playable identity.
+
+effect "A1-033", {                       // Charmander
+    move "Ember", { onAttack { damage 30; discardEnergy 1, from: SELF, energyType: "Fire" } }
+}
+effect "A1-096", {                       // Pikachu ex
+    move "Circle Circuit", { onAttack { damage 30 * countInPlayWhere(!isActive && typeIs("Lightning")) } }
+}
+effect "A1-129", {                       // Mewtwo ex
+    move "Psydrive", { onAttack { damage 150; discardEnergy 2, from: SELF, energyType: "Psychic" } }
+}
+effect "P-A-007", { onPlay { draw 2 } }  // Professor's Research

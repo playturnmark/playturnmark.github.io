@@ -1,0 +1,42 @@
+# Demo battle log. One JSON object per line. "say" is the caption.
+# Card ids are TCGdex Pocket ids: set-number (A1 = Genetic Apex). Double-check numbers against TCGdex.
+{"t":"hand","p":1,"cards":[{"card":"A1-096","name":"Pikachu ex","hp":120},{"card":"A1-094","name":"Pikachu","hp":60},{"card":"A1-094","name":"Pikachu","hp":60}],"say":"Player 1 draws their opening hand"}
+{"t":"hand","p":2,"cards":[{"card":"A1-033"},{"card":"A1-129"},{"card":"A1-033"}],"say":"Player 2 draws their opening hand"}
+{"t":"coin","results":["heads"],"say":"Coin flip: heads, Player 1 goes first"}
+{"t":"turn","p":1,"say":"Player 1's turn"}
+{"t":"active","p":1,"card":"A1-096","name":"Pikachu ex","hp":120,"say":"Player 1 puts Pikachu ex in the active spot"}
+{"t":"bench","p":1,"slot":0,"card":"A1-094","name":"Pikachu","hp":60,"say":"Player 1 benches Pikachu"}
+{"t":"active","p":2,"card":"A1-033","name":"Charmander","hp":60,"say":"Player 2 puts Charmander in the active spot"}
+{"t":"bench","p":2,"slot":0,"card":"A1-129","name":"Mewtwo ex","hp":150,"say":"Player 2 benches Mewtwo ex"}
+{"t":"energy","p":1,"target":"active","type":"lightning","say":"Player 1 attaches Lightning energy to Pikachu ex"}
+{"t":"turn","p":2,"say":"Player 2's turn"}
+{"t":"supporter","p":2,"card":"P-A-007","name":"Professor's Research","say":"Player 2 plays Professor's Research"}
+{"t":"draw","p":2,"card":"A1-033"}
+{"t":"draw","p":2,"card":"A1-033"}
+{"t":"energy","p":2,"target":"active","type":"fire","say":"Player 2 attaches Fire energy to Charmander"}
+{"t":"turn","p":1,"say":"Player 1's turn"}
+{"t":"energy","p":1,"target":"active","type":"lightning","say":"Player 1 attaches Lightning energy to Pikachu ex"}
+{"t":"attack","p":1,"name":"Circle Circuit","damage":60,"type":"lightning","say":"Pikachu ex uses Circle Circuit for 60"}
+{"t":"ko","p":2,"target":"active","say":"Charmander is knocked out"}
+{"t":"point","p":1,"amount":1,"say":"Player 1 takes 1 point"}
+{"t":"promote","p":2,"from":0,"say":"Mewtwo ex moves up to the active spot"}
+{"t":"turn","p":2,"say":"Player 2's turn"}
+{"t":"energy","p":2,"target":"active","type":"psychic","say":"Player 2 attaches Psychic energy to Mewtwo ex"}
+{"t":"attack","p":2,"name":"Psychic Sphere","damage":50,"type":"psychic","say":"Mewtwo ex uses Psychic Sphere for 50"}
+{"t":"turn","p":1,"say":"Player 1's turn"}
+{"t":"energy","p":1,"target":"active","type":"lightning","say":"Player 1 attaches Lightning energy to Pikachu ex"}
+{"t":"attack","p":1,"name":"Circle Circuit","damage":60,"type":"lightning","say":"Pikachu ex uses Circle Circuit for 60"}
+{"t":"turn","p":2,"say":"Player 2's turn"}
+{"t":"energy","p":2,"target":"active","type":"psychic","say":"Player 2 attaches Psychic energy to Mewtwo ex"}
+{"t":"attack","p":2,"name":"Psydrive","damage":150,"type":"psychic","say":"Mewtwo ex uses Psydrive for 150"}
+{"t":"ko","p":1,"target":"active","say":"Pikachu ex is knocked out"}
+{"t":"point","p":2,"amount":2,"say":"Player 2 takes 2 points"}
+{"t":"promote","p":1,"from":0,"say":"Pikachu moves up to the active spot"}
+{"t":"turn","p":1,"say":"Player 1's turn"}
+{"t":"energy","p":1,"target":"active","type":"lightning","say":"Player 1 attaches Lightning energy to Pikachu"}
+{"t":"attack","p":1,"name":"Gnaw","damage":20,"type":"lightning","say":"Pikachu uses Gnaw for 20"}
+{"t":"turn","p":2,"say":"Player 2's turn"}
+{"t":"attack","p":2,"name":"Psychic Sphere","damage":50,"type":"psychic","say":"Mewtwo ex uses Psychic Sphere for 50"}
+{"t":"ko","p":1,"target":"active","say":"Pikachu is knocked out"}
+{"t":"point","p":2,"amount":1,"say":"Player 2 takes their third point"}
+{"t":"win","p":2,"say":"Player 2 wins"}
