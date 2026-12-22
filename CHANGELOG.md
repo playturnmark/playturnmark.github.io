@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.1 (2026-12-21)
+- Open a replay: choose a saved battle log, or paste a game link or log.
+- Saved logs carry the game code, so they reopen as a full game you can play on from.
+- Logs written by hand or by other tools open to look through turn by turn.
+- Previous turn and Next turn buttons. Looking back shows the hand of whoever's turn it was.
+
 ## v0.4.0 (2026-12-21)
 - New Play view with a battle screen of Turnmark's own design.
 - Watch: the computer plays both decks, with pause, four speeds and hidden or shown hands.

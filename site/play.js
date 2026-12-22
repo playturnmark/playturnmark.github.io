@@ -40,7 +40,7 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
   function fromHere() { const h = Game.replay(db, fx, decks, g.seed, [], names); let n = 0; while (n < g.answers.length && !(h.turn > seen)) { if (h.turn === seen && seen && h.ask.kind === "turn") break; h.answer(g.answers[n]); n++; } if (mode === "watch") { mode = "solo"; } rebuild(n); }
 
   // ---------- drawing
-  const live = () => ({ stadium: g.stadium?.id, toPlay: g.ask ? g.ask.p + 1 : 0, sides: g.side.map((s, p) => ({ ...s, n: s.deck.length, act: s.act && { ...s.act, max: g.maxHp(s.act) }, bench: s.bench.map(m => m && { ...m, max: g.maxHp(m) }) })) });
+  const live = () => g.log ? past(999) : ({ stadium: g.stadium?.id, toPlay: g.ask ? g.ask.p + 1 : 0, sides: g.side.map((s, p) => ({ ...s, n: s.deck.length, act: s.act && { ...s.act, max: g.maxHp(s.act) }, bench: s.bench.map(m => m && { ...m, max: g.maxHp(m) }) })) });
   const past = t => { const b = boardAt(g.events, t), c = m => m && { id: m.card, dmg: m.damage, en: m.energy, tool: m.tool, st: m.status, max: m.hp }; return { stadium: b.stadium, toPlay: 0, sides: b.sides.map(s => ({ act: c(s.active), bench: s.bench.map(c), hand: s.hand, discard: s.discard, pts: s.points })) }; };
   function slot(m, p, w, hits) {
     const at = `${p}:${w}`, can = seen === null && g.ask && !bot(g.ask.p) && g.ask.opts.some(o => o.at?.join(":") === at || (o.do === "bench" && w !== "active" && !m && g.ask.p === p && sel === `hand:${o.card}`));
@@ -51,25 +51,27 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
   const bar = (s, p) => `<div class="who ${g.ask && seen === null && g.who === p && g.turn ? "now" : ""}"><b>${esc(names[p])}</b><span class="pts" aria-label="${s.pts} points">${ribbons(s.pts)}</span><small>${s.n === undefined ? "" : `Deck ${s.n} · `}Hand ${s.hand.length} · Discard ${s.discard.length}</small>${s.next ? `<span class="zone" title="Energy now, then next">${s.cur ? chip(s.cur) : ""}<span class="nx">${chip(s.next)}</span></span>` : ""}</div>`;
   function words(e) {
     const n = e.p ? esc(names[e.p - 1]) : "", c = e.card && e.card !== "?" ? esc(cardOf(e.card).name) : "";
-    switch (e.t) { case "turn": return null; case "active": return `${n} starts with ${c}`; case "bench": return `${n} benches ${c}`; case "evolve": return `${n} evolves into ${c}`; case "energy": return `${n} attaches ${chip(e.type)}`; case "attack": return `<b>${c}: ${esc(e.name)}</b>`; case "ability": return `${c} uses ${esc(e.name)}`; case "supporter": case "item": case "tool": case "stadium": return `${n} plays ${c}`;
+    switch (e.t) { case "turn": return null; case "active": return `${n} starts with ${c}`; case "bench": return `${n} benches ${c}`; case "evolve": return `${n} evolves into ${c}`; case "energy": return `${n} attaches ${chip(e.type)}`; case "attack": return `<b>${c ? c + ": " : ""}${esc(e.name)}</b>`; case "ability": return `${c} uses ${esc(e.name)}`; case "supporter": case "item": case "tool": case "stadium": return `${n} plays ${c}`;
       case "damage": return `${e.amount} damage to ${n}`; case "heal": return `${n} heals ${e.amount}`; case "ko": return `<b>${n}'s Pokémon is Knocked Out</b>`; case "point": return `<b>${n} gets ${e.amount} point${e.amount > 1 ? "s" : ""}</b>`; case "coin": return `Coin: ${e.results.join(", ")}`; case "switch": case "promote": return `${n} changes Active Pokémon`; case "status": return e.now.length ? `${n}'s Pokémon is ${e.now.map(esc).join(", ")}` : null; case "miss": return "The attack fails"; case "discard": return `${n} discards ${c}`; case "win": return `<b>${e.p ? `${n} wins: ` : "Tie: "}${esc(e.why)}</b>`; } return null;
   }
   function draw() {
-    const b = seen === null ? live() : past(seen), hits = {}, T = lastTurn(g.events), me = mode === "ai" ? 0 : seen === null && g.ask ? g.ask.p : 0;
-    if (seen === null) for (const e of g.events.slice(flash)) if (e.t === "damage" || e.t === "heal") { const k = `${e.p - 1}:${e.target}`; hits[k] = (hits[k] ?? 0) + (e.t === "damage" ? e.amount : -e.amount); }
+    const b = seen === null ? live() : past(seen), hits = {}, T = lastTurn(g.events), at = seen ?? T, mover = g.events.filter(e => e.t === "turn")[at - 1]?.p, me = mode === "ai" ? 0 : seen === null && g.ask ? g.ask.p : mover ? mover - 1 : 0;
+    if (seen === null && !g.log) for (const e of g.events.slice(flash)) if (e.t === "damage" || e.t === "heal") { const k = `${e.p - 1}:${e.target}`; hits[k] = (hits[k] ?? 0) + (e.t === "damage" ? e.amount : -e.amount); }
     const row = (p, r) => `<div class="bench ${r}">${b.sides[p].bench.map((m, i) => slot(m, p, `bench${i}`, hits)).join("")}</div>`;
     $("p-table").innerHTML = bar(b.sides[1], 1) + row(1, "top") + `<div class="arena"><div class="l">${slot(b.sides[0].act, 0, "active", hits)}</div><div class="mid"><span>Turn</span><b>${seen === null ? g.turn : seen}</b>${b.stadium ? `<button data-open="${b.stadium}">${esc(cardOf(b.stadium).name)}</button>` : ""}</div><div class="r">${slot(b.sides[1].act, 1, "active", hits)}</div></div>` + row(0, "low") + bar(b.sides[0], 0);
     const hand = b.sides[me].hand, show = mode !== "watch" || $("p-hands").checked, use = c => seen === null && g.ask && !bot(g.ask.p) && g.ask.opts.some(o => o.card === c && o.hand !== undefined);
-    $("p-hand").innerHTML = show ? hand.map(c => `<button class="open ${use(c) ? "can" : ""} ${sel === `hand:${c}` ? "sel" : ""}" ${use(c) ? `data-hand="${c}"` : `data-open="${c}"`} aria-label="${esc(cardOf(c).name)}">${face(c)}</button>`).join("") : "";
+    $("p-hand").innerHTML = show ? hand.filter(c => c !== "?").map(c => `<button class="open ${use(c) ? "can" : ""} ${sel === `hand:${c}` ? "sel" : ""}" ${use(c) ? `data-hand="${c}"` : `data-open="${c}"`} aria-label="${esc(cardOf(c).name)}">${face(c)}</button>`).join("") : "";
     $("p-handof").textContent = show ? `${names[me]}'s hand` : ""; actions();
     $("p-line").innerHTML = Array.from({ length: T + 1 }, (_, i) => `<button data-turn="${i}" aria-label="Turn ${i}${marks.has(i) ? ", marked" : ""}" aria-pressed="${(seen ?? T) === i}" class="${marks.has(i) ? "mk" : ""}">${i || "Start"}</button>`).join("");
     const on = $("p-line").querySelector("[aria-pressed=true]"); if (on) $("p-line").scrollLeft = on.offsetLeft - $("p-line").clientWidth / 2;
     let html = "", t = 0; const upto = seen ?? 999, rows = []; for (const e of g.events) { if (e.t === "turn") { t++; if (t > upto) break; rows.push(`<h4>Turn ${t}: ${esc(names[e.p - 1])}</h4>`); } const w = words(e); if (w) rows.push(`<p>${w}</p>`); } $("p-log").innerHTML = rows.join(""); $("p-log").scrollTop = 1e6;
-    $("p-pause").hidden = mode !== "watch" || !g.ask; $("p-pause").textContent = paused ? "Resume" : "Pause"; $("p-speedbox").hidden = mode !== "watch"; $("p-undo").disabled = mode === "watch" || !g.answers.length; $("p-mark").textContent = marks.has(seen ?? T) ? "Unmark turn" : "Mark turn";
+    $("p-pause").hidden = mode !== "watch" || !g.ask; $("p-pause").textContent = paused ? "Resume" : "Pause"; $("p-speedbox").hidden = mode !== "watch"; $("p-link").hidden = !!g.log; $("p-undo").disabled = g.log || mode === "watch" || !g.answers.length; $("p-mark").textContent = marks.has(seen ?? T) ? "Unmark turn" : "Mark turn";
   }
   function actions() {
-    const box = $("p-do"); if (seen !== null) { box.innerHTML = `<p>Looking back at ${seen ? `the end of turn ${seen}` : "the start"}.</p><button class="go" data-back>Back to now</button><button data-from>Play from here</button>`; return; }
-    if (!g.ask) { box.innerHTML = `<p class="big">${g.winner ? `${esc(names[g.winner - 1])} wins!` : "It's a tie."} <span class="soft">${esc(g.why)}, turn ${g.turn}</span></p><button class="go" data-again>Play again</button><button data-new>Change decks</button>`; return; }
+    const box = $("p-do"), T = lastTurn(g.events), t = seen ?? T, nav = `<button data-turn="${t - 1}" ${t ? "" : "disabled"}>Previous turn</button><button data-turn="${t + 1}" ${t < T ? "" : "disabled"}>Next turn</button>`;
+    if (g.log) { box.innerHTML = `<p>${t === T && g.winner !== null ? (g.winner ? `${esc(names[g.winner - 1])} wins.` : "It ended in a tie.") : `Showing ${t ? `the end of turn ${t}` : "the start"}.`}</p>${nav}<button data-new>Close replay</button>`; return; }
+    if (seen !== null) { box.innerHTML = `<p>Looking back at ${seen ? `the end of turn ${seen}` : "the start"}.</p><button class="go" data-back>Back to now</button>${nav}<button data-from>Play from here</button>`; return; }
+    if (!g.ask) { box.innerHTML = `<p class="big">${g.winner ? `${esc(names[g.winner - 1])} wins!` : "It's a tie."} <span class="soft">${esc(g.why)}, turn ${g.turn}</span></p><button class="go" data-again>Play again</button>${nav}<button data-new>Change decks</button>`; return; }
     if (bot(g.ask.p)) { box.innerHTML = `<p>${esc(names[g.ask.p])} is playing…</p>`; return; }
     const a = g.ask, main = a.kind === "turn", hit = o => sel && (sel.startsWith("hand:") ? o.hand !== undefined && o.card === sel.slice(5) : o.at?.join(":") === sel), list = sel ? a.opts.filter(hit) : a.opts.filter(o => !main || ["attack", "ability", "retreat", "end", "stadiumUse"].includes(o.do));
     const dup = {}; for (const o of list) dup[o.label] = (dup[o.label] ?? 0) + 1; const spot = o => dup[o.label] > 1 && o.at ? ` (${o.at[1] === "active" ? "Active" : `Bench ${+o.at[1][5] + 1}`})` : "";
@@ -82,6 +84,22 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     const nm = x => presets.decks.find(d => encodeDeck(d) === x)?.name; try { begin("solo", seed, [decodeDeck(a, nm(a) ?? "Deck 1"), decodeDeck(b, nm(b) ?? "Deck 2")], ans, turn); $("p-said").textContent = "Shared game opened."; } catch { $("p-setup").hidden = false; $("p-game").hidden = true; $("p-res").innerHTML = `<p>${v !== ENGINE.replace(/\./g, "_") ? "This game was saved with an older version of the rules, so it can't be replayed." : "That game link is damaged."}</p>`; } }
   // Card codes can hold different prints, so encode sorts them. Sort here too, so a link shuffles the same way.
   const sorted = d => ({ ...decodeDeck(encodeDeck(d), d.name) });
+
+  /** A saved log. Turnmark's own logs carry the game code, so they reopen as a full game. Other logs open to look through. */
+  const saved = () => { let c = ""; try { if (!g.log) c = `# replay ${code()}\n`; } catch { } return `# Turnmark battle log: ${names.join(" vs ")}\n${c}${toBattleLog({ events: g.events })}`; };
+  function load(raw) {
+    const t = raw.trim(), say = m => { $("o-err").textContent = m; }, link = /#g-([\w.-]+)(?:~(\d+))?/.exec(t) ?? /^([\d_]+\.[\w-]+\.[\w-]+\.[0-9a-f]{32}\.\w*)(?:~(\d+))?$/.exec(t); say("");
+    if (!t) return say("Paste a link or a log first, or choose a file."); if (link) return open(link[1], link[2] === undefined ? null : +link[2]);
+    const own = /^# replay ([\w.-]+)$/m.exec(t); if (own && own[1].startsWith(ENGINE.replace(/\./g, "_") + ".")) return open(own[1], 0);
+    let ev = []; try { for (const l of t.split(/\r?\n/)) if (l.trim() && l.trim()[0] !== "#") { const e = JSON.parse(l); if (typeof e.t !== "string") throw 0; ev.push(e); } } catch { return say("That isn't a Turnmark link or battle log."); }
+    if (!ev.some(e => e.t === "turn")) return say("That log has no turns in it.");
+    for (const e of ev) for (const c of [e.card, ...(Array.isArray(e.cards) ? e.cards.map(z => z?.card ?? z) : [])]) if (typeof c === "string" && c !== "?" && !db.prints[c]) return say(`That log uses a card Turnmark doesn't have: ${c}.`);
+    if (!ev.some(e => e.t === "damage")) ev = ev.flatMap(e => e.t === "attack" && e.damage ? [e, { t: "damage", p: 3 - e.p, target: "active", amount: e.damage }] : [e]);   // logs written by hand only list the attack
+    try { for (let i = 0; i <= lastTurn(ev); i++) boardAt(ev, i); } catch (x) { return say(`That log doesn't add up: ${x.message}.`); }
+    clearTimeout(timer); const v = /^# Turnmark battle log: (.+) vs (.+)$/m.exec(t); names = v ? [v[1], v[2]] : ["Player 1", "Player 2"]; mode = "log"; marks = new Set(); sel = null; seen = 0; const end = ev.find(e => e.t === "win");
+    g = { log: true, events: ev, answers: [], ask: null, winner: end ? end.p : null, why: end?.why ?? "", turn: lastTurn(ev), who: -1 };
+    for (const e of ev) if (e.t === "win") e.why ??= "game over"; $("p-setup").hidden = true; $("p-game").hidden = false; $("p-said").textContent = ""; draw();
+  }
 
   // ---------- simulate
   async function simulate() {
@@ -108,7 +126,8 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
   $("p-undo").onclick = undo; $("p-pause").onclick = () => { paused = !paused; draw(); tick(); }; $("p-hands").onchange = () => draw();
   $("p-mark").onclick = () => { const t = seen ?? lastTurn(g.events); marks.has(t) ? marks.delete(t) : marks.add(t); draw(); };
   $("p-link").onclick = () => copy(`${location.origin}${location.pathname}#g-${code()}${seen === null ? "" : `~${seen}`}`, seen === null ? "Link to this game" : `Link to turn ${seen}`, "p-said");
-  $("p-copy").onclick = () => copy(toBattleLog({ events: g.events }), "Battle log", "p-said");
-  $("p-save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toBattleLog({ events: g.events })], { type: "application/x-ndjson" })); a.download = `turnmark-${names.map(n => n.replace(/[^A-Za-z0-9]+/g, "-")).join("-vs-")}.battlelog.jsonl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("p-said").textContent = "Log saved to your downloads."; };
+  $("p-copy").onclick = () => copy(saved(), "Battle log", "p-said");
+  $("p-save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([saved()], { type: "application/x-ndjson" })); a.download = `turnmark-${names.map(n => n.replace(/[^A-Za-z0-9]+/g, "-")).join("-vs-")}.battlelog.jsonl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("p-said").textContent = "Log saved to your downloads."; };
+  $("o-go").onclick = () => load($("o-text").value); $("o-file").onchange = async e => { const f = e.target.files[0]; if (f) load(f.size > 5e6 ? "too big" : await f.text()); e.target.value = ""; };
   fill(); return { fill: () => { if ($("p-game").hidden) fill(); tick(); }, open };
 }
