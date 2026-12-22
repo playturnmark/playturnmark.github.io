@@ -3,12 +3,49 @@ import { Game, ENGINE } from "./lib/engine.js";
 import { botPick } from "./lib/bot.js";
 import { Rng, newSeed } from "./lib/rng.js";
 import { boardAt, lastTurn, toBattleLog } from "./lib/replay.js";
+import { effects } from "./fx.js";
+import { scene } from "./scene.js";
+import { sounds } from "./sound.js";
 import { encodeDeck, decodeDeck, checkDeck } from "./lib/deck.js";
 const $ = id => document.getElementById(id);
 export async function start({ db, esc, chip, cap, face, picture, cardOf, detail, myDecks, presets, copy, view }) {
   const fx = (await fetch("effects.json").then(r => r.json())).effects;
   let g = null, mode = "solo", decks = [], names = [], marks = new Set(), seen = null, sel = null, timer = 0, paused = false, botRng = null, flash = 0, stop = false;
   const bot = p => mode === "watch" || (mode === "ai" && p === 1);
+
+  // ---------- effects
+  const field = $("p-field"), snd = sounds(), stage = scene($("p-scene"), { face, chip, cardOf, esc, cap }), deep = () => $("p-3d").checked, fxs = effects(field), fast = () => mode === "watch" && +$("p-speed").value < 200, showy = () => $("p-fx").checked && !fast();
+  const spots = () => { const f = field.getBoundingClientRect(), o = {}; for (const e of $(deep() ? "p-scene" : "p-table").querySelectorAll("[data-at]")) { const r = e.querySelector(".pic").getBoundingClientRect(); o[e.dataset.at] = { x: r.x - f.x + r.width / 2, y: r.y - f.y + r.height / 2, w: r.width, h: r.height, el: e }; } return o; };
+  /** Plays what just happened. `was` is where every card stood before the field was redrawn. */
+  function perform(was, quiet) {
+    const is = spots(), ev = g.events.slice(flash); let atk = null, delay = 0, wait = 0; const three = deep(), hits = {}; const spot = (e, w = e.target) => is[`${e.p - 1}:${w}`] ?? was[`${e.p - 1}:${w}`];
+    for (const e of ev) { hear(e, atk, delay); if (quiet) { if (e.t === "attack") { atk = e; delay = .7; } continue; } switch (e.t) {
+      case "attack": atk = e; delay = .7; { const a = was[`${e.p - 1}:active`], b = was[`${2 - e.p}:active`]; fxs.attack(a, e.damage ? b : null, e.type, e.damage); if (three) stage.lunge(stage.get(`${e.p - 1}:active`) ?? null, e.damage >= 100); a?.el && !three && is[`${e.p - 1}:active`]?.el.animate([{ transform: "none" }, { transform: `translateX(${e.p === 1 ? -14 : 14}px)` }, { transform: `translateX(${e.p === 1 ? 46 : -46}px) scale(1.06)` }, { transform: "none" }], { duration: 620, easing: "ease-in-out" }); } break;
+      case "energy": { const z = field.querySelector(`.who[data-p="${e.p - 1}"] .zone`)?.getBoundingClientRect(), f = field.getBoundingClientRect(); fxs.energy(z ? { x: z.x - f.x + 10, y: z.y - f.y + 10 } : { x: f.width / 2, y: f.height / 2 }, spot(e), e.type); break; }
+      case "evolve": fxs.evolve(spot(e), cardOf(e.card).type); break; case "heal": fxs.heal(spot(e)); if (three && spot(e)) stage.number(spot(e), `+${e.amount}`, 0); break;
+      case "coin": if (three && !e.first) wait = Math.max(wait, stage.coins(e.results)); break;
+      case "damage": if (three) { const k = `${e.p - 1}:${e.target}`, d = atk ? 700 : 0, s = was[k] ?? is[k]; if (s) { hits[k] = (hits[k] ?? 0) + e.amount; if (!ev.some(z => z !== e && z.t === "damage" && z.p === e.p && z.target === e.target && ev.indexOf(z) > ev.indexOf(e))) stage.number(s, `−${hits[k]}`, d); } if (!ev.some(z => z.t === "ko" && z.p === e.p && z.target === e.target)) stage.hit(stage.get(k), d, e.amount); }
+        if (!atk || e.target !== "active" || e.p === atk.p) fxs.spark(spot(e), atk?.type ?? "colorless"); break;
+      case "ko": { const s = was[`${e.p - 1}:${e.target}`]; fxs.ko(s, atk?.type ?? "colorless", delay); if (s && !three && !matchMedia("(prefers-reduced-motion:reduce)").matches) { const n = s.el.cloneNode(true); n.className = "slot ghost"; n.style.cssText = `left:${s.x - s.w / 2}px;top:${s.y - s.h / 2}px;--w:${s.w}px`; n.removeAttribute("data-at"); field.append(n); n.animate([{ transform: "none", opacity: 1 }, { transform: "none", opacity: 1, offset: .5 }, { transform: `translateY(90px) rotate(${e.p === 1 ? -22 : 22}deg) scale(.8)`, opacity: 0 }], { duration: 1400 }).onfinish = () => n.remove(); } break; }
+      case "supporter": case "item": case "stadium": case "ability": callout(cardOf(e.card).name + (e.t === "ability" ? `: ${e.name}` : ""), e.p); break; case "win": setTimeout(() => fxs.win(), delay * 1000 + 400); break;
+    } }
+    if (quiet) return 0; if (atk) callout(atk.name, atk.p, true); return atk ? (three ? 1500 : 1050) + wait : wait ? wait : ev.some(e => ["supporter", "ability", "evolve"].includes(e.t)) ? 350 : 0;
+  }
+  /** Sound for one event. Several draws or coins in a row share one sound. */
+  let heard = "";
+  function hear(e, atk, delay) {
+    if (fast()) return; const n = { bench:"card", active:"card", evolve:"evolve", energy:"energy", heal:"heal", supporter:"trainer", item:"trainer", stadium:"trainer", tool:"card", ability:"ability", draw:"draw", turn:"turn" }[e.t];
+    if (e.t === "attack") snd.play("attack", e.type, e.damage); else if (e.t === "ko") snd.play("ko", delay + .05); else if (e.t === "point") snd.play("point", delay + .5); else if (e.t === "coin") snd.play("coin", e.results.length); else if (e.t === "win") setTimeout(() => snd.play("win"), delay * 1000 + 500); else if (n && !(n === heard && n === "draw")) { if (atk && (n === "turn" || n === "draw")) setTimeout(() => snd.play(n), 1300); else snd.play(n); } heard = n;
+  }
+  const keep = () => { try { localStorage.setItem("turnmark.play", JSON.stringify({ d: deep(), f: $("p-fx").checked, s: $("p-snd").checked, m: $("p-mus").checked, v: +$("p-vol").value })); } catch { } };
+  try { const o = JSON.parse(localStorage.getItem("turnmark.play")); if (o) { $("p-3d").checked = o.d; $("p-fx").checked = o.f; $("p-snd").checked = o.s; $("p-mus").checked = o.m; $("p-vol").value = o.v; } } catch { }
+  const audio = () => { snd.on = $("p-snd").checked; snd.volume = +$("p-vol").value / 100; snd.music($("p-mus").checked && !!g && !$("p-game").hidden && document.body.dataset.v === "play" && !document.hidden); };
+  for (const id of ["p-3d", "p-fx", "p-snd", "p-mus", "p-vol"]) $(id).oninput = () => { keep(); audio(); if (id === "p-snd" || id === "p-vol") snd.play("energy"); if (id === "p-3d" && g) { stage.clear(); draw(); } }; document.addEventListener("visibilitychange", audio);
+  function callout(text, p, big) { const b = $("p-call"); b.textContent = text; b.className = `${p === 1 ? "left" : "right"} ${big ? "big" : ""}`; b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0, transform: `translateX(${p === 1 ? -60 : 60}px)` }, { opacity: 1, transform: "none", offset: .15 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: big ? 1500 : 1100 }); }
+  function large(on) { document.body.classList.toggle("large", on); $("p-full").textContent = on ? "Exit full screen" : "Full screen"; if (on) document.documentElement.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); }
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) large(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("large") && !document.querySelector("dialog[open]")) large(false); });
+  $("p-full").onclick = () => large(!document.body.classList.contains("large"));
 
   // ---------- setup
   const lists = () => [...myDecks().map((d, i) => ({ v: `d${i}`, d, own: true })), ...presets.decks.map((d, i) => ({ v: `m${i}`, d }))];
@@ -29,18 +66,19 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
   function begin(m, seed = newSeed(), ds = [clean(picked("p-a")), clean(picked("p-b"))], answers = null, turn = null) {
     clearTimeout(timer); mode = m; decks = ds; names = m === "ai" ? ["You", "Computer"] : ds[0].name === ds[1].name ? [`${ds[0].name} (1)`, `${ds[1].name} (2)`] : ds.map(d => d.name); marks = new Set(); seen = turn; sel = null; paused = false; flash = 0; botRng = new Rng(newSeed());
     g = new Game(db, fx, decks, seed, names); if (answers) for (const a of answers) { const o = g.ask?.opts[a]; if (!o) throw new Error("bad replay"); g.answer(o.k); }
-    flash = g.events.length; $("p-setup").hidden = true; $("p-game").hidden = false; draw(); tick();
+    flash = g.events.length; $("p-setup").hidden = true; $("p-game").hidden = false; stage.clear(); snd.wake(); stage.size(); draw(); tick();
   }
   // ---------- running
   const speed = () => +$("p-speed").value;
-  function tick() { clearTimeout(timer); if (!g?.ask || seen !== null || paused || !bot(g.ask.p)) return; timer = setTimeout(() => { if (document.body.dataset.v === "play") { flash = g.events.length; g.answer(botPick(g, botRng)); draw(); } tick(); }, mode === "ai" ? 650 : speed()); }
+  let hold = 0;
+  function tick() { clearTimeout(timer); if (!g?.ask || seen !== null || paused || !bot(g.ask.p)) return; timer = setTimeout(() => { if (document.body.dataset.v === "play") { flash = g.events.length; g.answer(botPick(g, botRng)); draw(); } tick(); }, (mode === "ai" ? 650 : speed()) + hold); }
   function answer(k) { flash = g.events.length; sel = null; g.answer(k); draw(); tick(); }
   function rebuild(n) { const a = g.answers.slice(0, n); g = Game.replay(db, fx, decks, g.seed, a, names); flash = g.events.length; seen = null; sel = null; draw(); tick(); }
   function undo() { let n = g.answers.length; if (!n) return; if (mode === "ai") { const h = Game.replay(db, fx, decks, g.seed, [], names); let last = 0; for (let i = 0; i < n; i++) { if (h.ask.p === 0) last = i; h.answer(g.answers[i]); } n = last; } else n--; rebuild(n); }
   function fromHere() { const h = Game.replay(db, fx, decks, g.seed, [], names); let n = 0; while (n < g.answers.length && !(h.turn > seen)) { if (h.turn === seen && seen && h.ask.kind === "turn") break; h.answer(g.answers[n]); n++; } if (mode === "watch") { mode = "solo"; } rebuild(n); }
 
   // ---------- drawing
-  const live = () => g.log ? past(999) : ({ stadium: g.stadium?.id, toPlay: g.ask ? g.ask.p + 1 : 0, sides: g.side.map((s, p) => ({ ...s, n: s.deck.length, act: s.act && { ...s.act, max: g.maxHp(s.act) }, bench: s.bench.map(m => m && { ...m, max: g.maxHp(m) }) })) });
+  const live = () => g.log ? past(999) : ({ stadium: g.stadium?.id, toPlay: g.ask ? g.ask.p + 1 : 0, sides: g.side.map((s, p) => ({ ...s, n: s.deck.length, act: s.act && { ...s.act, key: keyOf(s.act), max: g.maxHp(s.act) }, bench: s.bench.map(m => m && { ...m, key: keyOf(m), max: g.maxHp(m) }) })) });
   const past = t => { const b = boardAt(g.events, t), c = m => m && { id: m.card, dmg: m.damage, en: m.energy, tool: m.tool, st: m.status, max: m.hp }; return { stadium: b.stadium, toPlay: 0, sides: b.sides.map(s => ({ act: c(s.active), bench: s.bench.map(c), hand: s.hand, discard: s.discard, pts: s.points })) }; };
   function slot(m, p, w, hits) {
     const at = `${p}:${w}`, can = seen === null && g.ask && !bot(g.ask.p) && g.ask.opts.some(o => o.at?.join(":") === at || (o.do === "bench" && w !== "active" && !m && g.ask.p === p && sel === `hand:${o.card}`));
@@ -48,17 +86,28 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     return `<button class="slot ${can ? "can" : ""} ${sel === at ? "sel" : ""} ${d ? "hurt" : ""}" data-at="${at}" aria-label="${esc(c.name)}, ${left} of ${m.max} HP"><span class="pic open">${face(m.id)}</span><span class="hp"><i style="width:${left / m.max * 100}%"></i><b>${left}</b></span><span class="en">${m.en.map(chip).join("")}${m.tool ? `<i class="e trainer" title="${esc(cardOf(m.tool).name)}">T</i>` : ""}</span>${m.st.length ? `<span class="st">${m.st.map(cap).map(esc).join(" ")}</span>` : ""}${d ? `<em>${d > 0 ? "−" + d : "+" + -d}</em>` : ""}</button>`;
   }
   const ribbons = n => [0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("");
-  const bar = (s, p) => `<div class="who ${g.ask && seen === null && g.who === p && g.turn ? "now" : ""}"><b>${esc(names[p])}</b><span class="pts" aria-label="${s.pts} points">${ribbons(s.pts)}</span><small>${s.n === undefined ? "" : `Deck ${s.n} · `}Hand ${s.hand.length} · Discard ${s.discard.length}</small>${s.next ? `<span class="zone" title="Energy now, then next">${s.cur ? chip(s.cur) : ""}<span class="nx">${chip(s.next)}</span></span>` : ""}</div>`;
+  const bar = (s, p) => `<div data-p="${p}" class="who ${g.ask && seen === null && g.who === p && g.turn ? "now" : ""}"><b>${esc(names[p])}</b><span class="pts" aria-label="${s.pts} points">${ribbons(s.pts)}</span><small>${s.n === undefined ? "" : `Deck ${s.n} · `}Hand ${s.hand.length} · Discard ${s.discard.length}</small>${s.next ? `<span class="zone" title="Energy now, then next">${s.cur ? chip(s.cur) : ""}<span class="nx">${chip(s.next)}</span></span>` : ""}</div>`;
   function words(e) {
     const n = e.p ? esc(names[e.p - 1]) : "", c = e.card && e.card !== "?" ? esc(cardOf(e.card).name) : "";
     switch (e.t) { case "turn": return null; case "active": return `${n} starts with ${c}`; case "bench": return `${n} benches ${c}`; case "evolve": return `${n} evolves into ${c}`; case "energy": return `${n} attaches ${chip(e.type)}`; case "attack": return `<b>${c ? c + ": " : ""}${esc(e.name)}</b>`; case "ability": return `${c} uses ${esc(e.name)}`; case "supporter": case "item": case "tool": case "stadium": return `${n} plays ${c}`;
       case "damage": return `${e.amount} damage to ${n}`; case "heal": return `${n} heals ${e.amount}`; case "ko": return `<b>${n}'s Pokémon is Knocked Out</b>`; case "point": return `<b>${n} gets ${e.amount} point${e.amount > 1 ? "s" : ""}</b>`; case "coin": return `Coin: ${e.results.join(", ")}`; case "switch": case "promote": return `${n} changes Active Pokémon`; case "status": return e.now.length ? `${n}'s Pokémon is ${e.now.map(esc).join(", ")}` : null; case "miss": return "The attack fails"; case "discard": return `${n} discards ${c}`; case "win": return `<b>${e.p ? `${n} wins: ` : "Tie: "}${esc(e.why)}</b>`; } return null;
   }
   function draw() {
+    const was = spots(), n0 = flash, news = seen === null && !g.log && g.events.length > n0, fxOn = showy() && !matchMedia("(prefers-reduced-motion:reduce)").matches; hold = 0; paint(news && fxOn ? g.events.slice(n0) : []);
+    if (news) hold = perform(was, !showy()); audio();
+  }
+  const keys = new WeakMap(); let uid = 0; const keyOf = m => { if (!keys.has(m)) keys.set(m, `m${++uid}`); return keys.get(m); };
+  function paint(ev) {
     const b = seen === null ? live() : past(seen), hits = {}, T = lastTurn(g.events), at = seen ?? T, mover = g.events.filter(e => e.t === "turn")[at - 1]?.p, me = mode === "ai" ? 0 : seen === null && g.ask ? g.ask.p : mover ? mover - 1 : 0;
     if (seen === null && !g.log) for (const e of g.events.slice(flash)) if (e.t === "damage" || e.t === "heal") { const k = `${e.p - 1}:${e.target}`; hits[k] = (hits[k] ?? 0) + (e.t === "damage" ? e.amount : -e.amount); }
     const row = (p, r) => `<div class="bench ${r}">${b.sides[p].bench.map((m, i) => slot(m, p, `bench${i}`, hits)).join("")}</div>`;
-    $("p-table").innerHTML = bar(b.sides[1], 1) + row(1, "top") + `<div class="arena"><div class="l">${slot(b.sides[0].act, 0, "active", hits)}</div><div class="mid"><span>Turn</span><b>${seen === null ? g.turn : seen}</b>${b.stadium ? `<button data-open="${b.stadium}">${esc(cardOf(b.stadium).name)}</button>` : ""}</div><div class="r">${slot(b.sides[1].act, 1, "active", hits)}</div></div>` + row(0, "low") + bar(b.sides[0], 0);
+    b.sides.forEach((s, i) => field.style.setProperty(`--g${i}`, `var(--c-${s.act ? cardOf(s.act.id).type : "colorless"})`));
+    const three = deep(); $("p-table").hidden = three; $("p-scene").hidden = $("p-bars").hidden = !three; field.classList.toggle("deep", three);
+    if (three) {
+      const can = new Set(); if (seen === null && g.ask && !bot(g.ask.p)) for (const o of g.ask.opts) if (o.at) can.add(o.at.join(":")); const motion = seen === null && !g.log && ($("p-fx").checked && !fast());
+      $("p-bars").innerHTML = bar(b.sides[0], 0) + `<div class="mid"><span>Turn</span><b>${seen === null ? g.turn : seen}</b></div>` + bar(b.sides[1], 1);
+      stage.update(b, { can, sel, motion, lag: ev.some(e => e.t === "attack") ? 700 : 0, kos: new Set(ev.filter(e => e.t === "ko").map(e => `${e.p - 1}:${e.target}`)) }); $("p-table").innerHTML = "";
+    } else $("p-table").innerHTML = bar(b.sides[1], 1) + row(1, "top") + `<div class="arena"><div class="l">${slot(b.sides[0].act, 0, "active", hits)}</div><div class="mid"><span>Turn</span><b>${seen === null ? g.turn : seen}</b>${b.stadium ? `<button data-open="${b.stadium}">${esc(cardOf(b.stadium).name)}</button>` : ""}</div><div class="r">${slot(b.sides[1].act, 1, "active", hits)}</div></div>` + row(0, "low") + bar(b.sides[0], 0);
     const hand = b.sides[me].hand, show = mode !== "watch" || $("p-hands").checked, use = c => seen === null && g.ask && !bot(g.ask.p) && g.ask.opts.some(o => o.card === c && o.hand !== undefined);
     $("p-hand").innerHTML = show ? hand.filter(c => c !== "?").map(c => `<button class="open ${use(c) ? "can" : ""} ${sel === `hand:${c}` ? "sel" : ""}" ${use(c) ? `data-hand="${c}"` : `data-open="${c}"`} aria-label="${esc(cardOf(c).name)}">${face(c)}</button>`).join("") : "";
     $("p-handof").textContent = show ? `${names[me]}'s hand` : ""; actions();
@@ -98,7 +147,7 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     try { for (let i = 0; i <= lastTurn(ev); i++) boardAt(ev, i); } catch (x) { return say(`That log doesn't add up: ${x.message}.`); }
     clearTimeout(timer); const v = /^# Turnmark battle log: (.+) vs (.+)$/m.exec(t); names = v ? [v[1], v[2]] : ["Player 1", "Player 2"]; mode = "log"; marks = new Set(); sel = null; seen = 0; const end = ev.find(e => e.t === "win");
     g = { log: true, events: ev, answers: [], ask: null, winner: end ? end.p : null, why: end?.why ?? "", turn: lastTurn(ev), who: -1 };
-    for (const e of ev) if (e.t === "win") e.why ??= "game over"; $("p-setup").hidden = true; $("p-game").hidden = false; $("p-said").textContent = ""; draw();
+    for (const e of ev) if (e.t === "win") e.why ??= "game over"; $("p-setup").hidden = true; $("p-game").hidden = false; $("p-said").textContent = ""; stage.clear(); stage.size(); draw();
   }
 
   // ---------- simulate
@@ -115,7 +164,7 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
     if (d.mode) return begin(d.mode, newSeed(), [sorted(picked("p-a")), sorted(picked("p-b"))]);
     if (d.k !== undefined) return answer(d.k); if (d.turn !== undefined) { seen = +d.turn === lastTurn(g.events) ? null : +d.turn; sel = null; draw(); return tick(); }
     if ("back" in d) { seen = null; draw(); return tick(); } if ("from" in d) return fromHere(); if ("clear" in d) { sel = null; return draw(); } if ("again" in d) return begin(mode, newSeed(), decks);
-    if ("new" in d) { clearTimeout(timer); $("p-game").hidden = true; $("p-setup").hidden = false; return fill(); }
+    if ("new" in d) { clearTimeout(timer); $("p-game").hidden = true; $("p-setup").hidden = false; large(false); fxs.clear(); audio(); return fill(); }
     if ("info" in d) return detail(sel.startsWith("hand:") ? sel.slice(5) : g.mon(+sel[0], sel.slice(2)).id);
     if (d.hand) { const os = g.ask.opts.filter(o => o.hand !== undefined && o.card === d.hand); if (g.ask.kind !== "turn" && os.length === 1) return answer(os[0].k); sel = sel === `hand:${d.hand}` ? null : `hand:${d.hand}`; return draw(); }
     if (d.at) { const [p, w] = d.at.split(":"), os = seen === null && g.ask && !bot(g.ask.p) ? g.ask.opts.filter(o => o.at?.join(":") === d.at) : []; const m = seen === null ? g.mon(+p, w) : null;
@@ -129,5 +178,5 @@ export async function start({ db, esc, chip, cap, face, picture, cardOf, detail,
   $("p-copy").onclick = () => copy(saved(), "Battle log", "p-said");
   $("p-save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([saved()], { type: "application/x-ndjson" })); a.download = `turnmark-${names.map(n => n.replace(/[^A-Za-z0-9]+/g, "-")).join("-vs-")}.battlelog.jsonl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("p-said").textContent = "Log saved to your downloads."; };
   $("o-go").onclick = () => load($("o-text").value); $("o-file").onchange = async e => { const f = e.target.files[0]; if (f) load(f.size > 5e6 ? "too big" : await f.text()); e.target.value = ""; };
-  fill(); return { fill: () => { if ($("p-game").hidden) fill(); tick(); }, open };
+  fill(); return { fill: () => { if ($("p-game").hidden) fill(); tick(); audio(); }, quiet: audio, open };
 }

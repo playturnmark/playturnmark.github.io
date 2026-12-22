@@ -130,7 +130,7 @@ function take(raw) {
   const bad = d.cards.find(([p, n]) => !db.prints[p] || !(n > 0)); if (bad) throw new Error(`There's no card ${bad[0]}.`);
   change(() => { store.decks.push(d); store.at = store.decks.length - 1; });
 }
-const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); if (v === "hand" && !hand) newHand(); if (v === "play") play?.fill(); };
+const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); if (v === "hand" && !hand) newHand(); if (v === "play") play?.fill(); else play?.quiet(); };
 
 // ---------- events
 document.addEventListener("click", e => {

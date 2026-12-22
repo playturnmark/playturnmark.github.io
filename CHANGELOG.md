@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.6.0 (2026-12-21)
+- 3D field: standing cards with thickness and shadows on a tilted table, with hanging banners behind it. On by default, with a 3D switch to go back to the flat field.
+- The camera leans in for attacks. Attackers lunge, targets get knocked back, and Knocked Out Pokémon fall over.
+- Cards slide between spots, spin when they evolve, and deck and discard piles shrink and grow.
+- Big damage and healing numbers, and 3D coin flips.
+- The stadium card lies on the table.
+- Shine on cards, with a rainbow shine on Pokémon ex.
+- Sound for attacks of every type, hits, Knock Outs, points, coins, Energy, evolving, healing, cards, turns and winning. All made in code.
+- Sound switch, volume slider and optional battle music. Choices are remembered.
+- Phones show the field upright, with Player 1 at the bottom. Computers show the sides left and right.
+- Fixed Benched Pokémon hidden behind the Active Pokémon, a card hanging off the edge, Energy sinking into the table and hard-to-read HP.
+
+## v0.5.0 (2026-12-21)
+- Much bigger field. On a computer the two sides face each other across the whole width.
+- Full screen button for the battle.
+- Effects for every type: attacks fly across the field and burst on the target. Also Energy, evolving, healing, Knock Outs and winning.
+- The field glows in the colors of the two Active Pokémon.
+- Attack, Ability and Trainer names slide in as they're used.
+- Effects can be switched off, and stay off for people who ask their device for less motion.
+
 ## v0.4.1 (2026-12-21)
 - Open a replay: choose a saved battle log, or paste a game link or log.
 - Saved logs carry the game code, so they reopen as a full game you can play on from.
