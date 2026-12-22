@@ -1,0 +1,126 @@
+// Trainer cards, written by hand from the card text.
+// ---- Supporters
+effect "A1-219", { requires countInPlayWhere(damaged && typeIs("Grass")) >= 1; onPlay { healChosen 50, where: typeIs("Grass") } }   // Erika
+effect "A1-220", { requires countInPlayWhere(typeIs("Water")) >= 1; onPlay { pickMine where: typeIs("Water"); flipUntil; attachPicked h, energyType: "Water" } }   // Misty
+effect "A1-221", { onPlay { turnBoost 30, where: nameIs("Ninetales") || nameIs("Rapidash") || nameIs("Magmar") } }   // Blaine
+effect "A1-222", { requires activeWhere(nameIs("Muk") || nameIs("Weezing")) && benchSize >= 1; onPlay { bounce where: isActive } }   // Koga
+effect "A1-224", { requires countInPlayWhere(nameIs("Golem") || nameIs("Onix")) >= 1; onPlay { attachPick 1, energyType: "Fighting", where: nameIs("Golem") || nameIs("Onix") } }   // Brock
+effect "A1-226", { requires activeWhere(nameIs("Raichu") || nameIs("Electrode") || nameIs("Electabuzz")) && benchEnergy("Lightning") >= 1; onPlay { moveToActive each: 1, energyType: "Lightning" } }   // Lt. Surge
+effect "A1a-066", { requires activeWhere(nameIs("Mew ex")) && benchSize >= 1; onPlay { bounce where: isActive } }   // Budding Expeditioner
+effect "A1a-067", { onPlay { guardTurn 10 } }   // Blue
+effect "A1a-068", { onPlay { turnRetreatLess 2 } }   // Leaf
+effect "A2-151", { requires deckSize >= 1; onPlay { takeRandom 1, where: nameIs("Glameow") || nameIs("Stunky") || nameIs("Croagunk") } }   // Team Galactic Grunt
+effect "A2-152", { onPlay { turnBoost 50, where: nameIs("Garchomp") || nameIs("Togekiss") } }   // Cynthia
+effect "A2-153", { requires countInPlayWhere(nameIs("Electivire") || nameIs("Luxray")) >= 1 && energyInDiscard("Lightning") >= 1; onPlay { pickMine where: nameIs("Electivire") || nameIs("Luxray"); fromDiscard 2, energyType: "Lightning", to: PICKED } }   // Volkner
+effect "A2-154", { requires countInPlayWhere(!isActive && hasAnyEnergy) >= 1; onPlay { moveEnergy energyType: "Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Dragon|Colorless" } }   // Dawn
+effect "A2-155", { onPlay { oppNewHand 3 - oppPoints } }   // Mars
+effect "A2a-072", { requires countInPlayWhere(damaged && hasEnergy("Water") >= 1) >= 1; onPlay { healEach 40, where: hasEnergy("Water") >= 1 } }   // Irida
+effect "A2a-073", { requires inDiscard(isBasic) >= 1; onPlay { fromPile 1, where: isBasic } }   // Celestic Town Elder
+effect "A2a-074", { onPlay { turnCostLess 2, where: nameIs("Snorlax") || nameIs("Heracross") || nameIs("Staraptor") } }   // Barry
+effect "A2a-075", { onPlay { guardTurn 20, where: typeIs("Metal") } }   // Adaman
+effect "A2b-069", { onPlay { oppNewHand oppHandSize; shuffleHandDraw handSize } }   // Iono
+effect "A2b-071", { onPlay { turnBoost 20, vs: "ex" } }   // Red
+effect "A2b-072", { requires oppEnergy >= 1; onPlay { flipUntil; discardRandom h, from: OPP } }   // Team Rocket Grunt
+effect "A3-150", { requires countInPlayWhere(nameIs("Alolan Marowak") || nameIs("Turtonator")) >= 1; onPlay { attachPick 2, energyType: "Fire", where: nameIs("Alolan Marowak") || nameIs("Turtonator"); endTurn } }   // Kiawe
+effect "A3-151", { requires countOppWhere(hasTool) >= 1; onPlay { discardOppTools each: 1 } }   // Guzma
+effect "A3-152", { requires countInPlayWhere(nameIs("Araquanid")) >= 1 && oppBenchSize >= 1; onPlay { gustWhere } }   // Lana
+effect "A3-153", { onPlay { turnBoost 30, where: nameIs("Alolan Golem") || nameIs("Vikavolt") || nameIs("Togedemaru") } }   // Sophocles
+effect "A3-154", { requires countInPlayWhere(damaged && (nameIs("Shiinotic") || nameIs("Tsareena"))) >= 1; onPlay { healChosen 999, where: nameIs("Shiinotic") || nameIs("Tsareena"); pickedDiscard 99 } }   // Mallow
+effect "A3-155", { requires countInPlayWhere(damaged && isStage2) >= 1; onPlay { healChosen 60, where: isStage2 } }   // Lillie
+effect "A3-148", { requires countInPlayWhere(damaged && (nameIs("Palossand") || nameIs("Mimikyu"))) >= 1; onPlay { moveDamage 40, to: OPP, where: nameIs("Palossand") || nameIs("Mimikyu") } }   // Acerola
+effect "A3a-067", { requires deckSize >= 1; onPlay { takeRandom 1, where: nameIs("Type: Null") || nameIs("Silvally") } }   // Gladion
+effect "A3b-068", { onPlay { turnBoost 30, where: nameIs("Decidueye ex") || nameIs("Incineroar ex") || nameIs("Primarina ex") } }   // Hau
+effect "A4-156", { onPlay { sureHeads } }   // Will
+effect "A4-157", { requires activeWhere(damaged) && benchSize >= 1; onPlay { switchSelf } }   // Lyra
+effect "A4-158", { requires oppHandSize >= 1; onPlay { oppHandToDeck where: isSupporter } }   // Silver
+effect "A4-159", { requires inDiscard(isPokemon && typeIs("Water")) >= 1; onPlay { flip 3; fromPile h, where: isPokemon && typeIs("Water") } }   // Fisher
+effect "A4-160", { onPlay { guardTurn 50, where: nameIs("Steelix") || nameIs("Skarmory ex") } }   // Jasmine
+effect "A4a-069", { requires countInPlayWhere(nameIs("Miltank") && (damaged || hasCondition)) >= 1; onPlay { healChosen 60, cure: 1, where: nameIs("Miltank") } }   // Whitney
+effect "A4a-070", { requires deckSize >= 1; onPlay { takeTop 4, where: isTool } }   // Traveling Merchant
+effect "B1-221", { requires countInPlayWhere(damaged && (nameIs("Carracosta") || nameIs("Jellicent"))) >= 1; onPlay { healChosen 70, where: nameIs("Carracosta") || nameIs("Jellicent") } }   // Marlon
+effect "B1-224", { requires countInPlayWhere(nameIs("Drifblim") || nameIs("Mismagius")) >= 1; onPlay { attachPick 1, energyType: "Psychic", each: 1, where: nameIs("Drifblim") || nameIs("Mismagius") } }   // Fantina
+effect "B1-226", { requires deckSize >= 1; onPlay { takeRandom 2, where: isBasic && maxHpOf <= 50 } }   // Lisia
+effect "B1a-069", { requires deckSize >= 1; onPlay { takeRandom 1, where: isMegaEx } }   // Serena
+effect "B2-149", { requires countInPlayWhere(damaged && typeIs("Psychic") && hasEnergy("Psychic") >= 2) >= 1; onPlay { healChosen 90, where: typeIs("Psychic") && hasEnergy("Psychic") >= 2; if healed > 0 { pickedDiscard 2, energyType: "Psychic" } } }   // Diantha
+effect "B2-150", { requires deckSize >= 1; onPlay { takeTop 4, where: isPokemon && isStage1 } }   // Sightseer
+effect "B2-151", { requires teamEnergyTypes >= 3 && countInPlayWhere(!isActive && hasAnyEnergy) >= 1; onPlay { moveToActive each: 1 } }   // Juggler
+effect "B2-152", { requires countInPlayWhere(nameIs("Galarian Obstagoon")) >= 1 && oppEnergy >= 1; onPlay { discardRandom 2, from: OPP } }   // Piers
+effect "B2a-088", { requires countOppWhere(hasAbility && hasAnyEnergy) >= 1; onPlay { discardRandom 1, from: OPP_TEAM, where: hasAbility } }   // Team Star Grunt
+effect "B2a-090", { onPlay { turnBoost 80, vs: "ex", where: nameIs("Pawmot") } }   // Nemona
+effect "B2a-091", { requires deckSize >= 1; onPlay { flip 1; if h == 1 { takeRandom 1, where: isItem }; if h == 0 { takeRandom 1, where: isTool } } }   // Arven
+effect "B2b-068", { requires countInPlayWhere(isMegaEx) + countOppWhere(isMegaEx) >= 1; onPlay { draw countInPlayWhere(isMegaEx) + countOppWhere(isMegaEx) } }   // Calem
+effect "B3-150", { requires deckSize >= 1; onPlay { takeRandom 1, where: isStadium } }   // Cabbie
+effect "B3-151", { onPlay { guardTurn 100, vs: "ex", where: nameIs("Watchog") || nameIs("Stoutland") } }   // Cheren
+effect "B3-152", { requires countInPlay >= 2 && countInPlayWhere(typeIs("Water") && !isEx) >= 1; onPlay { bounce where: typeIs("Water") && !isEx } }   // Parasol Lady
+effect "B3a-071", { requires deckSize >= 1; onPlay { takeRandom 1, where: isPokemon && isStage2 } }   // Juliana
+effect "B3b-067", { requires deckSize >= 1; onPlay { takeTop 4, where: isPokemon && hasMove("Puppy Pile") } }   // Puppy-Loving Girl
+effect "B3b-068", { requires turnsPlayed > 2 && countInPlayWhere(typeIs("Water") && maxHpOf <= 50) >= 1; onPlay { pickMine where: typeIs("Water") && maxHpOf <= 50; evolveRandom to: PICKED, where: typeIs("Water") } }   // Wallace
+effect "B4-152", { requires activeWhere(isStage1) && benchSize >= 1; onPlay { switchSelf } }   // Skyla
+effect "B4-153", { requires countInPlayWhere(isStage2) >= 1; onPlay { attachPick 1, energyType: "Colorless", where: isStage2 } }   // Wally
+effect "B4a-069", { requires deckSize >= 1; onPlay { flipUntil; takeRandom h, where: isPokemon && nameHas("Team Rocket") } }   // Team Rocket's Researcher
+effect "B4a-070", { onPlay { applyStatus CONFUSED; flip 1; if h == 0 { applyStatus CONFUSED, on: MINE } } }   // Team Rocket's Master Plan
+effect "C1-125", { onPlay { turnBoost 30, where: nameIs("Dewgong") || nameIs("Cloyster") || nameIs("Lapras") } }   // Lorelei
+effect "C1-128", { requires countInPlayWhere(nameIs("Whiscash") || nameIs("Paldean Clodsire")) >= 1; onPlay { attachPick 2, energyType: "Fighting", where: nameIs("Whiscash") || nameIs("Paldean Clodsire") } }   // Rika
+effect "C1-129", { requires deckSize >= 1; onPlay { takeRandom 2, where: nameIs("Super Potion") || nameIs("Max Repel") || nameIs("Full Heal") } }   // Poké Mart Guy
+effect "C1-130", { requires teamTypes >= 3 && benchSize >= 1; onPlay { switchSelf } }   // Rising Star
+effect "P-C-023", { onPlay { turnCostLess 2, where: nameIs("Bouffalant") || nameIs("Volcarona") } }   // Alder
+effect "C2-086", { onPlay { flip 1; if h == 1 { turnBoost 100, where: nameIs("Liepard") || nameIs("Bisharp") } } }   // Grimsley
+effect "C2-087", { onPlay { guardTurn 20, where: isBasic } }   // Young Expeditioner
+
+// ---- Items
+effect "P-A-003", { onPlay { revealHand } }   // Hand Scope
+effect "P-A-004", { requires deckSize >= 1; onPlay { peek 3 } }   // Pokédex
+effect "P-A-006", { onPlay { oppNewHand 3 } }   // Red Card
+effect "A1a-064", { requires oppInDiscard(isBasic) >= 1 && oppBenchSize < 3; onPlay { oppPileToBench } }   // Pokémon Flute
+effect "A1a-065", { requires deckSize >= 1; onPlay { takeTop 1, where: isPokemon && typeIs("Psychic"), keep: 1 } }   // Mythical Slab
+effect "A2-146", { requires inHand(isPokemon) >= 1 && inDeck(isPokemon) >= 1; onPlay { swapWithDeck where: isPokemon, take: isPokemon } }   // Pokémon Communication
+effect "A3-142", { requires activeWhere(damaged || hasCondition); onPlay { healActive 10; cureOne } }   // Big Malasada
+effect "A3-143", { requires inDiscard(isBasic && typeIs("Water")) >= 1; onPlay { fromPile 1, where: isBasic && typeIs("Water") } }   // Fishing Net
+effect "A3-145", { requires deckSize >= 1; onPlay { peek 1; may "Shuffle your deck?"; if yes == 1 { shuffleDeck } } }   // Rotom Dex
+effect "A3a-064", { requires oppActiveBasic && oppBenchSize >= 1; onPlay { oppSwitch } }   // Repel
+effect "A4-152", { requires oppActiveWhere(hasEnergy("Fire") >= 1); onPlay { discardRandom 1, from: OPP, energyType: "Fire" } }   // Squirt Bottle
+effect "B1-215", { requires oppEnergy >= 1; onPlay { flip 2; if h == 2 { discardRandom 1, from: OPP } } }   // Hitting Hammer
+effect "B1a-066", { onPlay { turnBoost 20, where: nameIs("Magneton") || nameIs("Heliolisk") } }   // Clemont's Backpack
+effect "B2a-086", { requires countInPlayWhere(!isActive && typeIs("Lightning")) >= 1; onPlay { flip 1; if h == 1 { attachPick 1, energyType: "Lightning", to: BENCH, where: typeIs("Lightning") } } }   // Electric Generator
+effect "B2b-065", { requires oppHandSize > 4; onPlay { oppHandDownTo 4 } }   // Nasty Notice
+effect "B2b-066", { requires handSize >= 3; onPlay { handToDeck 2; draw 1 } }   // Maintenance
+effect "B4-145", { requires deckSize >= 1; onPlay { flip 1; if h == 1 { takeRandom 1, where: isItem } } }   // Order Pad
+effect "B4a-068", { onPlay { addEffect RETREAT_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }   // Team Rocket's Goo-zooka
+effect "C1-119", { requires countInPlayWhere(damaged) >= 1; onPlay { pickMine; flipUntil; healPicked 20 * h } }   // Sweet Honey
+effect "C1-120", { requires countInPlayWhere(damaged && hasAnyEnergy) >= 1; onPlay { healChosen 40, where: hasAnyEnergy; if healed > 0 { pickedDiscard 1 } } }   // Super Potion
+effect "C1-121", { requires oppActiveWhere(isStage2) && oppBenchSize >= 1; onPlay { oppSwitch } }   // Max Repel
+effect "C1-122", { requires activeWhere(hasCondition); onPlay { cureActive } }   // Full Heal
+effect "P-C-009", { requires activeWhere(nameIs("Mega Mewtwo Y ex")) && benchEnergy("Psychic") >= 1; onPlay { moveToActive energyType: "Psychic", where: typeIs("Psychic") } }   // Genome Converter Y
+
+// ---- Tools
+effect "A2-148", { when DAMAGED, { if selfIsActive { damageAttacker 20 } } }   // Rocky Helmet
+effect "A2-149", { when EVERY_TURN_END, { if selfHasCondition { cureSelf; discardTool } } }   // Lum Berry
+effect "A3-146", { when DAMAGED, { if selfIsActive { applyStatus POISONED } } }   // Poison Barb
+effect "A3-147", { hpBonus 30, type: "Grass" }   // Leaf Cape
+effect "A3b-067", { when TURN_END, { if selfIsActive && selfDamage > 0 { healSelf 10 } } }   // Leftovers
+effect "A4-153", { takeLess 10, type: "Metal"; statusProof 1, type: "Metal" }   // Steel Apron
+effect "A4-154", { when DAMAGED, { if selfIsActive && selfIsType("Darkness") { oppRandomToDeck 1 } } }   // Dark Pendant
+effect "A4a-067", { retreatLess 1, type: "Water" }   // Inflatable Boat
+effect "B1-218", { when EVERY_TURN_END, { if selfHpLeft * 2 <= selfHpLeft + selfDamage { healSelf 30; discardTool } } }   // Sitrus Berry
+effect "B1-219", { takeLess 20, where: retreatOf >= 3 }   // Heavy Helmet
+effect "B1-220", { when KO_FOE, { draw 1 } }   // Lucky Mittens
+effect "B2-147", { benchProof 1 }   // Protective Poncho
+effect "B2-148", { takeLess 50, type: "Metal"; when OPP_TURN_END, { discardTool } }   // Metal Core Barrier
+effect "B2a-087", { retreatLess 9, where: isStage2 }   // Big Air Balloon
+effect "B3a-070", { boostSelf 20, where: isFuture }   // Future Booster Energy Capsule
+effect "B3b-065", { hpBonus 30, where: isStage1 }   // Elegant Cape
+effect "B4-149", { effectProof 1 }   // Clear Veil
+effect "C1-123", { takeLess 20, where: isBasic }   // Eviolite
+effect "C1-124", { boostSelf 30, where: nameIs("Pikachu ex") }   // Light Ball
+
+// ---- Stadiums
+effect "B2-154", { hpBonus 20, where: isBasic }   // Starting Plains
+effect "B2-155", { retreatLess 2, type: "Psychic" }   // Peculiar Plaza
+effect "B2a-093", { oncePerTurn; requires deckSize >= 1; onActivate { flip 1; if h == 1 { takeRandom 1, where: isPokemon } } }   // Mesagoza
+effect "B3-153", { oncePerTurn; requires deckSize >= 1; onActivate { takeRandom 1, where: isBasic && typeIs("Grass") } }   // Fragrant Forest
+effect "B3a-074", { oncePerTurn; requires inHand(isBasic) >= 1; onActivate { handToDeck 1, where: isBasic; draw 1 } }   // Area Zero
+effect "B3b-069", { oncePerTurn; requires handSize >= 1 && inDeck(isTool) >= 1; onActivate { swapWithDeck where: isAny, take: isTool } }   // Kid's Room
+effect "B4-154", { when TURN_END, { healEach 20, where: hasEnergy("Water") >= 1 } }   // Soothing Shore
+effect "B4a-072", { oncePerTurn; onActivate { flip 3; if h == 3 { drawUntil 7 } } }   // Arcade
+effect "C1-131", { oncePerTurn; requires deckSize >= 1; onActivate { flip 1; if h == 1 { draw 1 } } }   // Abandoned Station
+effect "C2-088", { benchProof 1 }   // Sunken Temple

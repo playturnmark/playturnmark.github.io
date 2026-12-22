@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7.0 (2026-12-21)
+- Card effects: 2,478 of 2,573 cards now do what their text says, up from about 970.
+- Attack and Ability text is turned into scripts by rules. Text the rules don't fully understand is left out and named before a game starts.
+- 118 Trainer cards added by hand: Supporters, Items, Tools and Stadiums.
+- Fossils can be played, evolved and discarded.
+- New in the rules: damage reduction and prevention, attack and retreat locks, cost changes, HP boosts, Tools and Stadiums that change the field, copied attacks, delayed damage, discarding from the deck, and more.
+- Energy pool on the table beside each player, with this turn's Energy and the next one. Tap it, then tap a Pokémon to attach.
+- Attach Energy button under the field.
+- Sample replay button in Play, under Open a replay.
+- The field shrinks to fit shorter windows so the buttons below it stay in view.
+- The battle log also lists Energy lost or moved, revealed cards, Tools removed and cards shuffled away.
+- Links made with older rules now say so instead of replaying wrongly. Saved logs still open.
+- Tests now play every card in random games and force every attack and Ability.
+
 ## v0.6.0 (2026-12-21)
 - 3D field: standing cards with thickness and shadows on a tilted table, with hanging banners behind it. On by default, with a 3D switch to go back to the flat field.
 - The camera leans in for attacks. Attackers lunge, targets get knocked back, and Knocked Out Pokémon fall over.

@@ -3,6 +3,8 @@ Uses Arcana Forge's own parser, unchanged, so both projects read exactly the sam
 import glob, json, os, sys
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(here, 'tools'))
 from arcana_parser import parse
+import subprocess
+subprocess.run([sys.executable, os.path.join(here, 'tools', 'translate_effects.py')], check=True)
 cards = json.load(open(os.path.join(here, 'data', 'cards.json'), encoding='utf8'))['cards']
 def clean(n):
     if isinstance(n, dict): return {k: clean(v) for k, v in n.items() if k != 'line' and v not in ([], {})}

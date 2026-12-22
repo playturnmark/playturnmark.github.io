@@ -29,8 +29,11 @@ export function apply(b: Board, e: Ev): Board {
     case "hand": s.hand = e.cards.map((c: any) => c.card ?? "?"); break;
     case "draw": s.hand.push(e.card ?? "?"); break;
     case "active": fromHand(e.card); set("active", mon()); break;
-    case "bench": fromHand(e.card); set(`bench${e.slot}` as Where, mon()); break;
-    case "evolve": { fromHand(e.card); const m = get(e.target); m.under.push(m.card); m.card = e.card; m.hp = e.hp; m.status = []; break; }
+    case "bench": if (e.from === "discard") s.discard.splice(s.discard.lastIndexOf(e.card), 1); else if (!e.from) fromHand(e.card); set(`bench${e.slot}` as Where, mon()); break;
+    case "hp": get(e.target).hp = e.hp; break;
+    case "hand_to_deck": fromHand(e.card); break;
+    case "devolve": { const m = get(e.target); m.under.pop(); m.card = e.card; m.hp = e.hp; s.hand.push(e.back); break; }
+    case "evolve": { if (!e.from) fromHand(e.card); const m = get(e.target); m.under.push(m.card); m.card = e.card; m.hp = e.hp; m.status = []; break; }
     case "move_energy": { const a = get(e.from).energy; a.splice(a.indexOf(e.type), 1); get(e.target).energy.push(e.type); break; }
     case "energy": get(e.target).energy.push(e.type); break;
     case "discard_energy": { const m = get(e.target), i = m.energy.indexOf(e.type); if (i < 0) throw new Error(`no ${e.type} energy to discard`); m.energy.splice(i, 1); break; }
@@ -40,8 +43,8 @@ export function apply(b: Board, e: Ev): Board {
     case "stadium": fromHand(e.card); b.stadium = e.card; break;
     case "stadium_off": b.stadium = null; s.discard.push(e.card); break;
     case "recover": s.discard.splice(s.discard.lastIndexOf(e.card), 1); s.hand.push(e.card); break;
-    case "discard": fromHand(e.card); s.discard.push(e.card); break;
-    case "to_hand": case "to_deck": { const m = get(e.target); if (m.tool) s.discard.push(m.tool); if (e.t === "to_hand") s.hand.push(...m.under, m.card); set(e.target, null); break; }
+    case "discard": if (!e.from) fromHand(e.card); s.discard.push(e.card); break;
+    case "to_hand": case "to_deck": case "to_discard": { const m = get(e.target); if (m.tool) s.discard.push(m.tool); if (e.t === "to_hand") s.hand.push(...m.under, m.card); if (e.t === "to_discard") s.discard.push(...m.under, m.card); set(e.target, null); break; }
     case "damage": get(e.target).damage += e.amount; break;      // p = whose Pokémon is hurt
     case "heal": { const m = get(e.target); m.damage = Math.max(0, m.damage - e.amount); break; }
     case "status": get(e.target).status = e.now; break;
@@ -65,8 +68,8 @@ export function lastTurn(events: Ev[]): number { return events.filter(e => e.t =
 
 /** What one player may see during a live game. The other player's hidden cards never leave the server. */
 export function redact(e: Ev, viewer: 1 | 2): Ev {
-  if (e.p === viewer || !["hand", "draw"].includes(e.t)) return e;
-  return e.t === "hand" ? { ...e, cards: e.cards.map(() => ({})) } : { t: "draw", p: e.p };
+  if (e.p === viewer || !["hand", "draw", "hand_to_deck"].includes(e.t)) return e;
+  if (e.t === "hand_to_deck") return { t: e.t, p: e.p }; return e.t === "hand" ? { ...e, cards: e.cards.map(() => ({})) } : { t: "draw", p: e.p };
 }
 /** Plain battle log, one event per line, for replay viewers and video tools. */
 export function toBattleLog(r: Replay): string {

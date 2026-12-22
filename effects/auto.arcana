@@ -1,0 +1,5978 @@
+// Written by tools/translate_effects.py from the card text. Do not edit: put corrections in another file.
+// Venusaur
+effect "A1-003", {
+    move "Mega Drain", { onAttack { damage 80; healSelf 30 } }
+}
+// Venusaur ex
+effect "A1-004", {
+    move "Giant Bloom", { onAttack { damage 100; healSelf 30 } }
+}
+// Caterpie
+effect "A1-005", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon && typeIs("Grass") } }
+}
+// Butterfree
+effect "A1-007", {
+    ability "Powder Heal", {
+        oncePerTurn
+        requires countInPlayWhere(damaged) >= 1
+        onActivate { healEach 20 }
+    }
+}
+// Vileplume
+effect "A1-013", {
+    move "Soothing Scent", { onAttack { damage 80; applyStatus ASLEEP } }
+}
+// Venomoth
+effect "A1-017", {
+    move "Poison Powder", { onAttack { damage 30; applyStatus POISONED } }
+}
+// Victreebel
+effect "A1-020", {
+    ability "Fragrance Trap", {
+        oncePerTurn
+        requires selfIsActive && oppBenchSize >= 1 && countOppWhere(!isActive && isBasic) >= 1
+        onActivate { gustWhere where: isBasic }
+    }
+}
+// Exeggutor
+effect "A1-022", {
+    move "Stomp", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Exeggutor ex
+effect "A1-023", {
+    move "Tropical Swing", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 40, 0) } }
+}
+// Tangela
+effect "A1-024", {
+    move "Absorb", { onAttack { damage 40; healSelf 10 } }
+}
+// Pinsir
+effect "A1-026", {
+    move "Double Horn", { onAttack { flip 2; damage 0 + 50 * h } }
+}
+// Petilil
+effect "A1-029", {
+    move "Blot", { onAttack { damage 10; healSelf 10 } }
+}
+// Lilligant
+effect "A1-030", {
+    move "Leaf Supply", { onAttack { damage 50; attachPick 1, energyType: "Grass", to: BENCH, where: typeIs("Grass") } }
+}
+// Skiddo
+effect "A1-031", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Charizard
+effect "A1-035", {
+    move "Fire Spin", { onAttack { damage 150; discardEnergy 2, energyType: "Fire" } }
+}
+// Charizard ex
+effect "A1-036", {
+    move "Crimson Storm", { onAttack { damage 200; discardEnergy 2, energyType: "Fire" } }
+}
+// Vulpix
+effect "A1-037", {
+    move "Tail Whip", { onAttack { flip 1; if h >= 1 { addEffect NO_ATTACK, on: OPP_ACTIVE, turns: 1 } } }
+}
+// Ninetales
+effect "A1-038", {
+    move "Flamethrower", { onAttack { damage 90; discardEnergy 1, energyType: "Fire" } }
+}
+// Arcanine
+effect "A1-040", {
+    move "Heat Tackle", { onAttack { damage 100; damageSelf 20 } }
+}
+// Arcanine ex
+effect "A1-041", {
+    move "Inferno Onrush", { onAttack { damage 120; damageSelf 20 } }
+}
+// Flareon
+effect "A1-045", {
+    move "Flamethrower", { onAttack { damage 110; discardEnergy 1, energyType: "Fire" } }
+}
+// Moltres
+effect "A1-046", {
+    move "Sky Attack", { onAttack { flip 1; if !(h == 0) { damage 130 } } }
+}
+// Moltres ex
+effect "A1-047", {
+    move "Inferno Dance", { onAttack { flip 3; attachPick h, energyType: "Fire", spread: 1, to: BENCH, where: typeIs("Fire") } }
+}
+// Centiskorch
+effect "A1-052", {
+    move "Fire Blast", { onAttack { damage 130; discardEnergy 1, energyType: "Fire" } }
+}
+// Blastoise
+effect "A1-055", {
+    move "Hydro Pump", { onAttack { damage 80 + ifElse(extraEnergy("Water") >= 2, 60, 0) } }
+}
+// Blastoise ex
+effect "A1-056", {
+    move "Hydro Bazooka", { onAttack { damage 100 + ifElse(extraEnergy("Water") >= 2, 60, 0) } }
+}
+// Psyduck
+effect "A1-057", {
+    move "Headache", { onAttack { damage 10; lock "supporter" } }
+}
+// Poliwrath
+effect "A1-061", {
+    ability "Counterattack", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Tentacruel
+effect "A1-063", {
+    move "Poison Tentacles", { onAttack { damage 50; applyStatus POISONED } }
+}
+// Cloyster
+effect "A1-067", {
+    ability "Shell Armor", {
+        takeLess 10
+    }
+}
+// Kingler
+effect "A1-069", {
+    move "KO Crab", { onAttack { flip 2; damage 80 + ifElse(h == 2, 80, 0) } }
+}
+// Seadra
+effect "A1-071", {
+    move "Water Arrow", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Seaking
+effect "A1-073", {
+    move "Horn Hazard", { onAttack { flip 1; if !(h == 0) { damage 80 } } }
+}
+// Gyarados
+effect "A1-078", {
+    move "Hyper Beam", { onAttack { damage 100; discardRandom 1 * 1, from: OPP } }
+}
+// Lapras
+effect "A1-079", {
+    move "Hydro Pump", { onAttack { damage 20 + ifElse(extraEnergy("Water") >= 3, 70, 0) } }
+}
+// Vaporeon
+effect "A1-080", {
+    move "Bubble Drain", { onAttack { damage 60; healSelf 30 } }
+}
+// Omastar
+effect "A1-082", {
+    move "Ancient Whirlpool", { onAttack { damage 70; addEffect NO_ATTACK, on: OPP_ACTIVE, turns: 1 } }
+}
+// Articuno
+effect "A1-083", {
+    move "Ice Beam", { onAttack { flip 1; damage 60; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Articuno ex
+effect "A1-084", {
+    move "Blizzard", { onAttack { damage 80; damageEach 10, from: OPP_BENCH } }
+}
+// Bruxish
+effect "A1-091", {
+    move "Second Strike", { onAttack { damage 10 + ifElse(oppDamage > 0, 60, 0) } }
+}
+// Frosmoth
+effect "A1-093", {
+    move "Powder Snow", { onAttack { damage 40; applyStatus ASLEEP } }
+}
+// Raichu
+effect "A1-095", {
+    move "Thunderbolt", { onAttack { damage 140; discardEnergy ALL } }
+}
+// Electabuzz
+effect "A1-101", {
+    move "Thunder Punch", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 40, 0); if h == 0 { damageSelf 20 } } }
+}
+// Jolteon
+effect "A1-102", {
+    move "Pin Missile", { onAttack { flip 4; damage 0 + 40 * h } }
+}
+// Zapdos
+effect "A1-103", {
+    move "Raging Thunder", { onAttack { damage 100; damageMine 30, from: BENCH } }
+}
+// Eelektross
+effect "A1-109", {
+    move "Thunder Fang", { onAttack { flip 1; damage 80; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Heliolisk
+effect "A1-111", {
+    move "Quick Attack", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 40, 0) } }
+}
+// Pincurchin
+effect "A1-112", {
+    move "Thunder Shock", { onAttack { flip 1; damage 30; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Abra
+effect "A1-115", {
+    move "Teleport", { onAttack { switchSelf } }
+}
+// Alakazam
+effect "A1-117", {
+    move "Psychic", { onAttack { damage 60 + 30 * oppEnergy } }
+}
+// Gengar
+effect "A1-122", {
+    move "Bother", { onAttack { damage 50; lock "supporter" } }
+}
+// Gengar ex
+effect "A1-123", {
+    ability "Shadowy Spellbind", {
+        noSupporters
+    }
+}
+// Hypno
+effect "A1-125", {
+    ability "Sleep Pendulum", {
+        oncePerTurn
+        onActivate { flip 1; if h == 1 { applyStatus ASLEEP } }
+    }
+}
+// Mr. Mime
+effect "A1-126", {
+    move "Barrier Attack", { onAttack { damage 30; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Jynx
+effect "A1-127", {
+    move "Psychic", { onAttack { damage 30 + 20 * oppEnergy } }
+}
+// Mewtwo
+effect "A1-128", {
+    move "Power Blast", { onAttack { damage 120; discardEnergy 2, energyType: "Psychic" } }
+}
+// Gardevoir
+effect "A1-132", {
+    ability "Psy Shadow", {
+        oncePerTurn
+        requires activeIsType("Psychic")
+        onActivate { if activeIsType("Psychic") { attachFromZone 1, energyType: "Psychic", to: ACTIVE } }
+    }
+}
+// Golurk
+effect "A1-136", {
+    move "Double Lariat", { onAttack { flip 2; damage 0 + 100 * h } }
+}
+// Dugtrio
+effect "A1-140", {
+    move "Dig", { onAttack { flip 1; damage 40; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Primeape
+effect "A1-142", {
+    move "Fight Back", { onAttack { damage 40 + ifElse(selfDamage > 0, 60, 0) } }
+}
+// Golem
+effect "A1-149", {
+    move "Double-Edge", { onAttack { damage 150; damageSelf 50 } }
+}
+// Cubone
+effect "A1-151", {
+    move "Growl", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Marowak ex
+effect "A1-153", {
+    move "Bonemerang", { onAttack { flip 2; damage 0 + 80 * h } }
+}
+// Hitmonlee
+effect "A1-154", {
+    move "Stretch Kick", { onAttack { damageChosen 30, from: OPP_BENCH } }
+}
+// Kabutops
+effect "A1-159", {
+    move "Leech Life", { onAttack { damage 50; healSelf dealt } }
+}
+// Grapploct
+effect "A1-163", {
+    move "Knock Back", { onAttack { damage 70; oppSwitch } }
+}
+// Arbok
+effect "A1-165", {
+    move "Corner", { onAttack { damage 60; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Nidoran♀
+effect "A1-166", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Nidoran♂")) } }
+}
+// Nidoqueen
+effect "A1-168", {
+    move "Lovestrike", { onAttack { damage 80 + 50 * countInPlayWhere(!isActive && (nameIs("Nidoking"))) } }
+}
+// Nidoking
+effect "A1-171", {
+    move "Poison Horn", { onAttack { damage 90; applyStatus POISONED } }
+}
+// Grimer
+effect "A1-174", {
+    move "Poison Gas", { onAttack { damage 10; applyStatus POISONED } }
+}
+// Muk
+effect "A1-175", {
+    move "Venoshock", { onAttack { damage 70 + ifElse(oppIs("Poisoned"), 50, 0) } }
+}
+// Weezing
+effect "A1-177", {
+    ability "Gas Leak", {
+        oncePerTurn
+        requires selfIsActive
+        onActivate { applyStatus POISONED }
+    }
+}
+// Mawile
+effect "A1-178", {
+    move "Crunch", { onAttack { flip 1; damage 20; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Meltan
+effect "A1-181", {
+    move "Amass", { onAttack { attachFromZone 1, energyType: "Metal" } }
+}
+// Melmetal
+effect "A1-182", {
+    ability "Hard Coat", {
+        takeLess 20
+    }
+}
+// Dragonite
+effect "A1-185", {
+    move "Draco Meteor", { onAttack { damageRandom 50, 4, from: OPP_ANY } }
+}
+// Pidgeot
+effect "A1-188", {
+    ability "Drive Off", {
+        oncePerTurn
+        requires oppBenchSize >= 1
+        onActivate { oppSwitch }
+    }
+}
+// Fearow
+effect "A1-192", {
+    move "Drill Run", { onAttack { flip 1; damage 50; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Wigglytuff ex
+effect "A1-195", {
+    move "Sleepy Song", { onAttack { damage 80; applyStatus ASLEEP } }
+}
+// Meowth
+effect "A1-196", {
+    move "Pay Day", { onAttack { damage 10; draw 1 } }
+}
+// Persian
+effect "A1-197", {
+    move "Shadow Claw", { onAttack { flip 1; damage 40; if h >= 1 { oppRandomDiscard 1, where: isAny } } }
+}
+// Lickitung
+effect "A1-201", {
+    move "Continuous Lick", { onAttack { flipUntil; damage 0 + 60 * h } }
+}
+// Kangaskhan
+effect "A1-203", {
+    move "Dizzy Punch", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Ditto
+effect "A1-205", {
+    move "Copy Anything", { onAttack { copyAttack from: OPP_ANY, pay: 1 } }
+}
+// Porygon
+effect "A1-209", {
+    ability "Data Scan", {
+        oncePerTurn
+        onActivate { peek 1 }
+    }
+}
+// Aerodactyl
+effect "A1-210", {
+    move "Primal Wingbeat", { onAttack { flip 1; if h >= 1 { shuffleAway from: OPP } } }
+}
+// Cinccino
+effect "A1-213", {
+    move "Do the Wave", { onAttack { damage 0 + 30 * benchSize } }
+}
+// Mew
+effect "A1-283", {
+    move "Psy Report", { onAttack { damage 20; revealHand } }
+}
+// Lapras ex
+effect "P-A-014", {
+    move "Bubble Drain", { onAttack { damage 80; healSelf 20 } }
+}
+// Mankey
+effect "P-A-017", {
+    move "Reckless Charge", { onAttack { damage 30; damageSelf 10 } }
+}
+// Haunter
+effect "P-A-020", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 50 } } }
+}
+// Jigglypuff
+effect "P-A-022", {
+    move "Sing", { onAttack { applyStatus ASLEEP } }
+}
+// Volcarona
+effect "P-A-028", {
+    move "Volcanic Ash", { onAttack { discardEnergy 2, energyType: "Fire"; damageChosen 80, from: OPP_ANY } }
+}
+// Eevee
+effect "P-A-030", {
+    move "Growl", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Piplup
+effect "P-A-034", {
+    move "Nap", { onAttack { healSelf 20 } }
+}
+// Electivire
+effect "P-A-036", {
+    move "Exciting Voltage", { onAttack { damage 40 + ifElse(extraEnergy("Lightning") >= 2, 80, 0) } }
+}
+// Cresselia ex
+effect "P-A-037", {
+    ability "Lunar Plumage", {
+        when ZONE_ENERGY, { if attachedType == "Psychic" { healSelf 20 } }
+    }
+}
+// Misdreavus
+effect "P-A-038", {
+    move "Confuse Ray", { onAttack { applyStatus CONFUSED } }
+}
+// Skarmory
+effect "P-A-039", {
+    move "Metal Arms", { onAttack { damage 20 + ifElse(selfHasTool, 30, 0) } }
+}
+// Darkrai ex
+effect "P-A-042", {
+    ability "Nightmare Aura", {
+        when ZONE_ENERGY, { if attachedType == "Darkness" { damageOppActive 20 } }
+    }
+}
+// Cherrim
+effect "P-A-043", {
+    move "Leech Seed", { onAttack { damage 60; healSelf 20 } }
+}
+// Raichu
+effect "P-A-044", {
+    ability "Resilience Link", {
+        takeLess 30, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+    move "Spark", { onAttack { damage 40; damageChosen 20, from: OPP_BENCH } }
+}
+// Nosepass
+effect "P-A-045", {
+    move "Iron Defense", { onAttack { flip 1; if h >= 1 { addEffect PREVENT, on: SELF, turns: 1 } } }
+}
+// Staraptor
+effect "P-A-047", {
+    ability "Defensive Whirlwind", {
+        takeLessFromFighting 30
+    }
+}
+// Manaphy
+effect "P-A-048", {
+    move "Oceanic Gift", { onAttack { attachPick 2, energyType: "Water", differ: 1, to: BENCH } }
+}
+// Snorlax
+effect "P-A-049", {
+    move "Collapse", { onAttack { damage 100; applyStatus ASLEEP, on: SELF } }
+}
+// Cyclizar
+effect "P-A-051", {
+    move "Overacceleration", { onAttack { damage 20; addEffect PLUS, on: SELF, turns: 2, n: 20, s: "Overacceleration" } }
+}
+// Sprigatito
+effect "P-A-052", {
+    move "Cry for Help", { onAttack { takeRandom 1, where: isPokemon && typeIs("Grass") } }
+}
+// Floatzel
+effect "P-A-053", {
+    move "Attack the Wound", { onAttack { damage 10 + ifElse(oppDamage > 0, 60, 0) } }
+}
+// Pawmot
+effect "P-A-054", {
+    ability "Counterattack", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Machamp
+effect "P-A-055", {
+    move "Power Press", { onAttack { damage 70 + ifElse(extraEnergy("Fighting") >= 2, 50, 0) } }
+}
+// Ekans
+effect "P-A-056", {
+    move "Poison Sting", { onAttack { applyStatus POISONED } }
+}
+// Pachirisu
+effect "P-A-058", {
+    move "Plasma", { onAttack { damage 10; attachPick 1, energyType: "Lightning", to: BENCH, where: typeIs("Lightning") } }
+}
+// Exeggcute
+effect "P-A-060", {
+    move "Growth Spurt", { onAttack { attachFromZone 1, energyType: "Grass" } }
+}
+// Rayquaza
+effect "P-A-063", {
+    move "Spiral Rush", { onAttack { flipUntil; damage 70 + 30 * h } }
+}
+// Rayquaza ex
+effect "P-A-064", {
+    move "Draco Meteor", { onAttack { damageRandom 40, 4, from: OPP_ANY } }
+}
+// Mimikyu
+effect "P-A-066", {
+    move "Shadow Hit", { onAttack { damage 60; damageMine 20 } }
+}
+// Cosmog
+effect "P-A-067", {
+    move "Teleport", { onAttack { switchSelf } }
+}
+// Lycanroc
+effect "P-A-068", {
+    move "Crunch", { onAttack { flip 1; damage 80; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Alolan Exeggutor
+effect "P-A-069", {
+    move "Tropical Hammer", { onAttack { flip 1; if !(h == 0) { damage 150 } } }
+}
+// Alolan Ninetales
+effect "P-A-070", {
+    move "Blizzard", { onAttack { damage 60; damageEach 20, from: OPP_BENCH } }
+}
+// Alolan Grimer
+effect "P-A-072", {
+    move "Poison Gas", { onAttack { applyStatus POISONED } }
+}
+// Toucannon
+effect "P-A-073", {
+    move "Beak Blast", { onAttack { flip 1; damage 80; if h >= 1 { applyStatus BURNED } } }
+}
+// Blacephalon
+effect "P-A-076", {
+    move "Beat Punk", { onAttack { damage 130; damageSelf 70 } }
+}
+// Xurkitree
+effect "P-A-077", {
+    move "Electronica", { onAttack { damage 60; applyStatus CONFUSED } }
+}
+// Dawn Wings Necrozma
+effect "P-A-078", {
+    move "Psychobilly", { onAttack { damage 100; damageSelf 30 } }
+}
+// Dusk Mane Necrozma
+effect "P-A-079", {
+    move "Black Metal", { onAttack { damage 100; discardEnergy 1, energyType: "Metal" } }
+}
+// Stakataka
+effect "P-A-080", {
+    move "Brass Rock", { onAttack { damage 40; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Ultra Necrozma ex
+effect "P-A-081", {
+    move "Shoegaze", { onAttack { damage 120; millSelf 5; millOpp 5 } }
+}
+// Poipole
+effect "P-A-082", {
+    move "2-Step", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Tapu Koko ex
+effect "P-A-084", {
+    move "Plasma Hurricane", { onAttack { damage 20; attachFromZone 1, energyType: "Lightning" } }
+}
+// Vanillite
+effect "P-A-085", {
+    move "Sweets Relay", { onAttack { damage 10 + ifElse(usedLastTurn("Sweets Relay"), 20, 0) } }
+}
+// Jolteon
+effect "P-A-086", {
+    move "Beginning Bolt", { onAttack { damage 40 + ifElse(evolvedNow, 20, 0) } }
+}
+// Alcremie
+effect "P-A-087", {
+    move "Sweets Overload", { onAttack { damage 0 + 40 * timesUsed("Sweets Relay") } }
+}
+// Dragonair
+effect "P-A-088", {
+    move "Shed Skin", { onAttack { healSelf 30 } }
+}
+// Audino
+effect "P-A-089", {
+    move "Drain Slap", { onAttack { damage 40; healSelf 10 } }
+}
+// Togedemaru
+effect "P-A-090", {
+    move "Bristling Spikes", { onAttack { damage 30; addEffect THORNS, on: SELF, turns: 1, n: 30 } }
+}
+// Greedent
+effect "P-A-091", {
+    move "Enhanced Fang", { onAttack { damage 50 + ifElse(selfHasTool, 50, 0) } }
+}
+// Cleffa
+effect "P-A-093", {
+    move "Twinkly Call", { onAttack { takeRandom 1, where: isPokemon } }
+}
+// Horsea
+effect "P-A-094", {
+    move "Water Arrow", { onAttack { damageChosen 10, from: OPP_ANY } }
+}
+// Chinchou
+effect "P-A-095", {
+    move "Luring Glow", { onAttack { flip 1; if h >= 1 { gustWhere } } }
+}
+// Houndoom
+effect "P-A-096", {
+    move "Diving Swipe", { onAttack { damage 70; oppRandomDiscard 1, where: isAny } }
+}
+// Kangaskhan
+effect "P-A-097", {
+    move "Cross-Cut", { onAttack { damage 20 + ifElse(oppActiveEvolved, 40, 0) } }
+}
+// Blissey ex
+effect "P-A-098", {
+    move "Happy Punch", { onAttack { flip 1; damage 100; if h >= 1 { healSelf 60 } } }
+}
+// Latias
+effect "P-A-101", {
+    move "Crossing Flights", { onAttack { damage 20 + ifElse(countInPlayWhere(!isActive && nameIs("Latios")) >= 1, 20, 0) } }
+}
+// Tropius
+effect "P-A-102", {
+    move "Double Smash", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Poliwag
+effect "P-A-103", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Milotic
+effect "P-A-104", {
+    ability "Healing Ripples", {
+        optional
+        when EVOLVED, { healChosen 60, where: typeIs("Water") }
+    }
+}
+// Zoroark
+effect "P-A-106", {
+    ability "Illusive Trickery", {
+        when KO_FOE, { addEffect IMMUNE, on: SELF, turns: 1 }
+    }
+}
+// Miltank
+effect "P-A-107", {
+    move "Rolling Frenzy", { onAttack { damage 10; addEffect PLUS, on: SELF, turns: 99, n: 30, s: "Rolling Frenzy" } }
+}
+// Phanpy
+effect "P-A-108", {
+    move "Flail", { onAttack { damage selfDamage } }
+}
+// Eevee ex
+effect "P-A-109", {
+    ability "Veevee 'volve", {
+        eeveeEvolve
+    }
+}
+// Pikachu
+effect "P-A-111", {
+    move "Quick Attack", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Raichu ex
+effect "P-A-112", {
+    move "Volt Tackle", { onAttack { damage 130; damageSelf 30 } }
+}
+// Mimikyu
+effect "P-A-113", {
+    move "Try to Imitate", { onAttack { flip 1; if h >= 1 { copyAttack from: OPP } } }
+}
+// Machamp
+effect "P-A-114", {
+    move "Hurricane Punch", { onAttack { flip 4; damage 0 + 50 * h } }
+}
+// Regigigas
+effect "P-A-115", {
+    move "Raging Hammer", { onAttack { damage 50 + selfDamage } }
+}
+// Shaymin
+effect "P-A-116", {
+    ability "Fragrant Flower Garden", {
+        oncePerTurn
+        requires countInPlayWhere(damaged) >= 1
+        onActivate { healEach 10 }
+    }
+}
+// Absol
+effect "P-A-117", {
+    move "Leap Over", { onAttack { damageChosen 30, from: OPP_BENCH } }
+}
+// Exeggutor
+effect "A1a-002", {
+    move "Psychic", { onAttack { damage 80 + 20 * oppEnergy } }
+}
+// Celebi ex
+effect "A1a-003", {
+    move "Powerful Bloom", { onAttack { flip selfEnergy; damage 0 + 50 * h } }
+}
+// Shiinotic
+effect "A1a-008", {
+    move "Flickering Spores", { onAttack { damage 50; applyStatus ASLEEP } }
+}
+// Dhelmise
+effect "A1a-009", {
+    move "Energy Whip", { onAttack { damage 20 + ifElse(extraEnergy("Grass") >= 3, 70, 0) } }
+}
+// Ponyta
+effect "A1a-010", {
+    move "Stomp", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Rapidash
+effect "A1a-011", {
+    move "Rising Lunge", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 60, 0) } }
+}
+// Magmar
+effect "A1a-012", {
+    move "Fire Blast", { onAttack { damage 80; discardEnergy 2, energyType: "Fire" } }
+}
+// Salandit
+effect "A1a-015", {
+    move "Venoshock", { onAttack { damage 10 + ifElse(oppIs("Poisoned"), 40, 0) } }
+}
+// Salazzle
+effect "A1a-016", {
+    move "Poison Claws", { onAttack { damage 30; applyStatus POISONED } }
+}
+// Magikarp
+effect "A1a-017", {
+    move "Leap Out", { onAttack { switchSelf } }
+}
+// Gyarados ex
+effect "A1a-018", {
+    move "Rampaging Whirlpool", { onAttack { damage 140; discardRandom 1, from: ALL } }
+}
+// Lumineon
+effect "A1a-021", {
+    move "Aqua Liner", { onAttack { damageChosen 50, from: OPP_BENCH } }
+}
+// Drednaw
+effect "A1a-023", {
+    move "Crunch", { onAttack { flip 1; damage 70; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Cramorant
+effect "A1a-024", {
+    move "Dive", { onAttack { flip 1; damage 60; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Pikachu
+effect "A1a-025", {
+    move "Circle Circuit", { onAttack { damage 0 + 10 * countInPlayWhere(!isActive && typeIs("Lightning")) } }
+}
+// Raichu
+effect "A1a-026", {
+    move "Gigashock", { onAttack { damage 60; damageEach 20, from: OPP_BENCH } }
+}
+// Electabuzz
+effect "A1a-027", {
+    move "Thunder Spear", { onAttack { damageChosen 40, from: OPP_ANY } }
+}
+// Galvantula
+effect "A1a-029", {
+    move "Electroweb", { onAttack { damage 70; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Dedenne
+effect "A1a-030", {
+    move "Thunder Shock", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Mew ex
+effect "A1a-032", {
+    move "Genome Hacking", { onAttack { copyAttack from: OPP } }
+}
+// Sigilyph
+effect "A1a-033", {
+    move "Spike Draw", { onAttack { damage 10; draw 1 } }
+}
+// Beheeyem
+effect "A1a-035", {
+    move "Mind Jack", { onAttack { damage 10 + 20 * oppBenchSize } }
+}
+// Flabébé
+effect "A1a-036", {
+    move "Hypnotic Gaze", { onAttack { applyStatus ASLEEP } }
+}
+// Floette
+effect "A1a-037", {
+    move "Leaf Drain", { onAttack { damage 40; healSelf 10 } }
+}
+// Florges
+effect "A1a-038", {
+    move "Bloomshine", { onAttack { damage 80; healEach 20 } }
+}
+// Mankey
+effect "A1a-041", {
+    move "Focus Fist", { onAttack { flip 1; if !(h == 0) { damage 50 } } }
+}
+// Golem
+effect "A1a-045", {
+    move "Guard Press", { onAttack { damage 120; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Marshadow
+effect "A1a-047", {
+    move "Revenge", { onAttack { damage 40 + ifElse(koLastTurn, 60, 0) } }
+}
+// Koffing
+effect "A1a-049", {
+    move "Division", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Koffing")) } }
+}
+// Weezing
+effect "A1a-050", {
+    move "Smokescreen", { onAttack { damage 50; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Whirlipede
+effect "A1a-054", {
+    move "Poison Sting", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Scolipede
+effect "A1a-055", {
+    move "Venoshock", { onAttack { damage 70 + ifElse(oppIs("Poisoned"), 50, 0) } }
+}
+// Druddigon
+effect "A1a-056", {
+    ability "Rough Skin", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Pidgeot ex
+effect "A1a-059", {
+    move "Scattering Cyclone", { onAttack { damage 80 + 20 * oppBenchSize } }
+}
+// Tauros
+effect "A1a-060", {
+    move "Fighting Tackle", { onAttack { damage 40 + ifElse(oppActiveIsEx, 80, 0) } }
+}
+// Eevee
+effect "A1a-061", {
+    move "Continuous Steps", { onAttack { flipUntil; damage 0 + 20 * h } }
+}
+// Chatot
+effect "A1a-062", {
+    move "Mimic", { onAttack { shuffleHandDraw oppHandSize } }
+}
+// Oddish
+effect "A2-001", {
+    move "Blot", { onAttack { damage 10; healSelf 10 } }
+}
+// Tangrowth
+effect "A2-005", {
+    move "Mega Drain", { onAttack { damage 90; healSelf 30 } }
+}
+// Yanmega ex
+effect "A2-007", {
+    move "Air Slash", { onAttack { damage 120; discardRandom 1 } }
+}
+// Roserade
+effect "A2-009", {
+    move "Poisonous Whip", { onAttack { damage 50; applyStatus POISONED } }
+}
+// Torterra
+effect "A2-012", {
+    move "Frenzy Plant", { onAttack { damage 150; addEffect NO_MOVE, on: SELF, turns: 2, s: "Frenzy Plant" } }
+}
+// Kricketune
+effect "A2-014", {
+    move "Entrancing Melody", { onAttack { damage 50; applyStatus CONFUSED } }
+}
+// Wormadam
+effect "A2-016", {
+    move "Leaf Cutter", { onAttack { flip 1; damage 60 + ifElse(h >= 1, 30, 0) } }
+}
+// Combee
+effect "A2-017", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && isBasic } }
+}
+// Carnivine
+effect "A2-019", {
+    move "Flog", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 50, 0) } }
+}
+// Leafeon
+effect "A2-020", {
+    move "Leafy Cyclone", { onAttack { damage 90; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Mow Rotom
+effect "A2-021", {
+    move "Energy Cutoff", { onAttack { flip 1; damage 30; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Magmar
+effect "A2-023", {
+    move "Stoke", { onAttack { attachFromZone 1, energyType: "Fire" } }
+}
+// Magmortar
+effect "A2-024", {
+    move "Bursting Inferno", { onAttack { damage 100; applyStatus BURNED } }
+}
+// Magcargo
+effect "A2-026", {
+    move "Searing Flame", { onAttack { damage 30; applyStatus BURNED } }
+}
+// Infernape ex
+effect "A2-029", {
+    move "Flare Blitz", { onAttack { damage 140; discardEnergy ALL, energyType: "Fire" } }
+}
+// Heat Rotom
+effect "A2-030", {
+    move "Heat Breath", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Piloswine
+effect "A2-032", {
+    ability "Thick Fat", {
+        takeLessFromFire 20
+        takeLessFromWater 20
+    }
+}
+// Mamoswine
+effect "A2-033", {
+    ability "Thick Fat", {
+        takeLessFromFire 30
+        takeLessFromWater 30
+    }
+}
+// Regice
+effect "A2-034", {
+    ability "Crystal Body", {
+        effectProof 1
+    }
+}
+// Empoleon
+effect "A2-037", {
+    move "Aqua Jet", { onAttack { damage 80; damageChosen 30, from: OPP_BENCH } }
+}
+// Floatzel
+effect "A2-039", {
+    move "Jet Screw", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Gastrodon
+effect "A2-041", {
+    move "Muddy Water", { onAttack { damage 60; damageChosen 20, from: OPP_BENCH } }
+}
+// Finneon
+effect "A2-042", {
+    move "Elegant Swim", { onAttack { flip 1; damage 10; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Snover
+effect "A2-044", {
+    move "Ice Shard", { onAttack { damage 10 + ifElse(oppActiveIsType("Fighting"), 30, 0) } }
+}
+// Glaceon
+effect "A2-046", {
+    move "Ice Beam", { onAttack { flip 1; damage 60; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Frost Rotom
+effect "A2-048", {
+    move "Blizzard", { onAttack { damage 30; damageEach 10, from: OPP_BENCH } }
+}
+// Palkia ex
+effect "A2-049", {
+    move "Dimensional Storm", { onAttack { damage 150; discardEnergy 3, energyType: "Water"; damageEach 20, from: OPP_BENCH } }
+}
+// Magnezone
+effect "A2-053", {
+    move "Thunder Blast", { onAttack { damage 110; discardEnergy 1, energyType: "Lightning" } }
+}
+// Voltorb
+effect "A2-054", {
+    move "Big Explosion", { onAttack { damage 30; damageSelf 10 } }
+}
+// Electabuzz
+effect "A2-056", {
+    move "Charge", { onAttack { attachFromZone 1, energyType: "Lightning" } }
+}
+// Shinx
+effect "A2-058", {
+    move "Hide", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Luxray
+effect "A2-060", {
+    move "Volt Bolt", { onAttack { discardEnergy ALL, energyType: "Lightning"; damageChosen 120, from: OPP_ANY } }
+}
+// Pachirisu ex
+effect "A2-061", {
+    move "Sparking Gadget", { onAttack { damage 40 + ifElse(selfHasTool, 40, 0) } }
+}
+// Rotom
+effect "A2-062", {
+    move "Assault Laser", { onAttack { damage 20 + ifElse(oppHasTool, 30, 0) } }
+}
+// Togekiss
+effect "A2-065", {
+    move "Overdrive Smash", { onAttack { damage 60; addEffect PLUS, on: SELF, turns: 2, n: 60, s: "Overdrive Smash" } }
+}
+// Mismagius ex
+effect "A2-067", {
+    move "Magical Delusion", { onAttack { damage 70; applyStatus CONFUSED } }
+}
+// Ralts
+effect "A2-068", {
+    move "Teleport", { onAttack { switchSelf } }
+}
+// Drifloon
+effect "A2-073", {
+    move "Expand", { onAttack { damage 10; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Uxie
+effect "A2-075", {
+    move "Mind Boost", { onAttack { damage 20; attachPick 1, energyType: "Psychic", where: (nameIs("Mesprit") || nameIs("Azelf")) } }
+}
+// Mesprit
+effect "A2-076", {
+    move "Supreme Blast", { requires countInPlayWhere(!isActive && nameIs("Uxie")) >= 1 && countInPlayWhere(!isActive && nameIs("Azelf")) >= 1; onAttack { damage 160; discardEnergy ALL } }
+}
+// Azelf
+effect "A2-077", {
+    move "Psychic Arrow", { onAttack { damageChosen 20, from: OPP_ANY } }
+}
+// Giratina
+effect "A2-078", {
+    ability "Levitate", {
+        retreatLess 9, cond: selfEnergy >= 1
+    }
+}
+// Cresselia
+effect "A2-079", {
+    move "Moonlight Gain", { onAttack { damage 50; healSelf 20 } }
+}
+// Rhyperior
+effect "A2-082", {
+    move "Mountain Swing", { onAttack { damage 150; millSelf 3 } }
+}
+// Gliscor
+effect "A2-084", {
+    move "Acrobatics", { onAttack { flip 2; damage 20 + 20 * h } }
+}
+// Regirock
+effect "A2-087", {
+    ability "Exoskeleton", {
+        takeLess 20
+    }
+}
+// Rampardos
+effect "A2-089", {
+    move "Head Smash", { onAttack { damage 130; if oppHpLeft <= 0 { damageSelf 50 } } }
+}
+// Gallade ex
+effect "A2-095", {
+    move "Energized Blade", { onAttack { damage 70 + 20 * oppEnergy } }
+}
+// Honchkrow
+effect "A2-097", {
+    move "Skill Dive", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Sneasel
+effect "A2-098", {
+    move "Double Scratch", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Weavile ex
+effect "A2-099", {
+    move "Scratching Nails", { onAttack { damage 30 + ifElse(oppDamage > 0, 40, 0) } }
+}
+// Skuntank
+effect "A2-103", {
+    move "Poison Gas", { onAttack { damage 50; applyStatus POISONED } }
+}
+// Spiritomb
+effect "A2-104", {
+    move "Swirling Disaster", { onAttack { damageEach 10, from: OPP_ANY } }
+}
+// Drapion
+effect "A2-106", {
+    move "Cross Poison", { onAttack { flip 4; damage 0 + 40 * h; if h >= 2 { applyStatus POISONED } } }
+}
+// Croagunk
+effect "A2-107", {
+    move "Group Beatdown", { onAttack { flip countInPlay; damage 0 + 20 * h } }
+}
+// Toxicroak
+effect "A2-108", {
+    move "Group Beatdown", { onAttack { flip countInPlay; damage 0 + 40 * h } }
+}
+// Darkrai
+effect "A2-109", {
+    move "Dark Void", { onAttack { damage 60; applyStatus ASLEEP } }
+}
+// Bastiodon
+effect "A2-114", {
+    ability "Guarded Grill", {
+        coinGuard 100
+    }
+}
+// Wormadam
+effect "A2-115", {
+    move "Iron Head", { onAttack { flipUntil; damage 50 + 30 * h } }
+}
+// Bronzong
+effect "A2-117", {
+    move "Guard Press", { onAttack { damage 60; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Probopass
+effect "A2-118", {
+    move "Triple Nose", { onAttack { flip 3; damage 30 + 50 * h } }
+}
+// Dialga ex
+effect "A2-119", {
+    move "Metallic Turbo", { onAttack { damage 30; attachPick 2, energyType: "Metal", to: BENCH } }
+}
+// Heatran
+effect "A2-120", {
+    move "Steel Tackle", { onAttack { damage 110; damageSelf 20 } }
+}
+// Lickilicky ex
+effect "A2-125", {
+    move "Licking Fury", { onAttack { flipUntil; damage 100 + 40 * h } }
+}
+// Eevee
+effect "A2-126", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Ambipom
+effect "A2-131", {
+    move "Double Hit", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Starly
+effect "A2-132", {
+    move "Pluck", { onAttack { discardOppTools; damage 20 } }
+}
+// Staraptor
+effect "A2-134", {
+    move "Clutch", { onAttack { damage 80; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Bidoof
+effect "A2-135", {
+    move "Super Fang", { onAttack { hpBecomes (oppHpLeft / 20) * 10 } }
+}
+// Lopunny
+effect "A2-138", {
+    move "Jump Kick", { onAttack { damage 20; damageChosen 20, from: OPP_BENCH } }
+}
+// Glameow
+effect "A2-139", {
+    move "Pose", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Purugly
+effect "A2-140", {
+    move "Interrupt", { onAttack { damage 60; oppHandToDeck } }
+}
+// Chatot
+effect "A2-141", {
+    move "Fury Attack", { onAttack { flip 3; damage 0 + 20 * h } }
+}
+// Fan Rotom
+effect "A2-142", {
+    move "Spin Storm", { onAttack { flip 1; if h >= 1 { bounce from: OPP } } }
+}
+// Heracross
+effect "A2a-001", {
+    move "Single-Horn Throw", { onAttack { flip 2; damage 50 + ifElse(h == 2, 70, 0) } }
+}
+// Vespiquen
+effect "A2a-005", {
+    move "Reckless Charge", { onAttack { damage 120; damageSelf 30 } }
+}
+// Cherrim
+effect "A2a-007", {
+    move "Worry Seed", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Carnivine
+effect "A2a-009", {
+    ability "Power Link", {
+        boostSelf 30, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+}
+// Leafeon ex
+effect "A2a-010", {
+    ability "Forest Breath", {
+        oncePerTurn
+        requires selfIsActive
+        onActivate { attachPick 1, energyType: "Grass", where: typeIs("Grass") }
+    }
+}
+// Houndoom
+effect "A2a-012", {
+    move "Corner", { onAttack { damage 60; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Heatran
+effect "A2a-013", {
+    ability "Speed Link", {
+        retreatLess 9, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+    move "Ragin' Mad Strike", { onAttack { damage 40 + ifElse(selfDamage > 0, 40, 0) } }
+}
+// Whiscash
+effect "A2a-017", {
+    move "Thrash", { onAttack { flip 1; damage 80 + ifElse(h >= 1, 60, 0); if h == 0 { damageSelf 20 } } }
+}
+// Froslass
+effect "A2a-019", {
+    move "Blizzard", { onAttack { damage 40; damageEach 10, from: OPP_BENCH } }
+}
+// Abomasnow
+effect "A2a-021", {
+    ability "Vigor Link", {
+        costLess 1, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+}
+// Glaceon ex
+effect "A2a-022", {
+    ability "Snowy Terrain", {
+        when CHECKUP, { if selfIsActive { damageOppActive 10 } }
+    }
+}
+// Origin Forme Palkia
+effect "A2a-023", {
+    move "Zone Smash", { onAttack { flip 1; damage 60 + ifElse(h >= 1, 60, 0) } }
+}
+// Phione
+effect "A2a-024", {
+    move "Water Pulse", { onAttack { damage 40; applyStatus ASLEEP } }
+}
+// Pikachu
+effect "A2a-025", {
+    move "Spark", { onAttack { damage 10; damageChosen 10, from: OPP_BENCH } }
+}
+// Manectric
+effect "A2a-028", {
+    move "Flash", { onAttack { damage 40; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Clefable
+effect "A2a-030", {
+    move "Moonblast", { onAttack { damage 60; addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 30 } }
+}
+// Gastly
+effect "A2a-031", {
+    move "Astonish", { onAttack { flip 1; if h >= 1 { oppRandomToDeck 1 } } }
+}
+// Gengar
+effect "A2a-033", {
+    move "Hypnoblast", { onAttack { damage 70; applyStatus ASLEEP } }
+}
+// Rotom
+effect "A2a-035", {
+    ability "Speed Link", {
+        retreatLess 9, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+    move "Dash Attack", { onAttack { damageChosen 20, from: OPP_BENCH } }
+}
+// Sudowoodo
+effect "A2a-036", {
+    move "Fighting Headbutt", { onAttack { damage 20 + ifElse(oppActiveIsEx, 30, 0) } }
+}
+// Donphan
+effect "A2a-038", {
+    move "Rolling Spin", { onAttack { damage 60; addEffect PLUS, on: SELF, turns: 2, n: 60, s: "Rolling Spin" } }
+}
+// Tyranitar
+effect "A2a-041", {
+    ability "Power Link", {
+        boostSelf 30, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+}
+// Medicham
+effect "A2a-044", {
+    move "Kick Shot", { onAttack { flip 1; if !(h == 0) { damage 80 } } }
+}
+// Garchomp ex
+effect "A2a-047", {
+    move "Linear Attack", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Crobat
+effect "A2a-050", {
+    ability "Cunning Link", {
+        oncePerTurn
+        requires countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+        onActivate { damageOppActive 30 }
+    }
+}
+// Toxicroak
+effect "A2a-052", {
+    move "Toxic", { onAttack { damage 0; applyStatus POISONED; addEffect TOXIC, on: OPP_ACTIVE, turns: 99, n: 10 } }
+}
+// Magnezone
+effect "A2a-055", {
+    ability "Resilience Link", {
+        takeLess 30, cond: countInPlayWhere((nameIs("Arceus") || nameIs("Arceus ex"))) >= 1
+    }
+}
+// Mawile
+effect "A2a-056", {
+    move "Iron Beam Breaker", { onAttack { damage 20 + ifElse(oppActiveIsType("Metal"), 30, 0) } }
+}
+// Probopass ex
+effect "A2a-057", {
+    move "Defensive Unit", { onAttack { damage 90; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Bronzong
+effect "A2a-059", {
+    move "Psychic", { onAttack { damage 50 + 20 * oppEnergy } }
+}
+// Origin Forme Dialga
+effect "A2a-060", {
+    move "Time Mash", { onAttack { flip 1; damage 100; if h == 0 { addEffect NO_ATTACK, on: SELF, turns: 2 } } }
+}
+// Giratina
+effect "A2a-061", {
+    move "Crisis Dive", { onAttack { damage 120; discardRandom 2 } }
+}
+// Noctowl
+effect "A2a-065", {
+    move "Silent Wing", { onAttack { damage 50; revealHand } }
+}
+// Staraptor
+effect "A2a-068", {
+    move "Brave Bird", { onAttack { damage 130; damageSelf 20 } }
+}
+// Shaymin
+effect "A2a-069", {
+    ability "Sky Support", {
+        activeRetreatLess 1, where: isBasic
+    }
+}
+// Arceus
+effect "A2a-070", {
+    move "Power Blast", { onAttack { damage 100; discardRandom 1 } }
+}
+// Arceus ex
+effect "A2a-071", {
+    ability "Fabled Luster", {
+        statusProof 1
+    }
+    move "Ultimate Force", { onAttack { damage 70 + 20 * benchSize } }
+}
+// Weedle
+effect "A2b-001", {
+    move "Multiply", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Weedle")) } }
+}
+// Kakuna
+effect "A2b-002", {
+    move "String Shot", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Beedrill ex
+effect "A2b-003", {
+    move "Crushing Spear", { onAttack { damage 80; discardRandom 1 * 1, from: OPP } }
+}
+// Pinsir
+effect "A2b-004", {
+    move "Guillotine Rush", { onAttack { flipUntil; damage 50 + 40 * h } }
+}
+// Meowscarada
+effect "A2b-007", {
+    move "Fighting Claws", { onAttack { damage 60 + ifElse(oppActiveIsEx, 70, 0) } }
+}
+// Charizard ex
+effect "A2b-010", {
+    move "Stoke", { onAttack { attachFromZone 3, energyType: "Fire" } }
+}
+// Magmortar
+effect "A2b-012", {
+    move "Smoke Bomb", { onAttack { damage 70; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Paldean Tauros
+effect "A2b-013", {
+    move "Blaze Tackle", { onAttack { damage 80; damageSelf 10 } }
+}
+// Floatzel
+effect "A2b-017", {
+    move "Water Arrow", { onAttack { damageChosen 30, from: OPP_ANY } }
+}
+// Wiglett
+effect "A2b-018", {
+    move "Spring Out", { onAttack { damageRandom 30, 1, from: OPP_ANY } }
+}
+// Wugtrio ex
+effect "A2b-019", {
+    move "Pop Out Throughout", { onAttack { damageRandom 50, 3, from: OPP_ANY } }
+}
+// Dondozo
+effect "A2b-020", {
+    move "Ocean Cyclone", { onAttack { damage 80; damageEach 10, from: OPP_BENCH } }
+}
+// Tatsugiri
+effect "A2b-021", {
+    ability "Retreat Directive", {
+        activeRetreatLess 9, where: nameIs("Dondozo")
+    }
+}
+// Pikachu ex
+effect "A2b-022", {
+    move "Thunderbolt", { onAttack { damage 150; discardEnergy ALL } }
+}
+// Electrode
+effect "A2b-024", {
+    move "Tumbling Attack", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 30, 0) } }
+}
+// Alakazam
+effect "A2b-031", {
+    move "Psychic Suppression", { onAttack { damage 80; damageEach 20, from: OPP_BENCH, where: hasAnyEnergy } }
+}
+// Mr. Mime
+effect "A2b-032", {
+    move "Juggling", { onAttack { flip 4; damage 0 + 20 * h } }
+}
+// Giratina ex
+effect "A2b-035", {
+    ability "Broken-Space Bellow", {
+        oncePerTurn
+        onActivate { attachFromZone 1, energyType: "Psychic"; endTurn }
+    }
+    move "Chaotic Impact", { onAttack { damage 130; damageSelf 20 } }
+}
+// Gimmighoul
+effect "A2b-036", {
+    move "Chest-ouflage", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Machoke
+effect "A2b-038", {
+    move "Pummel", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Lucario ex
+effect "A2b-043", {
+    move "Aura Sphere", { onAttack { damage 100; damageChosen 30, from: OPP_BENCH } }
+}
+// Flamigo
+effect "A2b-044", {
+    move "Double Kick", { onAttack { flip 2; damage 0 + 50 * h } }
+}
+// Arbok
+effect "A2b-046", {
+    move "Venomous Fang", { onAttack { damage 70; applyStatus POISONED } }
+}
+// Paldean Wooper
+effect "A2b-047", {
+    move "Poison Jab", { onAttack { damage 10; applyStatus POISONED } }
+}
+// Paldean Clodsire ex
+effect "A2b-048", {
+    move "Venoshock", { onAttack { damage 60 + ifElse(oppIs("Poisoned"), 60, 0) } }
+}
+// Spiritomb
+effect "A2b-049", {
+    move "Confuse Ray", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus CONFUSED } } }
+}
+// Grafaiai
+effect "A2b-051", {
+    ability "Poison Coating", {
+        oncePerTurn
+        onActivate { flip 1; if h == 1 { applyStatus POISONED } }
+    }
+}
+// Tinkatuff
+effect "A2b-053", {
+    move "Tenacious Hammer", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Tinkaton ex
+effect "A2b-054", {
+    move "Terrific Thumping", { onAttack { flip 1; damage 80 + ifElse(h >= 1, 80, 0) } }
+}
+// Revavroom
+effect "A2b-056", {
+    move "Spinning Drift", { onAttack { flip 1; damage 70; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Gholdengo
+effect "A2b-057", {
+    move "Scintillating Surfing", { onAttack { flip energyOnSelf("Metal"); damage 0 + 50 * h } }
+}
+// Wigglytuff
+effect "A2b-061", {
+    ability "Comforting Song", {
+        oncePerTurn
+        requires countInPlayWhere(isActive && damaged) >= 1
+        onActivate { healActive 20 }
+    }
+}
+// Bibarel ex
+effect "A2b-065", {
+    move "Carefree Press", { onAttack { damage 100; healSelf 30 } }
+}
+// Surskit
+effect "A3-003", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Rowlet
+effect "A3-010", {
+    move "Skill Dive", { onAttack { damageChosen 10, from: OPP_ANY } }
+}
+// Decidueye ex
+effect "A3-012", {
+    move "Pierce the Pain", { onAttack { damageChosen 100, from: OPP_ANY, where: damaged } }
+}
+// Lurantis
+effect "A3-015", {
+    move "Petal Blizzard", { onAttack { damageEach 20, from: OPP_ANY } }
+}
+// Shiinotic
+effect "A3-017", {
+    move "Flickering Light", { onAttack { flip 1; damage 50; if h >= 1 { addEffect NO_ATTACK, on: OPP_ACTIVE, turns: 1 } } }
+}
+// Steenee
+effect "A3-019", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Tsareena
+effect "A3-020", {
+    move "Three Kick Combo", { onAttack { flip 3; damage 0 + 50 * h } }
+}
+// Wimpod
+effect "A3-021", {
+    ability "Wimp Out", {
+        retreatLess 9, cond: myFirstTurn
+    }
+}
+// Golisopod
+effect "A3-022", {
+    move "First Impression", { onAttack { damage 60 + ifElse(movedIn, 60, 0) } }
+}
+// Dhelmise ex
+effect "A3-023", {
+    move "Anchor Shot", { onAttack { damage 80; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Tapu Bulu
+effect "A3-024", {
+    move "Stuck-In Tackle", { onAttack { flip 1; damage 100; if h == 0 { damageSelf 20 } } }
+}
+// Alolan Marowak
+effect "A3-027", {
+    move "Burning Bonemerang", { onAttack { flip 2; damage 0 + 70 * h; if h >= 1 { applyStatus BURNED } } }
+}
+// Litten
+effect "A3-030", {
+    move "Heat Tackle", { onAttack { damage 30; damageSelf 10 } }
+}
+// Torracat
+effect "A3-032", {
+    move "Heat Tackle", { onAttack { damage 40; damageSelf 10 } }
+}
+// Incineroar ex
+effect "A3-033", {
+    move "Fire Fang", { onAttack { damage 30; applyStatus BURNED } }
+    move "Scar-Charged Smash", { onAttack { damage 80 + ifElse(selfDamage > 0, 60, 0) } }
+}
+// Oricorio
+effect "A3-034", {
+    move "Kindle", { onAttack { damage 40; discardRandom 1; discardRandom 1, from: OPP } }
+}
+// Salazzle
+effect "A3-036", {
+    move "Heated Poison", { onAttack { damage 30; applyStatus POISONED; applyStatus BURNED } }
+}
+// Turtonator
+effect "A3-037", {
+    move "Fire Spin", { onAttack { damage 90; discardEnergy 1, energyType: "Fire" } }
+}
+// Alolan Sandslash
+effect "A3-039", {
+    move "Spike Armor", { onAttack { damage 20; addEffect THORNS, on: SELF, turns: 1, n: 40 } }
+}
+// Alolan Vulpix
+effect "A3-040", {
+    move "Call Forth Cold", { onAttack { attachFromZone 1, energyType: "Water" } }
+}
+// Cloyster
+effect "A3-043", {
+    move "Guard Press", { onAttack { damage 50; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Popplio
+effect "A3-045", {
+    move "Sing", { onAttack { applyStatus ASLEEP } }
+}
+// Primarina
+effect "A3-048", {
+    ability "Melodious Healing", {
+        oncePerTurn
+        requires countInPlayWhere(damaged) >= 1
+        onActivate { healEach 30, where: typeIs("Water") }
+    }
+}
+// Crabominable ex
+effect "A3-049", {
+    move "Insatiable Striking", { onAttack { damage 40; addEffect PLUS, on: SELF, turns: 2, n: 40, s: "Insatiable Striking" } }
+}
+// Wishiwashi
+effect "A3-050", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Wishiwashi") || nameIs("Wishiwashi ex")) } }
+}
+// Wishiwashi ex
+effect "A3-051", {
+    move "School Storm", { onAttack { damage 30 + 40 * countInPlayWhere(!isActive && (nameIs("Wishiwashi") || nameIs("Wishiwashi ex"))) } }
+}
+// Araquanid
+effect "A3-053", {
+    move "Dangerous Claws", { onAttack { damage 60 + ifElse(oppActiveBasic, 60, 0) } }
+}
+// Pyukumuku
+effect "A3-054", {
+    ability "Innards Out", {
+        when KNOCKED_OUT, { if selfIsActive { damageAttacker 50 } }
+    }
+}
+// Tapu Fini
+effect "A3-056", {
+    move "Spiral Drain", { onAttack { damage 60; healSelf 20 } }
+}
+// Alolan Raichu ex
+effect "A3-058", {
+    move "Psychic", { onAttack { damage 60 + 30 * oppEnergy } }
+}
+// Alolan Golem
+effect "A3-061", {
+    move "Super Zap Cannon", { onAttack { damage 150; discardEnergy 2, energyType: "Lightning" } }
+}
+// Vikavolt
+effect "A3-065", {
+    move "Disconnect", { onAttack { damage 70; lock "item" } }
+}
+// Oricorio
+effect "A3-066", {
+    ability "Safeguard", {
+        exProof 1
+    }
+}
+// Togedemaru
+effect "A3-067", {
+    move "Electrosmash", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Tapu Koko
+effect "A3-068", {
+    move "Volt Switch", { onAttack { damage 70; switchSelf where: typeIs("Lightning") } }
+}
+// Mr. Mime
+effect "A3-069", {
+    move "Barrier Shove", { onAttack { flip 1; damage 30; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Sableye
+effect "A3-070", {
+    move "Corner", { onAttack { damage 40; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Spoink
+effect "A3-071", {
+    move "Psycharge", { onAttack { attachFromZone 1, energyType: "Psychic" } }
+}
+// Banette
+effect "A3-075", {
+    move "Night Bind", { onAttack { damage 30; lock "activeEnergy" } }
+}
+// Oricorio
+effect "A3-076", {
+    move "Dazzle Dance", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Oricorio
+effect "A3-077", {
+    move "Spiteful Dance", { onAttack { damage 20 + ifElse(koLastTurn, 60, 0) } }
+}
+// Comfey
+effect "A3-080", {
+    ability "Flower Shield", {
+        statusProofTeam 1, where: hasEnergy("Psychic") >= 1
+    }
+}
+// Cosmoem
+effect "A3-086", {
+    move "Stiffen", { onAttack { addEffect TAKE_LESS, on: SELF, turns: 1, n: 50 } }
+}
+// Lunala ex
+effect "A3-087", {
+    ability "Psychic Connect", {
+        oncePerTurn
+        onActivate { moveToActive energyType: "Psychic" }
+    }
+}
+// Necrozma
+effect "A3-088", {
+    move "Prismatic Laser", { onAttack { damage 120; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Hariyama
+effect "A3-091", {
+    move "Push Out", { onAttack { damage 50; oppSwitch } }
+}
+// Conkeldurr
+effect "A3-096", {
+    ability "Guts", {
+        guts 1
+    }
+}
+// Rockruff
+effect "A3-098", {
+    move "Signs of Evolution", { onAttack { takeRandom 1, where: evolvesFrom("Rockruff") } }
+}
+// Lycanroc
+effect "A3-101", {
+    move "Blood Fang", { onAttack { damage 50 + ifElse(oppHpLeft > selfHpLeft, 50, 0) } }
+}
+// Mudsdale
+effect "A3-103", {
+    move "High Horsepower", { onAttack { damage 140; damageSelf 40 } }
+}
+// Passimian ex
+effect "A3-104", {
+    ability "Offload Pass", {
+        when KNOCKED_OUT, { if selfIsActive { moveToBench ALL, energyType: "Fighting" } }
+    }
+}
+// Minior
+effect "A3-105", {
+    move "Star Drop", { onAttack { damageChosen 40, from: OPP_ANY } }
+}
+// Alolan Raticate
+effect "A3-107", {
+    move "Scrounge-and-Scarf", { onAttack { damage 50; oppRandomDiscard 1, where: isItem } }
+}
+// Alolan Persian
+effect "A3-109", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+}
+// Alolan Muk ex
+effect "A3-111", {
+    move "Chemical Panic", { onAttack { damage 80; randomCondition "asleep|burned|confused|paralyzed|poisoned" } }
+}
+// Absol
+effect "A3-112", {
+    move "Unseen Claw", { onAttack { damage 20 + ifElse(oppConditions > 0, 60, 0) } }
+}
+// Garbodor
+effect "A3-114", {
+    move "Super Poison Breath", { onAttack { damage 70; applyStatus POISONED } }
+}
+// Toxapex
+effect "A3-116", {
+    move "Spike Cannon", { onAttack { flip 4; damage 0 + 20 * h } }
+}
+// Alolan Dugtrio
+effect "A3-118", {
+    move "Iron Head", { onAttack { flipUntil; damage 0 + 70 * h } }
+}
+// Escavalier
+effect "A3-120", {
+    move "Pike", { onAttack { damage 30; damageChosen 20, from: OPP_BENCH } }
+}
+// Klefki
+effect "A3-121", {
+    move "Unlock", { onAttack { damage 10; draw 1 } }
+}
+// Solgaleo ex
+effect "A3-122", {
+    ability "Rising Road", {
+        oncePerTurn
+        requires !selfIsActive
+        onActivate { switchSelfIn }
+    }
+    move "Sol Breaker", { onAttack { damage 120; damageSelf 10 } }
+}
+// Magearna
+effect "A3-123", {
+    move "Silver Cannon", { onAttack { damage 40 + ifElse(oppActiveHasAbility, 40, 0) } }
+}
+// Drampa
+effect "A3-124", {
+    move "Berserk", { onAttack { damage 20 + ifElse(countInPlayWhere(!isActive && damaged) >= 1, 50, 0) } }
+}
+// Kommo-o
+effect "A3-127", {
+    move "Clanging Scales", { onAttack { damage 130; addEffect TAKE_MORE, on: SELF, turns: 1, n: 30 } }
+}
+// Tauros
+effect "A3-128", {
+    move "Rising Lunge", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 50, 0) } }
+}
+// Delcatty
+effect "A3-130", {
+    move "Energy Assist", { onAttack { damage 30; attachPick 1, energyType: "Colorless", to: BENCH } }
+}
+// Hawlucha
+effect "A3-132", {
+    move "Justified Press", { onAttack { damage 20 + ifElse(oppActiveIsType("Darkness"), 30, 0) } }
+}
+// Bewear
+effect "A3-139", {
+    move "Tantrum", { onAttack { damage 130; applyStatus CONFUSED, on: SELF } }
+}
+// Oranguru
+effect "A3-140", {
+    move "Primate's Trap", { onAttack { damage 40; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 1; addEffect RETREAT_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }
+}
+// Komala
+effect "A3-141", {
+    ability "Comatose", {
+        when ZONE_ENERGY, { if selfIsActive { applyStatus ASLEEP, on: SELF } }
+    }
+}
+// Rowlet
+effect "A3a-003", {
+    move "Fury Attack", { onAttack { flip 3; damage 0 + 10 * h } }
+}
+// Dartrix
+effect "A3a-004", {
+    move "Skill Dive", { onAttack { damageChosen 20, from: OPP_ANY } }
+}
+// Decidueye
+effect "A3a-005", {
+    move "Sniping Arrow", { onAttack { damageChosen 70, from: OPP_ANY } }
+}
+// Buzzwole ex
+effect "A3a-006", {
+    move "Big Beat", { onAttack { damage 120; addEffect NO_MOVE, on: SELF, turns: 2, s: "Big Beat" } }
+}
+// Pheromosa
+effect "A3a-007", {
+    move "Jump Blues", { onAttack { damage 20; damageChosen 20, from: OPP_BENCH } }
+}
+// Sharpedo
+effect "A3a-012", {
+    move "Crunch", { onAttack { flip 1; damage 50; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Luxray
+effect "A3a-015", {
+    ability "Intimidating Fang", {
+        weakenOppOpp 20, cond: selfIsActive
+    }
+}
+// Shiinotic
+effect "A3a-027", {
+    ability "Illuminate", {
+        oncePerTurn
+        requires deckSize >= 1
+        onActivate { takeRandom 1, where: isPokemon }
+    }
+}
+// Meditite
+effect "A3a-028", {
+    move "Trip Over", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Claydol
+effect "A3a-031", {
+    ability "Heal Block", {
+        noHealing
+    }
+}
+// Lycanroc ex
+effect "A3a-033", {
+    move "Lycanfang", { onAttack { damage 130; discardEnergy 1, energyType: "Fighting" } }
+}
+// Passimian
+effect "A3a-034", {
+    move "Let's Throw", { onAttack { damage 40 + ifElse(countInPlayWhere(!isActive && nameIs("Passimian")) >= 1, 40, 0) } }
+}
+// Palossand
+effect "A3a-036", {
+    move "Sand Tomb", { onAttack { damage 90; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Alolan Meowth
+effect "A3a-037", {
+    move "Meddle", { onAttack { oppRandomDiscard 1, where: isTool } }
+}
+// Alolan Persian
+effect "A3a-038", {
+    move "Fake Out", { onAttack { flip 1; damage 50; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Krookodile
+effect "A3a-041", {
+    move "Poaching Fangs", { onAttack { flip 3; damage 90; if h >= 1 { oppRandomToDeck h } } }
+}
+// Nihilego
+effect "A3a-042", {
+    ability "More Poison", {
+        poisonMoreOpp 10
+    }
+    move "New Wave", { onAttack { damage 30; applyStatus POISONED } }
+}
+// Guzzlord ex
+effect "A3a-043", {
+    move "Grindcore", { onAttack { flipUntil; damage 30; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Naganadel
+effect "A3a-045", {
+    move "Electro House", { onAttack { damage 40; applyStatus POISONED } }
+}
+// Alolan Diglett
+effect "A3a-046", {
+    move "Happened to Headbutt", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Alolan Dugtrio ex
+effect "A3a-047", {
+    move "Triplet Headbutt", { onAttack { flip 3; damage 0 + 60 * h } }
+}
+// Aggron
+effect "A3a-050", {
+    move "Giga Impact", { onAttack { damage 150; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Ferrothorn
+effect "A3a-052", {
+    ability "Steel Spikes", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Stoutland
+effect "A3a-056", {
+    ability "Guard Dog Visage", {
+        costMoreOpp 1, cond: selfIsActive
+    }
+}
+// Bewear
+effect "A3a-058", {
+    move "Superpowered Hug", { onAttack { flip 2; if h == 2 { koOpp } } }
+}
+// Type: Null
+effect "A3a-060", {
+    move "Quick Blow", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 20, 0) } }
+}
+// Silvally
+effect "A3a-061", {
+    move "Brave Buddies", { onAttack { damage 50 + ifElse(supporterPlayed, 50, 0) } }
+}
+// Celesteela
+effect "A3a-062", {
+    move "Moombahton", { onAttack { flip 1; if !(h == 0) { damage 100 } } }
+}
+// Leafeon
+effect "A3b-002", {
+    move "Leaf Blast", { onAttack { damage 10 + 20 * energyOnSelf("Grass") } }
+}
+// Tsareena
+effect "A3b-005", {
+    move "Kick Down", { onAttack { damage 50; oppRandomToDeck 1 } }
+}
+// Appletun
+effect "A3b-007", {
+    move "Sweets Relay", { onAttack { damage 40 + ifElse(usedLastTurn("Sweets Relay"), 30, 0) } }
+}
+// Flareon
+effect "A3b-008", {
+    move "Assisting Heater", { onAttack { damage 40; attachPick 1, energyType: "Fire", to: BENCH } }
+}
+// Flareon ex
+effect "A3b-009", {
+    ability "Combust", {
+        oncePerTurn
+        requires energyInDiscard("Fire") >= 1
+        onActivate { fromDiscard 1, energyType: "Fire"; damageSelf 20 }
+    }
+    move "Fire Spin", { onAttack { damage 130; discardEnergy 2, energyType: "Fire" } }
+}
+// Torkoal
+effect "A3b-010", {
+    move "Flamethrower", { onAttack { damage 70; discardEnergy 1, energyType: "Fire" } }
+}
+// Incineroar
+effect "A3b-013", {
+    move "Darkest Lariat", { onAttack { flip 2; damage 0 + 100 * h } }
+}
+// Salandit
+effect "A3b-014", {
+    move "Ember", { onAttack { damage 30; discardEnergy 1, energyType: "Fire" } }
+}
+// Vaporeon
+effect "A3b-016", {
+    move "Hyper Whirlpool", { onAttack { flipUntil; damage 70; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Glaceon
+effect "A3b-017", {
+    move "Ice Blade", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Vanillish
+effect "A3b-019", {
+    move "Sweets Relay", { onAttack { damage 30 + ifElse(usedLastTurn("Sweets Relay"), 20, 0) } }
+}
+// Vanilluxe
+effect "A3b-020", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 80 * h } }
+}
+// Alomomola
+effect "A3b-021", {
+    move "Water Pulse", { onAttack { damage 50; applyStatus ASLEEP } }
+}
+// Primarina ex
+effect "A3b-024", {
+    move "Hydro Pump", { onAttack { damage 40 + ifElse(extraEnergy("Water") >= 1, 40, 0) } }
+    move "Sparkling Aria", { onAttack { damage 100; healSelf 20 } }
+}
+// Joltik
+effect "A3b-026", {
+    move "Jolt", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Galvantula
+effect "A3b-027", {
+    move "Electric Shock", { onAttack { damage 70; discardEnergy ALL; applyStatus PARALYZED } }
+}
+// Espeon
+effect "A3b-028", {
+    move "Energy Crush", { onAttack { damage 0 + 20 * oppTeamEnergy() } }
+}
+// Swirlix
+effect "A3b-031", {
+    move "Sweets Relay", { onAttack { damage 10 + ifElse(usedLastTurn("Sweets Relay"), 20, 0) } }
+}
+// Slurpuff
+effect "A3b-032", {
+    move "Sweets Relay", { onAttack { damage 30 + ifElse(usedLastTurn("Sweets Relay"), 60, 0) } }
+}
+// Sylveon
+effect "A3b-033", {
+    move "Evoharmony", { onAttack { damage 40 + 30 * countInPlayWhere(!isActive && isEvolved) } }
+}
+// Sylveon ex
+effect "A3b-034", {
+    ability "Happy Ribbon", {
+        optional
+        when EVOLVED, { draw 2 }
+    }
+}
+// Milcery
+effect "A3b-036", {
+    move "Sweets Relay", { onAttack { damage 10 + ifElse(usedLastTurn("Sweets Relay"), 20, 0) } }
+}
+// Whiscash
+effect "A3b-039", {
+    move "Earthquake", { onAttack { damage 130; damageEach 10, from: MY_BENCH } }
+}
+// Mienfoo
+effect "A3b-040", {
+    move "Kick Shot", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Carbink
+effect "A3b-042", {
+    move "Hard Roll", { onAttack { flip 1; damage 30; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Umbreon
+effect "A3b-043", {
+    move "Dark Binding", { onAttack { damage 40; if oppActiveBasic { addEffect NO_ATTACK, on: OPP_ACTIVE, turns: 1 } } }
+}
+// Purrloin
+effect "A3b-045", {
+    move "Playful Knockdown", { onAttack { discardOppTools } }
+}
+// Mawile
+effect "A3b-047", {
+    move "Powerful Vise", { onAttack { flip 1; damage 30; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Dragonite ex
+effect "A3b-053", {
+    move "Giga Impact", { onAttack { damage 180; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Drampa
+effect "A3b-054", {
+    move "Dragon Breath", { onAttack { flip 1; if !(h == 0) { damage 70; if h >= 1 { applyStatus PARALYZED } } } }
+}
+// Eevee
+effect "A3b-055", {
+    move "Collect", { onAttack { draw 1 } }
+}
+// Snorlax ex
+effect "A3b-057", {
+    ability "Full-Mouth Manner", {
+        when TURN_END, { if selfIsActive { healSelf 20 } }
+    }
+    move "Flop-Down Punch", { onAttack { damage 130; applyStatus ASLEEP, on: SELF } }
+}
+// Aipom
+effect "A3b-058", {
+    move "Double Hit", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Ambipom
+effect "A3b-059", {
+    ability "Catching Tail", {
+        oncePerTurn
+        requires deckSize >= 1
+        onActivate { takeRandom 1, where: isTool }
+    }
+}
+// Chatot
+effect "A3b-060", {
+    move "Tone-Deaf", { onAttack { damage 10; applyStatus CONFUSED } }
+}
+// Audino
+effect "A3b-061", {
+    move "Do the Wave", { onAttack { damage 0 + 20 * benchSize } }
+}
+// Oddish
+effect "A4-001", {
+    move "Poison Powder", { onAttack { damage 10; applyStatus POISONED } }
+}
+// Bellossom
+effect "A4-003", {
+    move "Petal Dance", { onAttack { flip 3; damage 0 + 60 * h; applyStatus CONFUSED, on: SELF } }
+}
+// Tangela
+effect "A4-004", {
+    move "Sleep Powder", { onAttack { damage 20; applyStatus ASLEEP } }
+}
+// Tangrowth
+effect "A4-005", {
+    move "Grass Knot", { onAttack { damage 10 + 40 * oppRetreat } }
+}
+// Meganium
+effect "A4-010", {
+    move "Bloomshine", { onAttack { damage 80; healEach 20 } }
+}
+// Jumpluff
+effect "A4-015", {
+    ability "Fluffy Flight", {
+        activeRetreatLess 9
+    }
+}
+// Sunkern
+effect "A4-016", {
+    move "Blot", { onAttack { damage 20; healSelf 10 } }
+}
+// Yanma
+effect "A4-018", {
+    move "U-turn", { onAttack { damage 20; switchSelf } }
+}
+// Shuckle ex
+effect "A4-021", {
+    ability "Solid Shell", {
+        takeLess 20
+    }
+    move "Triple Slap", { onAttack { flip 3; damage 0 + 20 * h } }
+}
+// Heracross
+effect "A4-022", {
+    move "Single Lunge", { onAttack { damage 40 + ifElse(selfDamage == 0, 40, 0) } }
+}
+// Cherubi
+effect "A4-023", {
+    move "Sweets Relay", { onAttack { damage 10 + ifElse(usedLastTurn("Sweets Relay"), 20, 0) } }
+}
+// Ninetales
+effect "A4-026", {
+    move "Scorching Breath", { onAttack { damage 120; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Typhlosion
+effect "A4-029", {
+    ability "Fire Breath", {
+        oncePerTurn
+        onActivate { applyStatus BURNED }
+    }
+}
+// Magcargo
+effect "A4-031", {
+    move "Spurt Fire", { onAttack { damageRandom 50, 3, from: OTHERS } }
+}
+// Magby
+effect "A4-032", {
+    move "Toasty Toss", { onAttack { attachPick 1, energyType: "Fire", to: BENCH, where: isBasic } }
+}
+// Entei
+effect "A4-033", {
+    move "Strong Flare", { onAttack { flip 1; damage 110; if h == 0 { discardRandom 2 } } }
+}
+// Heatmor
+effect "A4-037", {
+    move "Roasting Heat", { onAttack { damage 30 + ifElse(oppIs("Burned"), 60, 0) } }
+}
+// Politoed
+effect "A4-040", {
+    ability "Lordly Cheering", {
+        boostDamage 40, where: evolvesFrom("Poliwhirl")
+    }
+}
+// Kingdra ex
+effect "A4-043", {
+    move "Stormy Prison", { onAttack { damage 90; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Magikarp
+effect "A4-044", {
+    move "Splashing Dodge", { onAttack { flip 1; damage 10; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Feraligatr
+effect "A4-048", {
+    move "Destructive Whirlpool", { onAttack { damage 90; discardRandom 1 * 1, from: OPP } }
+}
+// Azumarill
+effect "A4-050", {
+    ability "Thick Fat", {
+        takeLessFromFire 30
+        takeLessFromWater 30
+    }
+}
+// Qwilfish
+effect "A4-053", {
+    move "Poison Sting", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Corsola
+effect "A4-054", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon } }
+}
+// Octillery
+effect "A4-056", {
+    move "Octazooka", { onAttack { damage 50; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 99 } }
+}
+// Delibird
+effect "A4-057", {
+    move "Stumbling Draw", { onAttack { damage 10; draw 1 } }
+}
+// Mantine
+effect "A4-058", {
+    move "Dive", { onAttack { flip 1; damage 80; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Suicune
+effect "A4-059", {
+    move "Cure Stream", { onAttack { damage 70; addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Crawdaunt
+effect "A4-061", {
+    ability "Unruly Claw", {
+        optional
+        when EVOLVED, { discardRandom 1 * 1, from: OPP }
+    }
+}
+// Swanna
+effect "A4-063", {
+    move "Feathery Cyclone", { onAttack { damage 60; moveToBench ALL } }
+}
+// Lanturn ex
+effect "A4-065", {
+    move "Flashing Signal", { onAttack { flip 1; damage 80; if h >= 1 { applyStatus PARALYZED }; if h == 0 { applyStatus CONFUSED } } }
+}
+// Pichu
+effect "A4-066", {
+    move "Crackly Toss", { onAttack { attachPick 1, energyType: "Lightning", to: BENCH, where: isBasic } }
+}
+// Ampharos
+effect "A4-069", {
+    move "Thunder Punch", { onAttack { flip 1; damage 80 + ifElse(h >= 1, 40, 0); if h == 0 { damageSelf 20 } } }
+}
+// Elekid
+effect "A4-070", {
+    move "Zappy Shot", { onAttack { damageChosen 20, from: OPP_BENCH } }
+}
+// Raikou
+effect "A4-071", {
+    move "Thunder", { onAttack { damage 70; damageSelf 20 } }
+}
+// Emolga
+effect "A4-072", {
+    move "Raging Thunder", { onAttack { damage 40; damageMine 10, from: BENCH } }
+}
+// Slowpoke
+effect "A4-073", {
+    move "Rest", { onAttack { applyStatus ASLEEP, on: SELF; healSelf 30 } }
+}
+// Slowking
+effect "A4-074", {
+    move "Psychic", { onAttack { damage 10 + 30 * oppEnergy } }
+}
+// Smoochum
+effect "A4-075", {
+    move "Shivery Wave", { onAttack { damage 0 + 20 * oppEnergy } }
+}
+// Jynx
+effect "A4-076", {
+    move "Attract Smack", { onAttack { flip 1; damage 30; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Togepi
+effect "A4-078", {
+    move "Charm", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Togekiss
+effect "A4-080", {
+    ability "Celestial Blessing", {
+        coinGuard 999
+    }
+}
+// Xatu
+effect "A4-082", {
+    move "Life Drain", { onAttack { flip 1; if h >= 1 { hpBecomes 10 } } }
+}
+// Espeon ex
+effect "A4-083", {
+    ability "Psychic Healing", {
+        oncePerTurn
+        requires selfIsActive && countInPlayWhere(damaged) >= 1
+        onActivate { healChosen 30 }
+    }
+}
+// Wobbuffet
+effect "A4-086", {
+    move "Reply Strongly", { onAttack { damage 30 + ifElse(hurtLastTurn, 50, 0) } }
+}
+// Girafarig
+effect "A4-087", {
+    move "Psybeam", { onAttack { damage 50; applyStatus CONFUSED } }
+}
+// Granbull
+effect "A4-089", {
+    move "Wild Tackle", { onAttack { damage 100; damageSelf 20 } }
+}
+// Musharna
+effect "A4-091", {
+    move "Dream Dance", { onAttack { damage 60; applyStatus ASLEEP; applyStatus ASLEEP, on: SELF } }
+}
+// Mamoswine
+effect "A4-098", {
+    move "Earthquake", { onAttack { damage 160; damageEach 20, from: MY_BENCH } }
+}
+// Phanpy
+effect "A4-099", {
+    move "Reckless Charge", { onAttack { damage 30; damageSelf 10 } }
+}
+// Donphan ex
+effect "A4-100", {
+    move "Gigantic Press", { onAttack { damage 50 + ifElse(extraEnergy("Fighting") >= 2, 60, 0) } }
+}
+// Pupitar
+effect "A4-104", {
+    move "Guard Press", { onAttack { damage 20; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Binacle
+effect "A4-105", {
+    move "Dual Chop", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Zubat
+effect "A4-107", {
+    move "Venomous Fang", { onAttack { damage 10; applyStatus POISONED } }
+}
+// Golbat
+effect "A4-108", {
+    move "Venomous Fang", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Crobat ex
+effect "A4-109", {
+    move "Venomous Slash", { onAttack { damage 70; applyStatus POISONED } }
+}
+// Ariados
+effect "A4-111", {
+    move "Bind Down", { onAttack { damage 40; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Umbreon ex
+effect "A4-112", {
+    ability "Dark Chase", {
+        oncePerTurn
+        requires selfIsActive && oppBenchSize >= 1 && countOppWhere(!isActive && damaged) >= 1
+        onActivate { gustWhere where: damaged }
+    }
+}
+// Murkrow
+effect "A4-113", {
+    move "Astonish", { onAttack { flip 1; if h >= 1 { oppRandomToDeck 1 } } }
+}
+// Tyranitar
+effect "A4-119", {
+    ability "Energy Plunder", {
+        oncePerTurn
+        onActivate { gatherEnergy energyType: "Darkness" }
+    }
+}
+// Scizor
+effect "A4-123", {
+    move "Gale Thrust", { onAttack { damage 50 + ifElse(movedIn, 50, 0) } }
+}
+// Skarmory ex
+effect "A4-124", {
+    move "Steel Wing", { onAttack { damage 70; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Klinklang
+effect "A4-128", {
+    move "Gear Spinner", { onAttack { damage 70; addEffect PLUS, on: SELF, turns: 2, n: 70, s: "Gear Spinner" } }
+}
+// Fearow
+effect "A4-130", {
+    move "Peck Bugs", { onAttack { damage 30 + ifElse(oppActiveIsType("Grass"), 40, 0) } }
+}
+// Chansey
+effect "A4-131", {
+    move "Scrunch", { onAttack { flip 1; if h >= 1 { addEffect PREVENT, on: SELF, turns: 1 } } }
+}
+// Blissey
+effect "A4-132", {
+    move "Energy Blow", { onAttack { damage 20 + 20 * selfEnergy } }
+}
+// Eevee
+effect "A4-134", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon } }
+}
+// Porygon2
+effect "A4-136", {
+    ability "Buggy Evolution", {
+        when ZONE_ENERGY, { evolveRandom }
+    }
+}
+// Porygon-Z
+effect "A4-137", {
+    move "Slowing Beam", { onAttack { damage 70; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }
+}
+// Furret
+effect "A4-139", {
+    move "Tail Smash", { onAttack { flip 1; if !(h == 0) { damage 80 } } }
+}
+// Hoothoot
+effect "A4-140", {
+    ability "Insomnia", {
+        sleepProof 1
+    }
+}
+// Noctowl
+effect "A4-141", {
+    move "Fly", { onAttack { flip 1; if !(h == 0) { damage 90; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } } }
+}
+// Aipom
+effect "A4-142", {
+    move "Imitate", { onAttack { draw oppHandSize - handSize } }
+}
+// Dunsparce
+effect "A4-144", {
+    move "Sudden Flash", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Teddiursa
+effect "A4-145", {
+    move "Honey Snack", { onAttack { healSelf 20 } }
+}
+// Ursaring
+effect "A4-146", {
+    move "Swing Around", { onAttack { flip 2; damage 60 + 20 * h } }
+}
+// Stantler
+effect "A4-147", {
+    move "Enhanced Horns", { onAttack { damage 20 + ifElse(selfHasTool, 50, 0) } }
+}
+// Lugia ex
+effect "A4-149", {
+    move "Elemental Blast", { onAttack { damage 180; discardEnergy 1, energyType: "Fire"; discardEnergy 1, energyType: "Water"; discardEnergy 1, energyType: "Lightning" } }
+}
+// Bouffalant
+effect "A4-150", {
+    move "Continuous Headbutt", { onAttack { flipUntil; damage 0 + 70 * h } }
+}
+// Skiploom
+effect "A4a-002", {
+    move "Bounce", { onAttack { damage 30; switchSelf } }
+}
+// Jumpluff ex
+effect "A4a-003", {
+    move "Breeze-By Attack", { onAttack { damage 70; if benchSize >= 1 { may "Switch this Pokémon?"; if yes == 1 { switchSelf } } } }
+}
+// Sunflora
+effect "A4a-005", {
+    move "Trip Over", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 30, 0) } }
+}
+// Celebi
+effect "A4a-006", {
+    move "Temporal Leaves", { onAttack { damage 40; devolveOpp } }
+}
+// Durant
+effect "A4a-007", {
+    move "Mountain Munch", { onAttack { damage 40; millOpp 1 * 1 } }
+}
+// Talonflame
+effect "A4a-012", {
+    move "Searing Flame", { onAttack { damage 50; applyStatus BURNED } }
+}
+// Poliwag
+effect "A4a-013", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Poliwag")) } }
+}
+// Tentacool
+effect "A4a-015", {
+    move "Poison Sting", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Tentacruel
+effect "A4a-016", {
+    move "Stun Poison", { onAttack { flip 1; damage 50; if h >= 1 { applyStatus POISONED; applyStatus PARALYZED } } }
+}
+// Jynx
+effect "A4a-019", {
+    move "Dazzle Dance", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Feebas
+effect "A4a-021", {
+    move "Leap Out", { onAttack { switchSelf } }
+}
+// Mantyke
+effect "A4a-023", {
+    move "Splashy Toss", { onAttack { attachPick 1, energyType: "Water", to: BENCH, where: isBasic } }
+}
+// Cryogonal
+effect "A4a-024", {
+    move "Ice Blade", { onAttack { damageChosen 40, from: OPP_ANY } }
+}
+// Raikou ex
+effect "A4a-025", {
+    ability "Legendary Pulse", {
+        when TURN_END, { if selfIsActive { draw 1 } }
+    }
+    move "Voltaic Bullet", { onAttack { damage 60; damageChosen 10, from: OPP_BENCH } }
+}
+// Eelektross
+effect "A4a-028", {
+    move "Wild Charge", { onAttack { damage 120; damageSelf 20 } }
+}
+// Misdreavus
+effect "A4a-032", {
+    ability "Infiltrating Inspection", {
+        optional
+        when PLAYED_FROM_HAND, { revealHand }
+    }
+}
+// Mismagius
+effect "A4a-033", {
+    move "Cursed Prose", { onAttack { laterDamage 90 } }
+}
+// Galarian Cursola
+effect "A4a-035", {
+    ability "Perish Body", {
+        when KNOCKED_OUT, { if selfIsActive { flip 1; if h == 1 { koOpp } } }
+    }
+}
+// Latios
+effect "A4a-037", {
+    ability "Fantastical Floating", {
+        retreatLess 9, cond: countInPlayWhere((nameIs("Latias"))) >= 1
+    }
+    move "Luster Purge", { onAttack { damage 120; discardEnergy ALL } }
+}
+// Frillish
+effect "A4a-038", {
+    move "Absorb", { onAttack { damage 10; healSelf 10 } }
+}
+// Poliwrath ex
+effect "A4a-042", {
+    move "Hydro Knuckle", { onAttack { damage 100 + ifElse(energyOnSelf("Water") >= 1, 40, 0) } }
+}
+// Donphan
+effect "A4a-044", {
+    ability "Exoskeleton", {
+        takeLess 20
+    }
+}
+// Relicanth
+effect "A4a-045", {
+    move "Take Down", { onAttack { damage 50; damageSelf 10 } }
+}
+// Crustle
+effect "A4a-047", {
+    move "Stone Edge", { onAttack { flip 1; damage 100 + ifElse(h >= 1, 50, 0) } }
+}
+// Seviper
+effect "A4a-048", {
+    move "Fateful Fang", { onAttack { damage 40 + ifElse(oppActiveWhere(nameIs("Zangoose")), 40, 0) } }
+}
+// Malamar
+effect "A4a-052", {
+    move "Mental Surge", { onAttack { damageEach 20, from: OPP_ANY } }
+}
+// Altaria
+effect "A4a-055", {
+    move "Dragon Arcana", { onAttack { damage 40 + ifElse(selfEnergyTypes >= 2, 60, 0) } }
+}
+// Lickitung
+effect "A4a-057", {
+    move "Stretch Tongue", { onAttack { damageChosen 30, from: OPP_ANY } }
+}
+// Lickilicky
+effect "A4a-058", {
+    move "Stretch Tongue", { onAttack { damageChosen 60, from: OPP_ANY } }
+}
+// Teddiursa
+effect "A4a-060", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Azurill
+effect "A4a-063", {
+    move "Squishy Healing", { onAttack { healChosen 50, from: BENCH } }
+}
+// Zangoose
+effect "A4a-065", {
+    ability "Counterattack", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Fletchling
+effect "A4a-066", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Pinsir
+effect "B1-001", {
+    move "X-Scissor", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 50, 0) } }
+}
+// Mega Pinsir ex
+effect "B1-002", {
+    move "Critical Scissors", { onAttack { flip 1; damage 80 + ifElse(h >= 1, 70, 0) } }
+}
+// Silcoon
+effect "B1-004", {
+    move "Harden", { onAttack { addEffect SMALL_PROOF, on: SELF, turns: 1, n: 40 } }
+}
+// Beautifly
+effect "B1-005", {
+    move "Skill Dive", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Cascoon
+effect "B1-006", {
+    move "Harden", { onAttack { addEffect SMALL_PROOF, on: SELF, turns: 1, n: 40 } }
+}
+// Shiftry
+effect "B1-010", {
+    move "Nipping Cyclone", { onAttack { damage 70; oppRandomDiscard 1, where: isAny } }
+}
+// Simisage
+effect "B1-014", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 40 * h } }
+}
+// Whimsicott ex
+effect "B1-016", {
+    move "Grass Knot", { onAttack { damage 40 + 30 * oppRetreat } }
+}
+// Lilligant
+effect "B1-018", {
+    ability "Toughness Aroma", {
+        hpBonusTeam 20, type: "Grass"
+    }
+}
+// Maractus
+effect "B1-019", {
+    move "Dazzle Dance", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Virizion
+effect "B1-020", {
+    move "Sacred Sword", { onAttack { damage 110; addEffect NO_MOVE, on: SELF, turns: 2, s: "Sacred Sword" } }
+}
+// Gogoat
+effect "B1-022", {
+    move "Double-Edge", { onAttack { damage 100; damageSelf 20 } }
+}
+// Trevenant
+effect "B1-024", {
+    move "Horn Leech", { onAttack { damage 60; healSelf 20 } }
+}
+// Rillaboom
+effect "B1-027", {
+    ability "Captivating Rhythm", {
+        oncePerTurn
+        onActivate { flip 1; if h == 1 { gustWhere } }
+    }
+}
+// Arcanine
+effect "B1-029", {
+    move "Fire Fang", { onAttack { flip 1; damage 50; if h >= 1 { applyStatus BURNED } } }
+}
+// Rapidash ex
+effect "B1-031", {
+    move "Sprinting Flare", { onAttack { damage 110; damageChosen 20, from: OPP_BENCH } }
+}
+// Ho-Oh
+effect "B1-032", {
+    move "Blessed Burn", { onAttack { damage 100; healEach 30, from: BENCH, where: isBasic } }
+}
+// Blaziken
+effect "B1-035", {
+    move "Blaze Kick", { onAttack { damage 100; discardEnergy 1, energyType: "Fire" } }
+}
+// Mega Blaziken ex
+effect "B1-036", {
+    move "Mega Burning", { onAttack { damage 120; discardEnergy 1, energyType: "Fire"; applyStatus BURNED } }
+}
+// Simisear
+effect "B1-038", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 40 * h } }
+}
+// Darumaka
+effect "B1-039", {
+    move "Reckless Charge", { onAttack { damage 50; damageSelf 10 } }
+}
+// Darmanitan
+effect "B1-040", {
+    move "Darmani-Hands", { onAttack { flip 2; damage 80 + 30 * h } }
+}
+// Chandelure
+effect "B1-043", {
+    ability "Slow Sear", {
+        oncePerTurn
+        onActivate { millOpp 1 * 1 }
+    }
+}
+// Heatmor
+effect "B1-044", {
+    move "Tongue Whip", { onAttack { damageChosen 30, from: OPP_BENCH } }
+}
+// Pyroar
+effect "B1-046", {
+    move "Fire Blast", { onAttack { damage 130; discardEnergy 2, energyType: "Fire" } }
+}
+// Turtonator
+effect "B1-047", {
+    move "Shell Trap", { onAttack { damage 40; addEffect THORNS, on: SELF, turns: 1, n: 20 } }
+}
+// Magikarp
+effect "B1-050", {
+    move "Waterfall Evolution", { onAttack { evolveRandom } }
+}
+// Gyarados
+effect "B1-051", {
+    move "Hammering Tail", { onAttack { damage 100; millOpp 1 * 1 } }
+}
+// Mega Gyarados ex
+effect "B1-052", {
+    move "Mega Blaster", { onAttack { damage 140; millOpp 3 * 1 } }
+}
+// Ludicolo
+effect "B1-055", {
+    move "Rhythmic Steps", { onAttack { damage 60 + ifElse((handSize == 1 || handSize == 3 || handSize == 5), 60, 0) } }
+}
+// Wailord
+effect "B1-057", {
+    move "Whale Pump", { onAttack { damage 60 + 10 * energyOnSelf("Water") } }
+}
+// Luvdisc
+effect "B1-060", {
+    move "Paired Tackle", { onAttack { damage 30 + ifElse((handSize == 2 || handSize == 4 || handSize == 6), 30, 0) } }
+}
+// Simipour
+effect "B1-062", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 40 * h } }
+}
+// Seismitoad
+effect "B1-065", {
+    move "Split Spiral Punch", { onAttack { damage 90; applyStatus CONFUSED } }
+}
+// Carracosta
+effect "B1-067", {
+    move "Blocking Shell", { onAttack { damage 100; addEffect PREVENT_BASIC, on: SELF, turns: 1 } }
+}
+// Jellicent
+effect "B1-069", {
+    ability "Bouncy Body", {
+        when DAMAGED, { if selfIsActive { attachPick 1, energyType: "Water", to: BENCH } }
+    }
+}
+// Keldeo
+effect "B1-070", {
+    move "Sacred Sword", { onAttack { damage 110; addEffect NO_MOVE, on: SELF, turns: 2, s: "Sacred Sword" } }
+}
+// Frogadier
+effect "B1-072", {
+    move "Bounce", { onAttack { damage 40; switchSelf } }
+}
+// Greninja ex
+effect "B1-073", {
+    ability "Shifting Stream", {
+        oncePerTurn
+        requires activeIsType("Water")
+        onActivate { if activeIsType("Water") { switchSelf } }
+    }
+}
+// Avalugg
+effect "B1-075", {
+    move "Frost Barrier", { onAttack { damage 70; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Drednaw
+effect "B1-077", {
+    move "Jaw Lock", { onAttack { damage 70; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Barraskewda
+effect "B1-079", {
+    move "Double-Edge", { onAttack { damage 80; damageSelf 20 } }
+}
+// Eiscue
+effect "B1-080", {
+    ability "Ice Face", {
+        takeLess 40, cond: selfDamage == 0
+    }
+}
+// Ampharos
+effect "B1-084", {
+    move "Zapping Bullet", { onAttack { damage 90; damageRandom 20, 1, from: OPP_BENCH } }
+}
+// Mega Ampharos ex
+effect "B1-085", {
+    move "Lightning Lancer", { onAttack { damage 100; damageRandom 20, 3, from: OPP_BENCH } }
+}
+// Luxray
+effect "B1-088", {
+    move "Flash Impact", { onAttack { damage 110; damageMine 20, from: BENCH } }
+}
+// Pachirisu
+effect "B1-089", {
+    move "Attack the Wound", { onAttack { damage 30 + ifElse(oppDamage > 0, 30, 0) } }
+}
+// Dedenne
+effect "B1-094", {
+    move "Electric Nibbling", { onAttack { damage 20; discardRandom 1, from: OPP, energyType: "Lightning" } }
+}
+// Yamper
+effect "B1-095", {
+    move "Roar", { onAttack { oppSwitch } }
+}
+// Misdreavus
+effect "B1-099", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Sableye
+effect "B1-101", {
+    move "Dirty Throw", { onAttack { discardHand 1; if !(paid < 1) { damage 70 } } }
+}
+// Duskull
+effect "B1-103", {
+    move "Ambush", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Dusknoir
+effect "B1-105", {
+    ability "Fade into Darkness", {
+        coinNoPoints 1
+    }
+}
+// Jirachi
+effect "B1-106", {
+    move "Star Drop", { onAttack { damageChosen 30, from: OPP_ANY } }
+}
+// Drifloon
+effect "B1-107", {
+    move "Wind Blast", { onAttack { damageChosen 20, from: OPP_BENCH } }
+}
+// Drifblim
+effect "B1-108", {
+    move "Balloon Barrage", { onAttack { damage 20 + 20 * selfEnergy } }
+}
+// Cofagrigus
+effect "B1-111", {
+    move "Soul Shot", { onAttack { discardHand 2; if !(paid < 2) { damage 120 } } }
+}
+// Aromatisse
+effect "B1-116", {
+    move "Confounding Cologne", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Swirlix
+effect "B1-117", {
+    move "Cotton Guard", { onAttack { damage 10; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Slurpuff
+effect "B1-118", {
+    move "Draining Kiss", { onAttack { damage 50; healSelf 30 } }
+}
+// Carbink
+effect "B1-119", {
+    move "Guard Press", { onAttack { damage 30; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Indeedee ex
+effect "B1-121", {
+    ability "Watch Over", {
+        oncePerTurn
+        requires countInPlayWhere(isActive && damaged) >= 1
+        onActivate { healActive 20 }
+    }
+    move "Psychic", { onAttack { damage 30 + 30 * oppEnergy } }
+}
+// Sudowoodo
+effect "B1-125", {
+    move "Fight Back", { onAttack { damage 30 + ifElse(selfDamage > 0, 50, 0) } }
+}
+// Hariyama
+effect "B1-127", {
+    move "Slapping Knockdown", { onAttack { discardOppTools; damage 110 } }
+}
+// Hippowdon
+effect "B1-129", {
+    move "Crashing Fangs", { onAttack { flip 1; damage 100; if h == 0 { addEffect NO_ATTACK, on: SELF, turns: 2 } } }
+}
+// Krookodile
+effect "B1-132", {
+    move "Chomp Chomp Bite", { onAttack { flipUntil; damage 90; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Golurk
+effect "B1-136", {
+    move "Heavy Rocket", { onAttack { revealTop 3, where: isPokemon && retreatOf >= 3; damage 60 * found } }
+}
+// Terrakion
+effect "B1-137", {
+    move "Sacred Sword", { onAttack { damage 110; addEffect NO_MOVE, on: SELF, turns: 2, s: "Sacred Sword" } }
+}
+// Crabominable
+effect "B1-140", {
+    move "Last-Chance Punch", { onAttack { damage 30 + ifElse(selfHpLeft <= 30, 60, 0) } }
+}
+// Sandygast
+effect "B1-143", {
+    move "Sand Attack", { onAttack { damage 20; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Palossand
+effect "B1-144", {
+    move "Life Sucker", { onAttack { damage 70; healSelf 20 } }
+}
+// Coalossal
+effect "B1-147", {
+    move "Coal Drop", { onAttack { damage 100 + ifElse(oppActiveIsType("Grass"), 50, 0) } }
+}
+// Honchkrow
+effect "B1-149", {
+    move "Evil Admonition", { onAttack { damage 40 + 40 * countOppWhere(hasAbility) } }
+}
+// Drapion
+effect "B1-153", {
+    move "Stun Poison", { onAttack { flip 1; damage 50; if h >= 1 { applyStatus POISONED; applyStatus PARALYZED } } }
+}
+// Darkrai
+effect "B1-154", {
+    move "Shadow Cage", { onAttack { damage 70; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Pangoro
+effect "B1-158", {
+    move "Overdrive Smash", { onAttack { damage 30; addEffect PLUS, on: SELF, turns: 2, n: 30, s: "Overdrive Smash" } }
+}
+// Dragalge ex
+effect "B1-160", {
+    ability "Poison Point", {
+        when DAMAGED, { if selfIsActive { applyStatus POISONED } }
+    }
+}
+// Mareanie
+effect "B1-161", {
+    move "Poison Sting", { onAttack { applyStatus POISONED } }
+}
+// Toxapex
+effect "B1-162", {
+    move "Venoshock", { onAttack { damage 50 + ifElse(oppIs("Poisoned"), 70, 0) } }
+}
+// Morgrem
+effect "B1-164", {
+    move "False Surrender", { onAttack { pure 2; damage 50 } }
+}
+// Ferrothorn
+effect "B1-167", {
+    move "Guard Press", { onAttack { damage 50; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Durant
+effect "B1-168", {
+    move "Bite Together", { onAttack { damage 40 + ifElse(countInPlayWhere(!isActive && nameIs("Durant")) >= 1, 40, 0) } }
+}
+// Cobalion
+effect "B1-169", {
+    move "Sacred Sword", { onAttack { damage 110; addEffect NO_MOVE, on: SELF, turns: 2, s: "Sacred Sword" } }
+}
+// Aegislash
+effect "B1-172", {
+    ability "Cursed Metal", {
+        boostDamage 30, where: typeIs("Psychic") || typeIs("Metal")
+    }
+}
+// Melmetal ex
+effect "B1-174", {
+    move "Metal Arms", { onAttack { damage 100 + ifElse(selfHasTool, 50, 0) } }
+}
+// Corviknight
+effect "B1-175", {
+    move "Iron Wings", { onAttack { damage 100; discardEnergy 2, energyType: "Metal"; addEffect TAKE_LESS, on: SELF, turns: 1, n: 50 } }
+}
+// Druddigon
+effect "B1-176", {
+    move "Giga Claw", { onAttack { flip 2; if !(h == 0) { damage 120 } } }
+}
+// Goomy
+effect "B1-177", {
+    ability "Sticky Membrane", {
+        costMoreOpp 1, cond: selfIsActive
+    }
+}
+// Goodra
+effect "B1-179", {
+    move "Spiral Drain", { onAttack { damage 100; healSelf 40 } }
+}
+// Pidgeot
+effect "B1-182", {
+    move "Twister", { onAttack { flip 2; if !(h == 0) { damage 80; if h >= 1 { discardRandom 1 * h, from: OPP } } } }
+}
+// Tauros ex
+effect "B1-183", {
+    move "Wild Tackle", { onAttack { flip 1; damage 90; if h == 0 { damageSelf 30 } } }
+}
+// Aipom
+effect "B1-185", {
+    move "Tail Smash", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Miltank
+effect "B1-187", {
+    move "Body Slam", { onAttack { flip 1; damage 40; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Exploud
+effect "B1-192", {
+    move "Booming Roar", { onAttack { damage 90; lock "item" } }
+}
+// Skitty
+effect "B1-193", {
+    move "Play Rough", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Delcatty
+effect "B1-194", {
+    ability "Search for Friends", {
+        optional
+        when EVOLVED, { fromPile 1, pick: 1, where: isSupporter }
+    }
+}
+// Spinda
+effect "B1-195", {
+    move "Dizzying Headbutt", { onAttack { damage 30; applyStatus CONFUSED; applyStatus CONFUSED, on: SELF } }
+}
+// Altaria
+effect "B1-197", {
+    move "Do the Wave", { onAttack { damage 20 + 20 * benchSize } }
+}
+// Chatot
+effect "B1-198", {
+    move "Sleepy Song", { onAttack { damage 30; applyStatus ASLEEP } }
+}
+// Watchog
+effect "B1-200", {
+    move "Biting Fang", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 40, 0) } }
+}
+// Lillipup
+effect "B1-201", {
+    move "Collect", { onAttack { draw 1 } }
+}
+// Stoutland
+effect "B1-203", {
+    move "Dangerous Bite", { onAttack { damage 70 + ifElse(oppActiveBasic, 70, 0) } }
+}
+// Furfrou
+effect "B1-206", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+}
+// Wooloo
+effect "B1-211", {
+    move "Continuous Tumble", { onAttack { flipUntil; damage 0 + 40 * h } }
+}
+// Dubwool
+effect "B1-212", {
+    move "Boundless Power", { onAttack { damage 100; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Petilil
+effect "P-B-002", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 30 } } }
+}
+// Froakie
+effect "P-B-003", {
+    move "Bubble", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Mega Pidgeot ex
+effect "P-B-006", {
+    move "Giant Twister", { onAttack { flip 3; if !(h == 0) { damage 100; if h >= 1 { discardRandom 1 * h, from: OPP } } } }
+}
+// Ditto
+effect "P-B-012", {
+    move "Copy a Friend", { onAttack { copyAttack from: BENCH, pay: 1, where: !isEx } }
+}
+// Magikarp
+effect "P-B-014", {
+    move "Expert Splasher", { onAttack { flip 2; damage 10 + ifElse(h == 2, 20, 0) } }
+}
+// Swablu
+effect "P-B-017", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon } }
+}
+// Heliolisk
+effect "P-B-018", {
+    move "Thunderbolt", { onAttack { damage 120; discardEnergy ALL } }
+}
+// Buneary
+effect "P-B-019", {
+    move "Double Kick", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Charmeleon
+effect "P-B-020", {
+    ability "Ignition", {
+        optional
+        when EVOLVED, { if activeIsType("Fire") { attachFromZone 1, energyType: "Fire", to: ACTIVE } }
+    }
+}
+// Onix
+effect "P-B-021", {
+    move "Tail Smash", { onAttack { flip 1; if !(h == 0) { damage 90 } } }
+}
+// Hawlucha
+effect "P-B-022", {
+    move "Aerial Ace", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 30, 0) } }
+}
+// Genesect
+effect "P-B-023", {
+    move "Metal Blast", { onAttack { damage 10 + 20 * energyOnSelf("Metal") } }
+}
+// Mega Latios ex
+effect "P-B-024", {
+    move "Sonic Impulse", { onAttack { damage 160; discardEnergy ALL } }
+}
+// Mudkip
+effect "P-B-026", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Plusle
+effect "P-B-027", {
+    move "Electric Tail", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Ralts
+effect "P-B-028", {
+    move "Draining Kiss", { onAttack { damage 10; healSelf 10 } }
+}
+// Mega Medicham ex
+effect "P-B-029", {
+    move "Chakra Fist", { onAttack { pure 2; damage 100 + ifElse(energyOnSelf("Psychic") >= 1, 40, 0) } }
+}
+// Tornadus
+effect "P-B-030", {
+    move "Blow Through", { onAttack { damage 40 + ifElse(stadiumInPlay, 40, 0) } }
+}
+// Cinderace
+effect "P-B-031", {
+    move "Fireball Shot", { onAttack { damage 120; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Quaxly
+effect "P-B-033", {
+    move "Splashing Dodge", { onAttack { flip 1; damage 10; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Smoliv
+effect "P-B-034", {
+    move "Nutrients", { onAttack { healChosen 20 } }
+}
+// Tatsugiri
+effect "P-B-036", {
+    move "Rally Back", { onAttack { damage 20 + ifElse(koLastTurn, 60, 0) } }
+}
+// Frigibax
+effect "P-B-037", {
+    move "Stiffen", { onAttack { addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Tinkaton
+effect "P-B-038", {
+    move "Gigaton Hammer", { onAttack { damage 140; addEffect NO_MOVE, on: SELF, turns: 2, s: "Gigaton Hammer" } }
+}
+// Pawmi
+effect "P-B-039", {
+    move "Random Spark", { onAttack { damageChosen 10, from: OPP_ANY } }
+}
+// Paldean Clodsire
+effect "P-B-040", {
+    move "Muddy Hammer", { onAttack { damage 70; millOpp 1 * 1 } }
+}
+// Chien-Pao ex
+effect "P-B-041", {
+    move "Diving Icicles", { onAttack { discardEnergy ALL, energyType: "Water"; damageChosen 130, from: OPP_ANY } }
+}
+// Electrike
+effect "P-B-043", {
+    move "Reckless Charge", { onAttack { damage 30; damageSelf 10 } }
+}
+// Varoom
+effect "P-B-044", {
+    move "Poison Gas", { onAttack { applyStatus POISONED } }
+}
+// Haxorus
+effect "P-B-045", {
+    move "Frenzied Blade", { onAttack { damage 50 + 20 * allBenchSize } }
+}
+// Chatot
+effect "P-B-046", {
+    move "Spinning Draw", { onAttack { damage 10; draw 1 } }
+}
+// Meloetta
+effect "P-B-050", {
+    ability "Strange Singing", {
+        when TURN_START, { if selfIsActive { takeRandom 1, where: isPokemon && typeIs("Psychic") } }
+    }
+}
+// Zygarde
+effect "P-B-052", {
+    move "Cell Storm", { onAttack { damage 60; healSelf 20 } }
+}
+// Zygarde ex
+effect "P-B-053", {
+    move "Land Laser", { onAttack { flip 2; damage 0 + 100 * h } }
+}
+// Mega Heracross ex
+effect "P-B-056", {
+    move "Dynamic Horn", { onAttack { flip 1; damage 170; if h == 0 { damageSelf 60 } } }
+}
+// Castform Sunny Form
+effect "P-B-057", {
+    move "Sunny Scorching", { onAttack { damage 30; if stadiumInPlay { applyStatus BURNED } } }
+}
+// Tepig
+effect "P-B-058", {
+    move "Firebreathing", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Dwebble
+effect "P-B-059", {
+    ability "Shell Armor", {
+        takeLess 10
+    }
+}
+// Gallade
+effect "P-B-062", {
+    move "Earthen Sword", { onAttack { damage 70 + ifElse(stadiumInPlay, 70, 0) } }
+}
+// Meowscarada ex
+effect "P-B-063", {
+    move "Flower Trick", { onAttack { laterDamage 70, pick: 1 } }
+}
+// Charcadet
+effect "P-B-064", {
+    move "Protect", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Vaporeon
+effect "P-B-065", {
+    move "Impound", { onAttack { damage 60; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Ceruledge ex
+effect "P-B-066", {
+    move "Shimmering Slash", { onAttack { damage 80; discardRandom 1, from: ALL } }
+}
+// Pawniard
+effect "P-B-067", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && isBasic } }
+}
+// Dudunsparce
+effect "P-B-068", {
+    move "Sudden Drilling", { onAttack { damage 60; if evolvedFrom("Dunsparce") { discardRandom 2 * 1, from: OPP } } }
+}
+// Psyduck
+effect "P-B-071", {
+    move "Confusion Wave", { onAttack { applyStatus CONFUSED; applyStatus CONFUSED, on: SELF } }
+}
+// Feebas
+effect "P-B-072", {
+    move "Hide", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Froslass
+effect "P-B-073", {
+    move "Soul Shot", { onAttack { discardHand 1; if !(paid < 1) { damage 70 } } }
+}
+// Quagsire
+effect "P-B-075", {
+    move "Energy Press", { onAttack { damage 40 + 30 * oppEnergy } }
+}
+// Hisuian Zorua
+effect "P-B-076", {
+    move "Run Around", { onAttack { switchSelf } }
+}
+// Growlithe
+effect "P-B-077", {
+    move "Puppy Pile", { onAttack { damage 20 * (countInPlayWhere(hasMove("Puppy Pile")) + inHand(hasMove("Puppy Pile"))) } }
+}
+// Emolga
+effect "P-B-078", {
+    move "Windup Thunder", { onAttack { damage 0 + 30 * countInPlayWhere(hasTool) } }
+}
+// Mega Houndoom ex
+effect "P-B-080", {
+    move "Grimhound Flare", { onAttack { flip 3; damage 0 + 80 * h } }
+}
+// Carvanha
+effect "P-B-081", {
+    move "Aqua Jet", { onAttack { damage 10; damageChosen 10, from: OPP_BENCH } }
+}
+// Pikachu
+effect "P-B-082", {
+    move "Growl", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Noivern
+effect "P-B-083", {
+    move "Draco Meteor", { onAttack { damageRandom 60, 3, from: OPP_ANY } }
+}
+// Skitty
+effect "P-B-084", {
+    move "Whimsy Tackle", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Beldum
+effect "P-B-086", {
+    ability "Conductive Body", {
+        retreatLess 2, cond: countInPlayWhere(nameIs("Beldum")) >= 2
+    }
+}
+// Mega Sceptile ex
+effect "P-B-087", {
+    move "Terminating Tail", { onAttack { damage 130; discardEnergy 1, energyType: "Grass"; applyStatus POISONED } }
+}
+// Team Rocket's Scyther
+effect "P-B-088", {
+    move "Second Strike", { onAttack { damage 20 + ifElse(oppDamage > 0, 70, 0) } }
+}
+// Team Rocket's Lapras
+effect "P-B-089", {
+    move "Ruthless Whirlpool", { onAttack { damage 40 + ifElse(selfEnergy > oppEnergy, 40, 0) } }
+}
+// Team Rocket's Wobbuffet
+effect "P-B-091", {
+    move "Rocket Frenzy", { onAttack { revealTop 6, where: isPokemon && nameHas("Team Rocket"); damage 30 * found } }
+}
+// Marowak
+effect "P-B-092", {
+    move "Punish", { onAttack { damage 50 + ifElse(oppActiveNameHas("Team Rocket"), 70, 0) } }
+}
+// Gible
+effect "P-B-097", {
+    move "Take Down", { onAttack { damage 30; damageSelf 10 } }
+}
+// Gabite
+effect "P-B-098", {
+    move "Linear Attack", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Mega Garchomp ex
+effect "P-B-099", {
+    move "Falling Edge", { onAttack { damage 190; discardRandom 2 } }
+}
+// Drampa
+effect "P-B-102", {
+    move "Power Blast", { onAttack { damage 70; discardRandom 1 } }
+}
+// Ivysaur
+effect "B1a-002", {
+    move "Synthesis", { onAttack { attachFromZone 2, energyType: "Grass" } }
+}
+// Venusaur
+effect "B1a-003", {
+    move "Poisonous Whip", { onAttack { damage 90; applyStatus POISONED } }
+}
+// Mega Venusaur ex
+effect "B1a-004", {
+    move "Critical Bloom", { onAttack { damage 120; applyStatus POISONED; applyStatus ASLEEP } }
+}
+// Ariados
+effect "B1a-006", {
+    ability "Trap Territory", {
+        retreatMoreOpp 1
+    }
+}
+// Sunflora
+effect "B1a-008", {
+    move "Quick-Grow Beam", { onAttack { damage 30 + ifElse(inDiscard(nameIs("Quick-Grow Extract")) >= 1, 30, 0) } }
+}
+// Charizard
+effect "B1a-013", {
+    move "Inferno Onrush", { onAttack { damage 150; damageSelf 30 } }
+}
+// Mega Charizard Y ex
+effect "B1a-014", {
+    move "Crimson Dive", { onAttack { damage 250; damageSelf 50 } }
+}
+// Houndour
+effect "B1a-015", {
+    move "Roar", { onAttack { oppSwitch } }
+}
+// Wartortle
+effect "B1a-018", {
+    ability "Shell Shield", {
+        benchProof 1
+    }
+}
+// Blastoise
+effect "B1a-019", {
+    move "Double Splash", { onAttack { damage 90; if extraEnergy("Water") >= 2 { damageChosen 50, from: OPP_BENCH } } }
+}
+// Mega Blastoise ex
+effect "B1a-020", {
+    move "Triple Bombardment", { onAttack { damage 130; if extraEnergy("Water") >= 3 { damageChosen 50, from: OPP_BENCH, count: 2 } } }
+}
+// Basculin
+effect "B1a-021", {
+    move "Surprise Strike", { onAttack { damage 40 + ifElse(movedIn, 40, 0) } }
+}
+// Clawitzer
+effect "B1a-023", {
+    move "Aqua Shower", { onAttack { damageEach 20, from: OPP_ANY } }
+}
+// Magneton
+effect "B1a-025", {
+    move "Spark", { onAttack { damage 20; damageChosen 20, from: OPP_BENCH } }
+}
+// Helioptile
+effect "B1a-028", {
+    move "Thunder Shock", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Misdreavus
+effect "B1a-030", {
+    move "Lead", { onAttack { takeRandom 1, where: isSupporter } }
+}
+// Mismagius
+effect "B1a-031", {
+    move "Stored Power", { onAttack { damage 60; moveToBench ALL, energyType: "Psychic" } }
+}
+// Reuniclus
+effect "B1a-034", {
+    ability "Infinite Increase", {
+        hpBonus 30 * energyOnSelf("Psychic")
+    }
+}
+// Spritzee
+effect "B1a-035", {
+    move "Sweet Scent", { onAttack { healChosen 20 } }
+}
+// Aromatisse
+effect "B1a-036", {
+    move "Perfume Blast", { onAttack { damage 60; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }
+}
+// Xerneas
+effect "B1a-037", {
+    move "Geoburst", { onAttack { damage 120 - selfDamage } }
+}
+// Onix
+effect "B1a-038", {
+    move "Dig", { onAttack { flip 1; damage 30; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Nosepass
+effect "B1a-041", {
+    move "Rising Lunge", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Mega Lopunny ex
+effect "B1a-042", {
+    move "Rapid Smashers", { onAttack { flip 2; damage 0 + 90 * h; applyStatus CONFUSED } }
+}
+// Muk
+effect "B1a-046", {
+    move "Gunk Shot", { onAttack { damage 70; applyStatus POISONED } }
+}
+// Purrloin
+effect "B1a-047", {
+    move "Trip Over", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Liepard
+effect "B1a-048", {
+    move "Snatch and Flee", { onAttack { damage 60; oppRandomToDeck 1; shuffleAway from: SELF } }
+}
+// Garbodor
+effect "B1a-050", {
+    move "Acid Spray", { onAttack { flip 1; damage 70; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Steelix
+effect "B1a-051", {
+    move "Metal Defender", { onAttack { damage 100; addEffect NO_WEAK, on: SELF, turns: 1 } }
+}
+// Mega Steelix ex
+effect "B1a-052", {
+    move "Adamantine Rolling", { onAttack { damage 120; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20; addEffect NO_WEAK, on: SELF, turns: 1 } }
+}
+// Probopass
+effect "B1a-053", {
+    move "Metallic Turbo", { onAttack { damage 40; attachPick 2, energyType: "Metal", to: BENCH } }
+}
+// Porygon
+effect "B1a-056", {
+    move "Stiffen", { onAttack { addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Porygon-Z
+effect "B1a-058", {
+    move "Cyberjack", { onAttack { damage 20 + 20 * oppInDeck(isTrainer) } }
+}
+// Starly
+effect "B1a-059", {
+    move "Call for Family", { onAttack { benchRandom 1, where: isPokemon && (nameIs("Starly")) } }
+}
+// Staravia
+effect "B1a-060", {
+    move "Quick Attack", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Staraptor
+effect "B1a-061", {
+    move "Hurricane Wing", { onAttack { flip 4; damage 0 + 50 * h } }
+}
+// Lopunny
+effect "B1a-063", {
+    move "Double Kick", { onAttack { flip 2; damage 0 + 50 * h } }
+}
+// Bouffalant
+effect "B1a-064", {
+    move "Revenge", { onAttack { damage 40 + ifElse(koLastTurn, 40, 0) } }
+}
+// Furfrou
+effect "B1a-065", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+}
+// Ledian
+effect "B2-002", {
+    move "Swift", { onAttack { pure 1; damage 40 } }
+}
+// Shuckle
+effect "B2-003", {
+    move "Guard Press", { onAttack { damage 40; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Roselia
+effect "B2-004", {
+    move "Trip Over", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Roserade
+effect "B2-005", {
+    move "Poison Ring", { onAttack { damage 50; applyStatus POISONED; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Cacturne
+effect "B2-007", {
+    move "Spike Rend", { onAttack { damage 60 + ifElse(oppDamage > 0, 60, 0) } }
+}
+// Chesnaught
+effect "B2-010", {
+    move "Needle Lariat", { onAttack { damage 80; addEffect THORNS, on: SELF, turns: 1, n: 80 } }
+}
+// Spewpa
+effect "B2-012", {
+    move "Signs of Evolution", { onAttack { takeRandom 1, where: evolvesFrom("Spewpa") } }
+}
+// Vivillon
+effect "B2-013", {
+    move "Vivid Powder", { onAttack { damage 60; applyStatus POISONED; applyStatus ASLEEP } }
+}
+// Buzzwole
+effect "B2-014", {
+    move "Ground Beat", { onAttack { damage 40 + ifElse(oppPoints == 1, 40, 0) } }
+}
+// Eldegoss
+effect "B2-016", {
+    move "Float Up", { onAttack { damage 40; may "Shuffle this Pokémon into your deck?"; if yes == 1 { shuffleAway from: SELF } } }
+}
+// Teal Mask Ogerpon ex
+effect "B2-017", {
+    ability "Soothing Wind", {
+        statusProofTeam 1, where: hasAnyEnergy
+    }
+    move "Energized Leaves", { onAttack { damage 60 + ifElse(selfEnergy + oppEnergy >= 5, 60, 0) } }
+}
+// Alolan Marowak
+effect "B2-018", {
+    move "Fiery Bone", { onAttack { damage 40; applyStatus BURNED } }
+}
+// Reshiram
+effect "B2-019", {
+    move "Blue Flare", { onAttack { damage 110; discardEnergy 2, energyType: "Fire" } }
+}
+// Oricorio
+effect "B2-022", {
+    move "Inspiring Dance", { onAttack { damage 10; teamNextTurn 20 } }
+}
+// Blacephalon ex
+effect "B2-023", {
+    move "Singe", { onAttack { applyStatus BURNED } }
+    move "Pop-Punk", { onAttack { damage 140; discardEnergy 3, energyType: "Fire" } }
+}
+// Hearthflame Mask Ogerpon
+effect "B2-027", {
+    move "Hearthflame Dance", { onAttack { flip 1; damage 40; if h >= 1 { attachPick 2, energyType: "Fire", to: BENCH } } }
+}
+// Alolan Ninetales ex
+effect "B2-029", {
+    move "Binding Snow", { onAttack { damage 80; lock "activeEnergy" } }
+}
+// Galarian Mr. Rime
+effect "B2-031", {
+    move "Triple Spin", { onAttack { flip 3; damage 0 + 60 * h } }
+}
+// Delibird
+effect "B2-032", {
+    move "Box of Surprises", { onAttack { flip 1; damage 0 + ifElse(h >= 1, 70, 0); if h == 0 { healOpp 30 } } }
+}
+// Swampert
+effect "B2-035", {
+    move "Large Whirlpool", { onAttack { damage 100; discardRandom 1, from: ALL } }
+}
+// Mega Swampert ex
+effect "B2-036", {
+    move "Strong-Armed Destroyer", { onAttack { damage 150; discardRandom 2, from: ALL } }
+}
+// Vanilluxe
+effect "B2-039", {
+    move "Sweets Relay", { onAttack { damage 60 + ifElse(usedLastTurn("Sweets Relay"), 60, 0) } }
+}
+// Cryogonal
+effect "B2-040", {
+    move "Frozen Lock", { onAttack { damage 20; lock "item" } }
+}
+// Aurorus
+effect "B2-042", {
+    move "Hail Prison", { onAttack { damage 90; discardEnergy 2, energyType: "Water"; applyStatus PARALYZED } }
+}
+// Cramorant
+effect "B2-045", {
+    move "Spit-Out Shot", { onAttack { damageChosen 30, from: OPP_BENCH } }
+}
+// Wellspring Mask Ogerpon
+effect "B2-048", {
+    move "Wellspring Dance", { onAttack { flip 1; damage 40; if h >= 1 { damageChosen 40, from: OPP_BENCH } } }
+}
+// Pikachu
+effect "B2-049", {
+    move "Thunder Jolt", { onAttack { damage 30; damageSelf 10 } }
+}
+// Alolan Raichu
+effect "B2-050", {
+    ability "Surge Surfer", {
+        retreatLess 9, cond: stadiumInPlay
+    }
+    move "Thunder Spear", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Zapdos
+effect "B2-051", {
+    move "Heavy Thunder", { onAttack { damageRandom 100, 1, from: OTHERS } }
+}
+// Minun
+effect "B2-053", {
+    move "Buddy Spark", { onAttack { damage 30; if countInPlayWhere(!isActive && nameIs("Plusle")) >= 1 { damageEach 10, from: OPP_BENCH } } }
+}
+// Toxtricity ex
+effect "B2-055", {
+    move "Damaging Spark", { onAttack { damage 90; damageEach 30, from: OPP_BENCH, where: damaged } }
+}
+// Tadbulb
+effect "B2-056", {
+    move "Charge", { onAttack { attachFromZone 1, energyType: "Lightning" } }
+}
+// Galarian Rapidash
+effect "B2-059", {
+    move "Photon Laser", { onAttack { damage 40 + ifElse(teamEnergy("Psychic") >= 5, 60, 0) } }
+}
+// Wobbuffet
+effect "B2-060", {
+    move "Flip Over", { onAttack { damage 80; damageSelf 10 } }
+}
+// Ralts
+effect "B2-063", {
+    move "Confuse Ray", { onAttack { applyStatus CONFUSED } }
+}
+// Kirlia
+effect "B2-064", {
+    move "Psybeam", { onAttack { damage 20; applyStatus CONFUSED } }
+}
+// Gardevoir
+effect "B2-065", {
+    move "Psy Turbo", { onAttack { damage 60; attachPick 2, energyType: "Psychic", to: BENCH, where: typeIs("Psychic") } }
+}
+// Mega Gardevoir ex
+effect "B2-066", {
+    move "Fantasia Force", { onAttack { damage 110; attachPick 3, energyType: "Psychic", spread: 1, where: typeIs("Psychic") } }
+}
+// Chandelure
+effect "B2-069", {
+    move "Past Friends", { onAttack { damage 60 + 20 * inDiscard(isSupporter) } }
+}
+// Gourgeist
+effect "B2-072", {
+    move "Soul Shot", { onAttack { discardHand 1; if !(paid < 1) { damage 70 } } }
+}
+// Mimikyu ex
+effect "B2-073", {
+    ability "Disguise", {
+        disguise 1
+    }
+}
+// Sinistea
+effect "B2-074", {
+    move "Hide", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Indeedee
+effect "B2-076", {
+    move "Zen Shard", { onAttack { damageChosen 70, from: OPP_BENCH } }
+}
+// Sandshrew
+effect "B2-077", {
+    move "Double Scratch", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Sandslash
+effect "B2-078", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 30 * h } }
+}
+// Machop
+effect "B2-079", {
+    move "Shatter", { onAttack { damage 10; discardStadium } }
+}
+// Machamp
+effect "B2-081", {
+    move "Knocking Hammer", { onAttack { damage 80; millOpp 1 * 1 } }
+}
+// Medicham
+effect "B2-084", {
+    move "Psykick", { onAttack { damage 50 + ifElse(energyOnSelf("Psychic") >= 1, 50, 0) } }
+}
+// Gigalith ex
+effect "B2-087", {
+    move "Megaton Cannon", { onAttack { damageChosen 140, from: OPP_ANY; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Tyrantrum
+effect "B2-090", {
+    move "Tyrannical Fang", { onAttack { damage 100 + ifElse(countInPlay < countOppWhere(isAny), 80, 0) } }
+}
+// Passimian
+effect "B2-091", {
+    move "Fling", { onAttack { damageChosen 30, from: OPP_BENCH } }
+}
+// Cornerstone Mask Ogerpon
+effect "B2-093", {
+    move "Cornerstone Dance", { onAttack { flip 1; damage 40; if h >= 1 { addEffect TAKE_LESS, on: SELF, turns: 1, n: 100 } } }
+}
+// Alolan Meowth
+effect "B2-094", {
+    move "Swagger", { onAttack { flip 1; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Galarian Obstagoon
+effect "B2-100", {
+    move "Merciless Strike", { onAttack { damage 70 + ifElse(oppDamage > 0, 50, 0) } }
+}
+// Skuntank
+effect "B2-102", {
+    move "Smokescreen Shot", { onAttack { damage 70; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Spiritomb
+effect "B2-103", {
+    ability "Final Scream", {
+        when KNOCKED_OUT, { if selfIsActive { damageEach 10, from: OPP_ANY } }
+    }
+}
+// Liepard
+effect "B2-105", {
+    move "Fasten Claws", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Scrafty
+effect "B2-107", {
+    move "Crush the Weak", { onAttack { damage 50 + ifElse(selfEnergy > oppEnergy, 50, 0) } }
+}
+// Yveltal
+effect "B2-108", {
+    move "Evil Crash", { onAttack { damage 90; discardRandom 1; discardRandom 1, from: OPP } }
+}
+// Guzzlord
+effect "B2-109", {
+    move "Breakcore", { onAttack { flip 1; if h >= 1 { discardMon from: OPP } } }
+}
+// Galarian Perrserker
+effect "B2-111", {
+    ability "Dig Up", {
+        optional
+        when EVOLVED, { fromPile 2, where: isTool }
+    }
+}
+// Mega Mawile ex
+effect "B2-113", {
+    move "Heat-Up Crunch", { onAttack { damage 60; addEffect PLUS, on: SELF, turns: 99, n: 30, s: "Heat-Up Crunch" } }
+}
+// Ferrothorn
+effect "B2-116", {
+    move "Pummel", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 60, 0) } }
+}
+// Doublade
+effect "B2-119", {
+    move "Dual Blades", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Aegislash
+effect "B2-120", {
+    move "Superb Shield", { onAttack { damage 80; addEffect TAKE_LESS_EX, on: SELF, turns: 1, n: 80 } }
+}
+// Salamence
+effect "B2-123", {
+    move "Dragon Dive", { onAttack { flip 1; damage 150; if h == 0 { damageSelf 50 } } }
+}
+// Meowth
+effect "B2-124", {
+    ability "Carefree Steps", {
+        coinGuard 999
+    }
+    move "Feelin' Fine", { onAttack { draw 1 } }
+}
+// Kangaskhan
+effect "B2-126", {
+    move "Steady Punch", { onAttack { flip 1; damage 60 + ifElse(h >= 1, 30, 0) } }
+}
+// Sentret
+effect "B2-128", {
+    move "Tail Rap", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Lugia
+effect "B2-131", {
+    move "Aeroblast", { onAttack { flip 2; damage 80 + 40 * h } }
+}
+// Swellow
+effect "B2-133", {
+    ability "Repelling Wind", {
+        oncePerTurn
+        requires oppActiveBasic
+        onActivate { if oppActiveBasic { oppSwitch } }
+    }
+}
+// Slakoth
+effect "B2-134", {
+    move "Yawn", { onAttack { applyStatus ASLEEP } }
+}
+// Vigoroth
+effect "B2-135", {
+    move "Best Punch", { onAttack { flip 1; if !(h == 0) { damage 90 } } }
+}
+// Slaking
+effect "B2-136", {
+    ability "Snoozing Habit", {
+        when ZONE_ENERGY, { if selfIsActive { applyStatus ASLEEP, on: SELF } }
+    }
+    move "Knuckle Sandwich", { onAttack { damage 150; discardRandom 1 } }
+}
+// Spinda
+effect "B2-137", {
+    move "Teetering Steps", { onAttack { damage 40; applyStatus CONFUSED, on: SELF } }
+}
+// Diggersby
+effect "B2-140", {
+    move "Earthquake", { onAttack { damage 70; damageEach 10, from: MY_BENCH } }
+}
+// Furfrou
+effect "B2-141", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+}
+// Tandemaus
+effect "B2-142", {
+    move "Flock", { onAttack { benchRandom 3, where: isPokemon && (nameIs("Tandemaus") || nameIs("Maushold")) } }
+}
+// Maushold
+effect "B2-143", {
+    move "Family Beatdown", { onAttack { flip countInPlayWhere((nameIs("Tandemaus") || nameIs("Maushold"))); damage 0 + 60 * h } }
+}
+// Spidops
+effect "B2a-005", {
+    move "Bind Down", { onAttack { damage 40; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Nymble
+effect "B2a-006", {
+    move "U-turn", { onAttack { damage 10; switchSelf } }
+}
+// Smoliv
+effect "B2a-007", {
+    move "Absorb", { onAttack { damage 10; healSelf 10 } }
+}
+// Arboliva
+effect "B2a-009", {
+    ability "Extra Heal", {
+        oncePerTurn
+        requires countInPlayWhere(damaged) >= 1
+        onActivate { healChosen 60, where: isEx && hasAnyEnergy; if healed > 0 { pickedDiscard 1 } }
+    }
+}
+// Brambleghast
+effect "B2a-011", {
+    move "Continuous Tumble", { onAttack { flipUntil; damage 0 + 60 * h } }
+}
+// Scovillain
+effect "B2a-013", {
+    move "Red-Hot Headbutt", { onAttack { damage 60 + ifElse(oppActiveIsType("Grass|Metal"), 40, 0) } }
+}
+// Rellor
+effect "B2a-014", {
+    move "Ball Roll", { onAttack { flipUntil; damage 0 + 20 * h } }
+}
+// Wo-Chien
+effect "B2a-015", {
+    move "Binding Greed", { onAttack { damage 90; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 2 } }
+}
+// Fuecoco
+effect "B2a-016", {
+    move "Cheerful Singing", { onAttack { benchRandom 1, where: isPokemon && isBasic } }
+}
+// Armarouge ex
+effect "B2a-020", {
+    ability "Armor", {
+        takeLess 30
+    }
+    move "Armor Cannon", { onAttack { damage 120; discardEnergy 1, energyType: "Fire" } }
+}
+// Chi-Yu
+effect "B2a-021", {
+    move "Megafire of Envy", { onAttack { damage 40 + ifElse(koLastTurn, 60, 0) } }
+}
+// Quaxwell
+effect "B2a-023", {
+    move "Splashing Turn", { onAttack { damage 40; switchSelf } }
+}
+// Quaquaval
+effect "B2a-024", {
+    ability "Torrent", {
+        boostSelf 60, cond: selfHpLeft <= 50
+    }
+}
+// Wugtrio
+effect "B2a-026", {
+    move "Triple Whip", { onAttack { flip 3; damage 0 + 30 * h } }
+}
+// Palafin
+effect "B2a-028", {
+    move "Jet Punch", { onAttack { damage 50; damageChosen 50, from: OPP_BENCH } }
+}
+// Cetitan
+effect "B2a-030", {
+    move "Ice Punch", { onAttack { flip 1; damage 80; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Dondozo
+effect "B2a-032", {
+    move "Giga Impact", { onAttack { damage 120; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Baxcalibur
+effect "B2a-036", {
+    ability "Ice Maker", {
+        oncePerTurn
+        requires activeIsType("Water")
+        onActivate { if activeIsType("Water") { attachFromZone 1, energyType: "Water", to: ACTIVE } }
+    }
+}
+// Pawmot
+effect "B2a-040", {
+    move "Thunder Blast", { onAttack { damage 100; discardEnergy 1, energyType: "Lightning" } }
+}
+// Bellibolt ex
+effect "B2a-042", {
+    move "High-Voltage Cannon", { onAttack { damage 70 + ifElse(teamEnergy("Lightning") >= 4, 70, 0) } }
+}
+// Miraidon
+effect "B2a-045", {
+    move "Lightning Laser", { onAttack { damage 60; damageChosen 30, from: OPP_BENCH } }
+}
+// Dachsbun
+effect "B2a-047", {
+    move "Play Rough", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 50, 0) } }
+}
+// Ceruledge
+effect "B2a-048", {
+    move "Fighting Sword", { onAttack { damage 70 + ifElse(oppActiveIsEx, 70, 0) } }
+}
+// Rabsca
+effect "B2a-049", {
+    move "Psybeam", { onAttack { damage 80; applyStatus CONFUSED } }
+}
+// Espathra
+effect "B2a-051", {
+    move "Psychic", { onAttack { damage 30 + 20 * oppEnergy } }
+}
+// Greavard
+effect "B2a-052", {
+    move "Soul Shot", { onAttack { discardHand 1; if !(paid < 1) { damage 30 } } }
+}
+// Houndstone
+effect "B2a-053", {
+    move "Last Respects", { onAttack { damage 50 + 20 * inDiscard(isPokemon && typeIs("Psychic")) } }
+}
+// Gimmighoul
+effect "B2a-054", {
+    move "Continuous Coin Toss", { onAttack { flipUntil; damage 0 + 20 * h } }
+}
+// Mankey
+effect "B2a-055", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 10 * h } }
+}
+// Primeape
+effect "B2a-056", {
+    move "Rage", { onAttack { damage 30 + selfDamage } }
+}
+// Annihilape
+effect "B2a-057", {
+    move "Dynamite Punch", { onAttack { damage 90; damageSelf 30 } }
+}
+// Toedscruel
+effect "B2a-060", {
+    move "Stun Spore", { onAttack { flip 1; damage 70; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Klawf
+effect "B2a-061", {
+    move "Adrenaline Hammer", { onAttack { damage 70; applyStatus CONFUSED, on: SELF } }
+}
+// Ting-Lu
+effect "B2a-062", {
+    move "Arrogant Impact", { onAttack { if !(selfHpLeft <= 60) { damage 130 } } }
+}
+// Koraidon
+effect "B2a-063", {
+    move "Rampaging Fang", { onAttack { damage 120; discardEnergy 2, energyType: "Fighting" } }
+}
+// Lokix
+effect "B2a-066", {
+    move "Rocket Jump", { onAttack { flip 1; if !(h == 0) { damage 80 } } }
+}
+// Mabosstiff
+effect "B2a-068", {
+    move "Wild Tackle", { onAttack { damage 110; damageSelf 20 } }
+}
+// Grafaiai
+effect "B2a-070", {
+    move "Colorful Attack", { onAttack { damage 30 + ifElse(teamEnergyTypes >= 3, 60, 0) } }
+}
+// Bombirdier
+effect "B2a-071", {
+    move "Fly", { onAttack { flip 1; if !(h == 0) { damage 70; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } } }
+}
+// Revavroom
+effect "B2a-076", {
+    move "Poison Gas", { onAttack { damage 50; applyStatus POISONED } }
+}
+// Orthworm
+effect "B2a-077", {
+    move "Iron Supply", { onAttack { damage 10; attachPick 1, energyType: "Metal", to: BENCH } }
+}
+// Gholdengo ex
+effect "B2a-078", {
+    move "Spending Rush", { onAttack { damageRandom 40, energyOnSelf("Metal"), from: OPP_ANY } }
+}
+// Oinkologne
+effect "B2a-080", {
+    move "Leg Stomp", { onAttack { flip 1; damage 100; if h == 0 { addEffect NO_ATTACK, on: SELF, turns: 2 } } }
+}
+// Tandemaus
+effect "B2a-081", {
+    move "Double Hit", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Maushold
+effect "B2a-082", {
+    move "Triple Gnawing", { onAttack { flip 3; damage 60; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Squawkabilly
+effect "B2a-083", {
+    move "Quick Attack", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Cyclizar
+effect "B2a-084", {
+    move "Driving Buddy", { onAttack { damage 40 + ifElse(supporterPlayed, 60, 0) } }
+}
+// Scyther
+effect "B2b-001", {
+    move "U-turn", { onAttack { damage 10; switchSelf } }
+}
+// Volbeat
+effect "B2b-003", {
+    move "Confuse Ray", { onAttack { damage 10; applyStatus CONFUSED } }
+}
+// Illumise
+effect "B2b-004", {
+    move "Mental Crush", { onAttack { damage 20 + ifElse(oppIs("Confused"), 40, 0) } }
+}
+// Trevenant
+effect "B2b-006", {
+    move "Rumble Stomp", { onAttack { flipUntil; damage 40 + 40 * h } }
+}
+// Mega Charizard X ex
+effect "B2b-009", {
+    move "Raging Blaze", { onAttack { damage 100 + ifElse(selfHpLeft <= 110, 80, 0) } }
+}
+// Ponyta
+effect "B2b-010", {
+    move "Singe", { onAttack { applyStatus BURNED } }
+}
+// Rapidash
+effect "B2b-011", {
+    move "Overdrive Smash", { onAttack { damage 30; addEffect PLUS, on: SELF, turns: 2, n: 30, s: "Overdrive Smash" } }
+}
+// Magmortar
+effect "B2b-013", {
+    move "Thundering Volcano", { onAttack { damage 70; if countInPlayWhere(!isActive && nameIs("Electivire")) >= 1 { damageEach 20, from: OPP_BENCH } } }
+}
+// Paldean Tauros
+effect "B2b-014", {
+    move "Take Down", { onAttack { damage 60; damageSelf 20 } }
+}
+// Lapras
+effect "B2b-017", {
+    move "Raging Freeze", { onAttack { damage 60; if koLastTurn { applyStatus PARALYZED } } }
+}
+// Prinplup
+effect "B2b-019", {
+    move "Water Splash", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Empoleon
+effect "B2b-020", {
+    move "Emperor's Strike", { onAttack { damage 80 + ifElse(oppHpLeft > selfHpLeft, 60, 0) } }
+}
+// Phione
+effect "B2b-021", {
+    move "Aqua Turbo", { onAttack { damage 10; attachPick 1, energyType: "Water", to: BENCH, where: typeIs("Water") } }
+}
+// Raichu
+effect "B2b-023", {
+    move "Thunder", { onAttack { damage 90; damageSelf 30 } }
+}
+// Electivire
+effect "B2b-025", {
+    move "Incendiary Thunder", { onAttack { damage 50 + ifElse(countInPlayWhere(!isActive && nameIs("Magmortar")) >= 1, 70, 0) } }
+}
+// Electrike
+effect "B2b-026", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 30, 0) } }
+}
+// Mega Manectric ex
+effect "B2b-027", {
+    move "Lightning Accelerator", { onAttack { damage 80 + 30 * myPoints } }
+}
+// Drowzee
+effect "B2b-028", {
+    move "Hypnosis", { onAttack { applyStatus ASLEEP } }
+}
+// Hypno
+effect "B2b-029", {
+    move "Hypnoblast", { onAttack { damage 60; applyStatus ASLEEP } }
+}
+// Grumpig
+effect "B2b-032", {
+    move "Swaying Dance", { onAttack { damage 40 + ifElse((oppHandSize == 2 || oppHandSize == 4 || oppHandSize == 6), 40, 0) } }
+}
+// Diglett
+effect "B2b-033", {
+    move "Slight Intrusion", { onAttack { damage 30; damageSelf 10 } }
+}
+// Groudon
+effect "B2b-035", {
+    move "Gaia Blast", { onAttack { damage 130; discardRandom 2, from: TEAM } }
+}
+// Hawlucha
+effect "B2b-036", {
+    move "Take Down", { onAttack { damage 50; damageSelf 10 } }
+}
+// Haunter
+effect "B2b-038", {
+    move "Spin Turn", { onAttack { damage 40; switchSelf } }
+}
+// Mega Gengar ex
+effect "B2b-039", {
+    move "Labyrinth of Shadows", { onAttack { damage 120; lock "trainer" } }
+}
+// Zorua
+effect "B2b-043", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Zoroark
+effect "B2b-044", {
+    move "Energy Crush", { onAttack { damage 0 + 20 * oppTeamEnergy() } }
+}
+// Morpeko
+effect "B2b-045", {
+    move "Energizer Wheel", { onAttack { damage 50; moveToBench 2, energyType: "Darkness" } }
+}
+// Mega Scizor ex
+effect "B2b-047", {
+    move "Bullet Slugger", { onAttack { damage 100 + ifElse(movedIn, 50, 0) } }
+}
+// Revavroom
+effect "B2b-050", {
+    ability "Metal Transport", {
+        oncePerTurn
+        requires activeIsType("Metal")
+        onActivate { if activeIsType("Metal") { switchSelf } }
+    }
+}
+// Dratini
+effect "B2b-051", {
+    move "Tail Strike", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Dragonair
+effect "B2b-052", {
+    move "Sky's Blessing", { onAttack { attachFromZone 1, energyType: "Water"; attachFromZone 1, energyType: "Lightning" } }
+}
+// Dragonite
+effect "B2b-053", {
+    move "Dragon Wave", { onAttack { damage 150; discardEnergy 1, energyType: "Water"; discardEnergy 1, energyType: "Lightning" } }
+}
+// Druddigon
+effect "B2b-057", {
+    move "Clutch", { onAttack { damage 40; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Miltank
+effect "B2b-060", {
+    move "Rout", { onAttack { damage 10 + 20 * oppBenchSize } }
+}
+// Minccino
+effect "B2b-062", {
+    move "Play Rough", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Furfrou
+effect "B2b-064", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+    move "Quick Blow", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 20, 0) } }
+}
+// Tangela
+effect "B3-001", {
+    move "Bind", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Heracross
+effect "B3-003", {
+    move "Powerful Friends", { onAttack { damage 30 + ifElse(countInPlayWhere(!isActive && isStage2) >= 1, 50, 0) } }
+}
+// Grovyle
+effect "B3-006", {
+    move "Slicing Snipe", { onAttack { damageChosen 50, from: OPP_BENCH } }
+}
+// Sceptile
+effect "B3-007", {
+    move "Leaf Blade", { onAttack { flip 1; damage 70 + ifElse(h >= 1, 50, 0) } }
+}
+// Surskit
+effect "B3-009", {
+    move "Firefighting", { onAttack { damage 10; discardRandom 1, from: OPP, energyType: "Fire" } }
+}
+// Shroomish
+effect "B3-011", {
+    move "Spore", { onAttack { applyStatus ASLEEP } }
+}
+// Breloom
+effect "B3-012", {
+    move "Pre-Dawn Strike", { onAttack { damage 30 + ifElse(oppIs("Asleep"), 60, 0) } }
+}
+// Budew
+effect "B3-013", {
+    move "Prickly Powder", { onAttack { damage 10; addEffect NO_ABILITY, on: OPP_ACTIVE, turns: 99 } }
+}
+// Swadloon
+effect "B3-016", {
+    move "Protect", { onAttack { flip 1; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Durant
+effect "B3-018", {
+    move "Bite Together", { onAttack { damage 20 + ifElse(countInPlayWhere(!isActive && nameIs("Durant")) >= 1, 30, 0) } }
+}
+// Applin
+effect "B3-019", {
+    move "Share", { onAttack { healChosen 30, from: BENCH } }
+}
+// Flapple
+effect "B3-020", {
+    move "Sour Spit", { onAttack { damage 40; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }
+}
+// Numel
+effect "B3-021", {
+    move "Knock Away", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Mega Camerupt ex
+effect "B3-023", {
+    move "Volcanic Kaboom", { onAttack { damageRandom 160, 1, from: OPP_ANY } }
+}
+// Tepig
+effect "B3-026", {
+    move "Stoke", { onAttack { flip 1; if h >= 1 { attachFromZone 2, energyType: "Fire" } } }
+}
+// Emboar
+effect "B3-028", {
+    move "Flare Storm", { onAttack { flip energyOnSelf("Fire"); damage 70 + 30 * h } }
+}
+// Darmanitan
+effect "B3-030", {
+    move "Double Smash", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Volcarona
+effect "B3-032", {
+    move "Fire Arrow", { onAttack { damageChosen 50, from: OPP_ANY } }
+}
+// Poliwhirl
+effect "B3-034", {
+    move "Hit Twice", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Politoed
+effect "B3-035", {
+    move "Raid", { onAttack { damage 50 + ifElse(evolvedFrom("Poliwhirl"), 50, 0) } }
+}
+// Vaporeon ex
+effect "B3-037", {
+    ability "Frozen Flow", {
+        oncePerTurn
+        requires selfIsActive && oppBenchSize >= 1
+        onActivate { oppSwitch }
+    }
+}
+// Quagsire
+effect "B3-039", {
+    move "Muddy Headbutt", { onAttack { damage 60 + ifElse(energyOnSelf("Fighting") >= 1, 60, 0) } }
+}
+// Castform Rainy Form
+effect "B3-040", {
+    move "Rainy Absorbing", { onAttack { damage 30; if stadiumInPlay { healSelf 20 } } }
+}
+// Castform Snowy Form
+effect "B3-041", {
+    move "Snowy Chilling", { onAttack { damage 40; if stadiumInPlay { applyStatus ASLEEP } } }
+}
+// Sobble
+effect "B3-048", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon } }
+}
+// Drizzile
+effect "B3-049", {
+    ability "Swift Shot", {
+        optional
+        when EVOLVED, { damageOppActive 20 }
+    }
+}
+// Inteleon
+effect "B3-050", {
+    ability "Swift Shot", {
+        optional
+        when EVOLVED, { damageOppActive 30 }
+    }
+}
+// Rapid Strike Urshifu
+effect "B3-051", {
+    move "Tornado Shot", { onAttack { damage 40; discardEnergy 1, energyType: "Water"; damageChosen 40, from: OPP_BENCH } }
+}
+// Magnemite
+effect "B3-052", {
+    move "Thunder Shock", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Magnezone ex
+effect "B3-054", {
+    move "Storm Blade", { onAttack { damage 130; discardEnergy 1, energyType: "Lightning" } }
+}
+// Voltorb
+effect "B3-055", {
+    move "Single Shot Blast", { onAttack { flip 1; if !(h == 0) { damage 50 } } }
+}
+// Electrode
+effect "B3-056", {
+    move "Electroblast", { onAttack { flip 2; damage 20 + 30 * h } }
+}
+// Zekrom
+effect "B3-059", {
+    move "Bolt Strike", { onAttack { flip 1; damage 110; if h == 0 { damageSelf 30 } } }
+}
+// Toxtricity
+effect "B3-061", {
+    move "Vengeful Shock", { onAttack { damage 40 + ifElse(koLastTurn, 60, 0); if koLastTurn { applyStatus PARALYZED } } }
+}
+// Morpeko
+effect "B3-062", {
+    move "Full Belly Bolt", { onAttack { damage 10 + ifElse(selfDamage == 0, 30, 0) } }
+}
+// Kirlia
+effect "B3-064", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Meowstic
+effect "B3-066", {
+    ability "Perplexing Ears", {
+        oncePerTurn
+        requires selfIsActive
+        onActivate { applyStatus CONFUSED }
+    }
+}
+// Diancie
+effect "B3-067", {
+    move "Diamond Storm", { onAttack { damage 50; healEach 20, where: typeIs("Psychic") } }
+}
+// Oricorio
+effect "B3-068", {
+    move "Pester the Dizzy", { onAttack { damage 20 + ifElse(oppIs("Confused"), 40, 0) } }
+}
+// Hattrem
+effect "B3-070", {
+    move "Disarming Voice", { onAttack { damage 20; applyStatus CONFUSED } }
+}
+// Hatterene
+effect "B3-071", {
+    move "Mental Crush", { onAttack { damage 70 + ifElse(oppIs("Confused"), 70, 0) } }
+}
+// Gligar
+effect "B3-074", {
+    move "Lunge", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Regirock
+effect "B3-077", {
+    move "Mad Hammer", { onAttack { damage 100; damageSelf 30 } }
+}
+// Bonsly
+effect "B3-078", {
+    move "Teary Attack", { onAttack { damage 10; addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 30 } }
+}
+// Lucario
+effect "B3-080", {
+    move "Close Combat", { onAttack { damage 90; addEffect TAKE_MORE, on: SELF, turns: 1, n: 20 } }
+}
+// Toxicroak
+effect "B3-083", {
+    move "Poison Jab", { onAttack { damage 40; applyStatus POISONED } }
+}
+// Throh
+effect "B3-085", {
+    move "Circle Throw", { onAttack { damage 70; oppSwitch } }
+}
+// Sawk
+effect "B3-086", {
+    move "Brick Break", { onAttack { pure 2; damage 30 } }
+}
+// Meloetta
+effect "B3-089", {
+    move "Inspiring Dance", { onAttack { damage 30; teamNextTurn 30, type: "Fighting" } }
+}
+// Bewear
+effect "B3-091", {
+    move "Triple Smash", { onAttack { flip 3; damage 0 + 50 * h } }
+}
+// Coalossal
+effect "B3-094", {
+    move "Mountain Crush", { onAttack { flipUntil; damage 90; if h >= 1 { millOpp 1 * h } } }
+}
+// Sandaconda
+effect "B3-096", {
+    move "Super Sand Attack", { onAttack { damage 70; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Kubfu
+effect "B3-097", {
+    move "Training", { onAttack { attachFromZone 1, energyType: "Colorless" } }
+}
+// Zubat
+effect "B3-098", {
+    move "Spin Turn", { onAttack { damage 10; switchSelf } }
+}
+// Crobat
+effect "B3-100", {
+    move "Surprise Strike", { onAttack { damage 60 + ifElse(movedIn, 60, 0) } }
+}
+// Koffing
+effect "B3-101", {
+    move "Gas Bomb", { onAttack { damage 30; damageSelf 10 } }
+}
+// Qwilfish
+effect "B3-103", {
+    move "Spiny Rush", { onAttack { flipUntil; damage 0 + 40 * h } }
+}
+// Seviper
+effect "B3-104", {
+    move "Poison Jab", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Zorua
+effect "B3-105", {
+    move "Ascension", { onAttack { evolveRandom } }
+}
+// Zoroark ex
+effect "B3-106", {
+    move "Brutal Bash", { onAttack { damage 0 + 30 * countInPlayWhere(!isActive && typeIs("Darkness")) } }
+}
+// Amoonguss
+effect "B3-108", {
+    move "Dangerous Spores", { onAttack { flip 1; damage 30; if h >= 1 { applyStatus POISONED; applyStatus PARALYZED } } }
+}
+// Mandibuzz
+effect "B3-110", {
+    move "Blindside", { onAttack { damageChosen 60, from: OPP_ANY, where: damaged } }
+}
+// Malamar
+effect "B3-112", {
+    move "Evolution Jammer", { onAttack { damage 40; lock "evolve" } }
+}
+// Single Strike Urshifu
+effect "B3-113", {
+    move "Power Blast", { onAttack { damage 110; discardEnergy 1, energyType: "Darkness" } }
+}
+// Registeel
+effect "B3-116", {
+    move "Protect Charge", { onAttack { damage 60; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Bronzong
+effect "B3-118", {
+    move "Psychic Resonance", { onAttack { damage 50 + ifElse(countOppWhere(typeIs("Psychic")) >= 1, 50, 0) } }
+}
+// Bisharp
+effect "B3-120", {
+    move "Night Slash", { onAttack { damage 60; switchSelf } }
+}
+// Magearna
+effect "B3-121", {
+    move "Windup Cannon", { onAttack { damage 20 + 20 * oppBenchSize } }
+}
+// Melmetal
+effect "B3-123", {
+    move "Overdrive Smash", { onAttack { damage 60; addEffect PLUS, on: SELF, turns: 2, n: 60, s: "Overdrive Smash" } }
+}
+// Corviknight ex
+effect "B3-124", {
+    move "Air Crash", { onAttack { damage 110; discardRandom 1 * 1, from: OPP } }
+}
+// Vibrava
+effect "B3-125", {
+    move "Sand Wind", { onAttack { damageEach 10, from: OPP_ANY } }
+}
+// Flygon ex
+effect "B3-126", {
+    ability "Sand Slammer", {
+        when CHECKUP, { if selfIsActive { damageEach 10, from: OPP_ANY } }
+    }
+    move "Dragon Pulse", { onAttack { damage 140; millSelf 1 } }
+}
+// Chansey
+effect "B3-127", {
+    move "Bind Wound", { onAttack { healChosen 30 } }
+}
+// Blissey
+effect "B3-128", {
+    ability "Happiness Supplement", {
+        oncePerTurn
+        onActivate { cureOne }
+    }
+}
+// Eevee
+effect "B3-129", {
+    move "Jumping Kick", { onAttack { damageChosen 10, from: OPP_ANY } }
+}
+// Dunsparce
+effect "B3-130", {
+    move "Bop 'n' Burrow", { onAttack { damage 20; may "Shuffle this Pokémon into your deck?"; if yes == 1 { shuffleAway from: SELF } } }
+}
+// Ursaring
+effect "B3-132", {
+    move "Raging Claws", { onAttack { damage 40 + selfDamage } }
+}
+// Castform
+effect "B3-133", {
+    move "Blow Through", { onAttack { damage 20 + ifElse(stadiumInPlay, 20, 0) } }
+}
+// Regigigas
+effect "B3-134", {
+    ability "Seal of Antiquity", {
+        cantAttack 1, cond: countInPlayWhere(!isActive && nameIs("Regirock")) == 0 || countInPlayWhere(!isActive && nameIs("Regice")) == 0 || countInPlayWhere(!isActive && nameIs("Registeel")) == 0
+    }
+    move "Giga Turbo", { onAttack { damage 100; attachPick 1, energyType: "Colorless", to: BENCH } }
+}
+// Watchog
+effect "B3-136", {
+    move "Psych Up", { onAttack { damage 30; addEffect PLUS, on: SELF, turns: 2, n: 30, s: "Psych Up" } }
+}
+// Lillipup
+effect "B3-137", {
+    move "Puppy Pile", { onAttack { damage 20 * (countInPlayWhere(hasMove("Puppy Pile")) + inHand(hasMove("Puppy Pile"))) } }
+}
+// Stoutland
+effect "B3-139", {
+    move "Fighting Fangs", { onAttack { damage 70 + ifElse(oppActiveIsEx, 70, 0) } }
+}
+// Audino
+effect "B3-140", {
+    move "Healing Light", { onAttack { damage 40; healEach 10 } }
+}
+// Mega Audino ex
+effect "B3-141", {
+    move "Heartfelt Shine", { onAttack { damage 90; healEach 30 } }
+}
+// Minccino
+effect "B3-142", {
+    move "Fluffy Tail", { onAttack { applyStatus ASLEEP } }
+}
+// Cinccino
+effect "B3-143", {
+    move "Knock Away", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Furfrou
+effect "B3-144", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+    move "Whimsy Tackle", { onAttack { flip 1; if !(h == 0) { damage 80 } } }
+}
+// Rookidee
+effect "B3-145", {
+    move "Pluck", { onAttack { discardOppTools; damage 10 } }
+}
+// Corvisquire
+effect "B3-146", {
+    move "Joust", { onAttack { discardOppTools; damage 30 } }
+}
+// Masquerain
+effect "B3a-002", {
+    move "Air Slash", { onAttack { damage 70; discardRandom 1 } }
+}
+// Brute Bonnet
+effect "B3a-003", {
+    move "Spirited Smack", { onAttack { flip 1; if !(h == 0) { damage 90 } } }
+}
+// Slither Wing
+effect "B3a-004", {
+    move "Wildly Writhe", { onAttack { damage 120; damageSelf 60 } }
+}
+// Iron Moth
+effect "B3a-005", {
+    move "Thermal Gust", { onAttack { flip 3; damage 10 + ifElse(h == 1, 20, 0) + ifElse(h == 2, 50, 0) + ifElse(h == 3, 120, 0) } }
+}
+// Golduck
+effect "B3a-007", {
+    move "Psychic", { onAttack { damage 20 + 20 * oppEnergy } }
+}
+// Iron Bundle ex
+effect "B3a-013", {
+    move "Cold Start", { onAttack { damage 60 + ifElse(firstAttack, 20, 0); if firstAttack { applyStatus PARALYZED } } }
+}
+// Pawmo
+effect "B3a-015", {
+    move "Spark", { onAttack { damage 20; damageChosen 10, from: OPP_BENCH } }
+}
+// Pawmot
+effect "B3a-016", {
+    move "Volt Wave", { onAttack { flip 1; damage 60; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Iron Hands
+effect "B3a-017", {
+    move "Successive Slapping", { onAttack { flip 2; damage 0 + 70 * h } }
+}
+// Iron Thorns
+effect "B3a-018", {
+    move "Binary Thunder", { onAttack { damage 40 + ifElse(oppActiveIsEx, 40, 0) } }
+}
+// Flittle
+effect "B3a-021", {
+    move "Psy Bolt", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Espathra
+effect "B3a-022", {
+    move "Lumina Crash", { onAttack { damage 50; addEffect TAKE_MORE, on: OPP_ACTIVE, turns: 2, n: 50 } }
+}
+// Scream Tail
+effect "B3a-025", {
+    move "Shooing Shout", { onAttack { flip 2; if h == 2 { discardMon from: OPP } } }
+}
+// Flutter Mane ex
+effect "B3a-026", {
+    move "Spellbinding Start", { onAttack { damage 70; if firstAttack { lock "trainer" } } }
+}
+// Iron Leaves
+effect "B3a-028", {
+    move "Avenging Edge", { onAttack { damage 50 + ifElse(koLastTurn, 50, 0) } }
+}
+// Iron Boulder
+effect "B3a-029", {
+    move "Modular Axe", { onAttack { damage 80 + ifElse(selfHasTool, 40, 0) } }
+}
+// Iron Crown
+effect "B3a-030", {
+    move "Enumerating Blade", { onAttack { damage 10 + 20 * oppBenchSize } }
+}
+// Garganacl
+effect "B3a-033", {
+    ability "Blessed Salt", {
+        when CHECKUP, { healEach 10 }
+    }
+}
+// Great Tusk
+effect "B3a-034", {
+    move "Shaking Stomp", { onAttack { damage 80; damageEach 20, from: MY_BENCH } }
+}
+// Sandy Shocks
+effect "B3a-035", {
+    move "Pull In and Pound", { onAttack { if oppBenchSize >= 1 { gustWhere; damage 50 } } }
+}
+// Koraidon ex
+effect "B3a-036", {
+    move "World Wrecker", { onAttack { damage 110; millSelf 1 } }
+}
+// Umbreon
+effect "B3a-037", {
+    move "Confuse Ray", { onAttack { damage 50; applyStatus CONFUSED } }
+}
+// Sneasel
+effect "B3a-038", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Weavile
+effect "B3a-039", {
+    move "Raid", { onAttack { damage 40 + ifElse(evolvedFrom("Sneasel"), 20, 0) } }
+}
+// Kingambit
+effect "B3a-043", {
+    move "Overlord's Blade", { onAttack { damage 60 + 40 * koCount } }
+}
+// Glimmora
+effect "B3a-045", {
+    ability "Shattering Crystal", {
+        coinNoPoints 1
+    }
+    move "Venomous Hit", { onAttack { damage 30; applyStatus POISONED } }
+}
+// Iron Jugulis
+effect "B3a-046", {
+    ability "Automated Combat", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Roaring Moon
+effect "B3a-047", {
+    ability "Ancient Roar", {
+        optional
+        when PLAYED_FROM_HAND, { oppSwitch }
+    }
+}
+// Copperajah
+effect "B3a-050", {
+    move "Iron Swing", { onAttack { flip 2; damage 0 + 100 * h } }
+}
+// Iron Treads
+effect "B3a-051", {
+    move "Roll and Release", { onAttack { flipUntil; damage 50 + 30 * h } }
+}
+// Altaria
+effect "B3a-052", {
+    move "Fly", { onAttack { flip 1; if !(h == 0) { damage 50; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } } }
+}
+// Walking Wake
+effect "B3a-053", {
+    move "Sweeping Billow", { onAttack { damage 60; discardRandom 1; damageEach 20, from: OPP_BENCH } }
+}
+// Gouging Fire
+effect "B3a-054", {
+    move "Scorching Interruption", { onAttack { damage 100; discardRandom 2; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Raging Bolt
+effect "B3a-055", {
+    move "Baneful Boom", { onAttack { discardEnergy ALL; koOpp } }
+}
+// Eevee
+effect "B3a-056", {
+    move "Tail Whip", { onAttack { flip 1; if h >= 1 { addEffect NO_ATTACK, on: OPP_ACTIVE, turns: 1 } } }
+}
+// Farigiraf
+effect "B3a-058", {
+    move "Double Hit", { onAttack { flip 2; damage 0 + 60 * h } }
+}
+// Swablu
+effect "B3a-061", {
+    move "Fury Attack", { onAttack { flip 3; damage 0 + 10 * h } }
+}
+// Braviary
+effect "B3a-063", {
+    move "Brave Bird", { onAttack { damage 100; damageSelf 20 } }
+}
+// Hawlucha
+effect "B3a-064", {
+    move "Acrobatics", { onAttack { flip 2; damage 10 + 20 * h } }
+}
+// Rookidee
+effect "B3a-065", {
+    move "Claw", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Flamigo
+effect "B3a-067", {
+    move "Nosedive", { onAttack { damage 80; damageSelf 20 } }
+}
+// Terapagos ex
+effect "B3a-068", {
+    move "Prism Impact", { onAttack { damage 80 + 20 * selfEnergyTypes } }
+}
+// Butterfree
+effect "B3b-003", {
+    move "Sunny Wind", { onAttack { damage 60; healSelf 20 } }
+}
+// Petilil
+effect "B3b-006", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Hisuian Lilligant
+effect "B3b-007", {
+    move "Dress Up", { onAttack { damage 40 + ifElse(selfHasTool, 20, 0) } }
+}
+// Vulpix
+effect "B3b-008", {
+    move "Hold Still", { onAttack { healSelf 20 } }
+}
+// Ninetales
+effect "B3b-009", {
+    move "Ember Dance", { onAttack { flip 9; damage 0 + 20 * h } }
+}
+// Seaking
+effect "B3b-013", {
+    move "Aqua Bullet", { onAttack { damage 30; damageChosen 20, from: OPP_BENCH } }
+}
+// Milotic ex
+effect "B3b-015", {
+    ability "Aqua Charge", {
+        oncePerTurn
+        onActivate { attachFromZone 1, energyType: "Water" }
+    }
+    move "Water Pulse", { onAttack { damage 80; applyStatus ASLEEP } }
+}
+// Piplup
+effect "B3b-019", {
+    move "Bubble Beam", { onAttack { flip 1; damage 20; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Iron Bundle
+effect "B3b-020", {
+    move "Bundled Pump", { onAttack { flip 1; damage 50 + ifElse(h >= 1, 50, 0); if h == 0 { damageSelf 50 } } }
+}
+// Dedenne ex
+effect "B3b-024", {
+    move "Dede-Circuit", { onAttack { damage 0 + 40 * countInPlayWhere(hasTool) } }
+}
+// Yamper
+effect "B3b-025", {
+    move "Puppy Pile", { onAttack { damage 20 * (countInPlayWhere(hasMove("Puppy Pile")) + inHand(hasMove("Puppy Pile"))) } }
+}
+// Slowpoke
+effect "B3b-026", {
+    move "Growl", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Slowbro
+effect "B3b-027", {
+    move "Psybeam", { onAttack { damage 70; applyStatus CONFUSED } }
+}
+// Sylveon
+effect "B3b-030", {
+    ability "Soothing Ribbon", {
+        oncePerTurn
+        requires selfHasTool && countInPlayWhere(damaged) >= 1
+        onActivate { healChosen 30 }
+    }
+}
+// Carbink
+effect "B3b-031", {
+    move "Glittering Gift", { onAttack { attachPick 2, energyType: "Psychic", differ: 1, to: BENCH } }
+}
+// Mega Diancie ex
+effect "B3b-032", {
+    move "Brilliant Storm", { onAttack { damage 40 + 20 * teamEnergy("Psychic") } }
+}
+// Enamorus
+effect "B3b-033", {
+    move "Smitten Strike", { onAttack { damage 60 + ifElse(shareEnergy >= 1, 60, 0) } }
+}
+// Fidough
+effect "B3b-034", {
+    move "Puppy Pile", { onAttack { damage 20 * (countInPlayWhere(hasMove("Puppy Pile")) + inHand(hasMove("Puppy Pile"))) } }
+}
+// Flutter Mane
+effect "B3b-035", {
+    move "Hexing Flight", { onAttack { if !(!movedIn) { damage 90 } } }
+}
+// Rockruff
+effect "B3b-038", {
+    move "Puppy Pile", { onAttack { damage 20 * (countInPlayWhere(hasMove("Puppy Pile")) + inHand(hasMove("Puppy Pile"))) } }
+}
+// Palossand
+effect "B3b-040", {
+    move "Ambush", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Mega Sableye ex
+effect "B3b-041", {
+    move "Cursed Jewel", { onAttack { damage 80; addEffect THORNS, on: SELF, turns: 1, n: 40 } }
+}
+// Cacturne
+effect "B3b-042", {
+    move "Finishing Blow", { onAttack { damage 10 + ifElse(oppDamage > 0, 60, 0) } }
+}
+// Spiritomb
+effect "B3b-043", {
+    move "Dark Slumber", { onAttack { damage 30; applyStatus ASLEEP } }
+}
+// Mareanie
+effect "B3b-046", {
+    move "Venoshock", { onAttack { damage 20 + ifElse(oppIs("Poisoned"), 60, 0) } }
+}
+// Toxapex
+effect "B3b-047", {
+    move "Severe Poison", { onAttack { damage 0; applyStatus POISONED; addEffect TOXIC, on: OPP_ACTIVE, turns: 99, n: 30 } }
+}
+// Hisuian Goodra
+effect "B3b-050", {
+    ability "Securely Sheltered", {
+        coinGuard 80
+    }
+}
+// Jigglypuff
+effect "B3b-051", {
+    move "Stompy Stomp", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Wigglytuff
+effect "B3b-052", {
+    move "Expand", { onAttack { damage 50; addEffect TAKE_LESS, on: SELF, turns: 1, n: 20 } }
+}
+// Munchlax
+effect "B3b-054", {
+    move "Hungrily Draw", { onAttack { damage 10; draw 1 } }
+}
+// Snorlax
+effect "B3b-055", {
+    ability "Massive Body", {
+        noStadiums
+    }
+}
+// Teddiursa
+effect "B3b-056", {
+    move "Charm", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Ursaluna
+effect "B3b-058", {
+    ability "Guts", {
+        guts 1
+    }
+    move "Hammer Arm", { onAttack { damage 110; millOpp 1 * 1 } }
+}
+// Hisuian Zoroark ex
+effect "B3b-060", {
+    move "Spiteful Illusion", { onAttack { damage 80 + 20 * inDiscard(isPokemon) } }
+}
+// Furfrou
+effect "B3b-061", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+    move "Double Headbutt", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Greedent
+effect "B3b-063", {
+    move "Collapse", { onAttack { damage 100; applyStatus ASLEEP, on: SELF } }
+}
+// Silcoon
+effect "B4-002", {
+    move "Cocoon Collector", { onAttack { benchRandom 3, where: isPokemon && (nameIs("Silcoon") || nameIs("Cascoon")) } }
+}
+// Beautifly
+effect "B4-003", {
+    move "Evoflight", { onAttack { damage 30 + 30 * countInPlayWhere(!isActive && isEvolved) } }
+}
+// Cascoon
+effect "B4-004", {
+    move "Cocoon Collector", { onAttack { benchRandom 3, where: isPokemon && (nameIs("Silcoon") || nameIs("Cascoon")) } }
+}
+// Dustox
+effect "B4-005", {
+    ability "Variety Powder", {
+        oncePerTurn
+        onActivate { randomCondition "burned|confused|poisoned" }
+    }
+}
+// Lileep
+effect "B4-006", {
+    move "Blot", { onAttack { damage 40; healSelf 10 } }
+}
+// Cradily
+effect "B4-007", {
+    move "Stick and Absorb", { onAttack { damage 70; healSelf 30; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Combee
+effect "B4-010", {
+    move "Reckless Charge", { onAttack { damage 30; damageSelf 10 } }
+}
+// Accelgor
+effect "B4-014", {
+    move "Deck and Cover", { onAttack { damage 50; applyStatus POISONED; applyStatus PARALYZED; shuffleAway from: SELF } }
+}
+// Pheromosa
+effect "B4-016", {
+    move "Prelude", { onAttack { damage 30 + ifElse(myPoints == 0, 60, 0) } }
+}
+// Poltchageist
+effect "B4-017", {
+    ability "Hospitality", {
+        optional
+        when PLAYED_FROM_HAND, { healEach 20, where: isActive && typeIs("Grass") }
+    }
+}
+// Sinistcha
+effect "B4-018", {
+    move "Scald", { onAttack { damage 40; applyStatus BURNED } }
+}
+// Teal Mask Ogerpon
+effect "B4-019", {
+    move "Ogre's Whip", { onAttack { damage selfHpLeft } }
+}
+// Ponyta
+effect "B4-020", {
+    move "Stoke", { onAttack { attachFromZone 1, energyType: "Fire" } }
+}
+// Flareon
+effect "B4-022", {
+    move "Bursting Tail", { onAttack { damage 70; discardEnergy 1, energyType: "Fire"; applyStatus BURNED } }
+}
+// Moltres
+effect "B4-023", {
+    move "Sky Attack", { onAttack { flip 1; if !(h == 0) { damage 150 } } }
+}
+// Cyndaquil
+effect "B4-024", {
+    move "Singe", { onAttack { applyStatus BURNED } }
+}
+// Quilava
+effect "B4-025", {
+    move "Heat Wave", { onAttack { damage 30; applyStatus BURNED } }
+}
+// Typhlosion ex
+effect "B4-026", {
+    move "Destructive Inferno", { onAttack { flipUntil; damage 110; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Houndour
+effect "B4-027", {
+    move "Sharp Claws", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Houndoom
+effect "B4-028", {
+    move "Crunch", { onAttack { flip 1; damage 60; if h >= 1 { discardRandom 1 * 1, from: OPP } } }
+}
+// Psyduck
+effect "B4-030", {
+    move "Migraine", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus CONFUSED }; if h == 0 { applyStatus CONFUSED, on: SELF } } }
+}
+// Staryu
+effect "B4-032", {
+    move "Swift", { onAttack { pure 1; damage 20 } }
+}
+// Starmie
+effect "B4-033", {
+    move "Swift", { onAttack { pure 1; damage 60 } }
+}
+// Mega Sharpedo ex
+effect "B4-035", {
+    move "Turbo Shark", { onAttack { damage 70; attachPick 1, energyType: "Water", to: BENCH, where: typeIs("Water") } }
+}
+// Wailord ex
+effect "B4-037", {
+    move "Wondrous Waves", { onAttack { damage 100; cureSelf } }
+}
+// Sealeo
+effect "B4-039", {
+    move "Frozen Splash", { onAttack { damage 50 + ifElse(oppActiveIsType("Fighting"), 70, 0) } }
+}
+// Walrein
+effect "B4-040", {
+    move "Blizzlock", { onAttack { damage 110; lock "supporter" } }
+}
+// Kyogre
+effect "B4-041", {
+    move "Tidal Blast", { onAttack { discardEnergy 3, energyType: "Water"; damageEach 50, from: OPP_ANY } }
+}
+// Dewott
+effect "B4-043", {
+    move "Razor Shell", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Samurott
+effect "B4-044", {
+    move "Pike", { onAttack { damage 60; damageChosen 20, from: OPP_BENCH } }
+}
+// Alomomola
+effect "B4-045", {
+    move "Mineral Pump", { onAttack { damage 40; healEach 10, from: BENCH } }
+}
+// Araquanid
+effect "B4-047", {
+    move "Corner", { onAttack { damage 60; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Raichu
+effect "B4-050", {
+    ability "Evoshock", {
+        optional
+        when EVOLVED, { flip 1; if h == 1 { applyStatus PARALYZED } }
+    }
+}
+// Luxray
+effect "B4-053", {
+    move "Revenge Blast", { onAttack { damage 80 + 50 * oppPoints } }
+}
+// Rotom ex
+effect "B4-055", {
+    move "Junk Spark", { onAttack { damage 30 + 10 * inDiscard(isItem) } }
+}
+// Eelektross
+effect "B4-058", {
+    move "Energy Crush", { onAttack { damage 50 + 20 * oppTeamEnergy() } }
+}
+// Thundurus
+effect "B4-059", {
+    move "Disaster Volt", { onAttack { damage 100; discardEnergy 1, energyType: "Lightning" } }
+}
+// Helioptile
+effect "B4-060", {
+    move "Jumping Kick", { onAttack { damageChosen 10, from: OPP_ANY } }
+}
+// Heliolisk
+effect "B4-061", {
+    move "Electrispark", { onAttack { damage 40; damageEach 10, from: OPP_BENCH } }
+}
+// Clefairy
+effect "B4-064", {
+    move "Mini-Metronome", { onAttack { flip 1; if h >= 1 { copyAttack from: OPP } } }
+}
+// Hypno
+effect "B4-067", {
+    move "Psychic", { onAttack { damage 60 + 20 * oppEnergy } }
+}
+// Mime Jr.
+effect "B4-068", {
+    move "Mime-y Shuffle", { onAttack { shuffleHandDraw oppHandSize } }
+}
+// Mr. Mime
+effect "B4-069", {
+    move "Synchro Dance", { onAttack { damage 40 + ifElse(selfEnergy == oppEnergy, 40, 0) } }
+}
+// Mewtwo
+effect "B4-070", {
+    move "Psychic", { onAttack { damage 10 + 40 * oppEnergy } }
+}
+// Ralts
+effect "B4-071", {
+    move "Lead", { onAttack { takeRandom 1, where: isSupporter } }
+}
+// Kirlia
+effect "B4-072", {
+    move "Double Spin", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Chimecho
+effect "B4-073", {
+    move "Extrasensory", { onAttack { damage 40 + ifElse(handSize == oppHandSize, 40, 0) } }
+}
+// Wynaut
+effect "B4-074", {
+    move "Stompy Jammer", { onAttack { damage 10; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 1 } }
+}
+// Woobat
+effect "B4-075", {
+    move "Air Cutter", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Swoobat
+effect "B4-076", {
+    move "Mind Bend", { onAttack { damage 40; applyStatus CONFUSED } }
+}
+// Oricorio
+effect "B4-078", {
+    move "Supernatural Feather", { onAttack { discardHand 1; if !(paid < 1) { damage 50 } } }
+}
+// Hariyama
+effect "B4-080", {
+    move "Pivot Throw", { onAttack { damage 120; addEffect TAKE_MORE, on: SELF, turns: 1, n: 50 } }
+}
+// Armaldo
+effect "B4-082", {
+    move "Abyssal Drop", { onAttack { discardEnergy ALL; laterDamage ALL, pick: 1 } }
+}
+// Groudon
+effect "B4-083", {
+    move "Earthquake", { onAttack { damage 100; damageEach 10, from: MY_BENCH } }
+}
+// Mega Gallade ex
+effect "B4-084", {
+    move "Resonating Blade", { onAttack { damage 100 + ifElse(supporterPlayed, 50, 0) } }
+}
+// Gurdurr
+effect "B4-088", {
+    move "Pummel", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Conkeldurr
+effect "B4-089", {
+    move "Bedrock Breaker", { onAttack { damage 100; discardStadium } }
+}
+// Minior
+effect "B4-090", {
+    move "Cosmic Tackle", { onAttack { damage 10 + ifElse(oppActiveHasAbility, 40, 0) } }
+}
+// Muk
+effect "B4-092", {
+    move "Ambush", { onAttack { flip 1; damage 30 + ifElse(h >= 1, 30, 0) } }
+}
+// Poochyena
+effect "B4-093", {
+    move "Team Hunt", { onAttack { draw countInPlayWhere((nameIs("Poochyena"))) } }
+}
+// Galarian Linoone
+effect "B4-096", {
+    move "Night Slash", { onAttack { damage 30; switchSelf } }
+}
+// Galarian Obstagoon
+effect "B4-097", {
+    move "Bass Control", { onAttack { damageChosen 80, from: OPP_ANY } }
+}
+// Swalot
+effect "B4-099", {
+    move "Swallow Up", { onAttack { damage 30 + ifElse(oppHpLeft < selfHpLeft, 80, 0) } }
+}
+// Absol
+effect "B4-100", {
+    move "Enhanced Blade", { onAttack { damage 20 + ifElse(selfHasTool, 30, 0) } }
+}
+// Vullaby
+effect "B4-101", {
+    move "Run Around", { onAttack { switchSelf } }
+}
+// Mandibuzz
+effect "B4-102", {
+    move "Bone Rush", { onAttack { flipUntil; damage 0 + 60 * h } }
+}
+// Hoopa ex
+effect "B4-103", {
+    move "Shadow Bullet", { onAttack { damage 30; damageChosen 20, from: OPP_BENCH } }
+    move "Dynamite Punch", { onAttack { damage 100; damageSelf 20 } }
+}
+// Mawile
+effect "B4-105", {
+    move "Play Rough", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 20, 0) } }
+}
+// Metang
+effect "B4-107", {
+    move "Bullet Punch", { onAttack { flip 2; damage 30 + 20 * h } }
+}
+// Metagross
+effect "B4-108", {
+    move "Squared Attack", { onAttack { flip 4; damage 0 + 50 * h } }
+}
+// Mega Metagross ex
+effect "B4-109", {
+    move "Gatling Slug", { onAttack { damage 100 + 10 * energyOnSelf("Metal") } }
+}
+// Genesect
+effect "B4-111", {
+    move "Techno Blast", { onAttack { damage 70; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Archaludon
+effect "B4-113", {
+    move "Raging Blade", { onAttack { damage 80 + ifElse(selfDamage > 0, 80, 0) } }
+}
+// Revavroom
+effect "B4-115", {
+    move "Overacceleration", { onAttack { damage 70; addEffect PLUS, on: SELF, turns: 2, n: 70, s: "Overacceleration" } }
+}
+// Dratini
+effect "B4-116", {
+    move "Slam", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Dragonite
+effect "B4-118", {
+    move "Hyper Beam", { onAttack { damage 110; discardRandom 1 * 1, from: OPP } }
+}
+// Rayquaza
+effect "B4-119", {
+    move "Dragon Impact", { onAttack { damage 140; discardRandom 2 } }
+}
+// Turtonator
+effect "B4-123", {
+    move "Searing Flame", { onAttack { damage 70; applyStatus BURNED } }
+}
+// Dipplin
+effect "B4-126", {
+    move "Double Hit", { onAttack { flip 2; damage 0 + 60 * h } }
+}
+// Hydrapple
+effect "B4-127", {
+    move "Fickle Beam", { onAttack { flip 2; damage 100 + ifElse(h == 2, 100, 0) } }
+}
+// Cyclizar
+effect "B4-128", {
+    move "Acceleration Drive", { onAttack { flip 1; damage 70; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Rattata
+effect "B4-129", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 40 } } }
+}
+// Eevee
+effect "B4-131", {
+    move "Tail Rap", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Skitty
+effect "B4-134", {
+    move "Charm", { onAttack { addEffect WEAKEN, on: OPP_ACTIVE, turns: 1, n: 20 } }
+}
+// Kecleon
+effect "B4-136", {
+    move "Samesies Slap", { onAttack { damage 20 + ifElse(shareEnergy >= 1, 30, 0) } }
+}
+// Unfezant
+effect "B4-139", {
+    move "Fly", { onAttack { flip 1; if !(h == 0) { damage 90; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } } }
+}
+// Swanna ex
+effect "B4-141", {
+    move "Jet Wing", { onAttack { damage 140; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Furfrou
+effect "B4-142", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+    move "Retaliate", { onAttack { damage 20 + ifElse(koLastTurn, 50, 0) } }
+}
+// Silvally
+effect "B4-144", {
+    move "Gold Breaker", { onAttack { damage 60 + ifElse(oppActiveIsEx, 90, 0) } }
+}
+// Illumise
+effect "B4a-002", {
+    move "Ire-Fly", { onAttack { damage 30 + ifElse(inDiscard(nameIs("Volbeat")) >= 1, 60, 0) } }
+}
+// Snivy
+effect "B4a-003", {
+    move "Leaf Boomerang", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Serperior
+effect "B4a-005", {
+    ability "Regal Bloom", {
+        hpBonus 30 * energyOnSelf("Grass")
+    }
+    move "Flog", { onAttack { flip 1; damage 60 + ifElse(h >= 1, 60, 0) } }
+}
+// Team Rocket's Magmar
+effect "B4a-006", {
+    move "Derisive Roasting", { onAttack { damage 10 + 50 * oppConditions } }
+}
+// Team Rocket's Moltres ex
+effect "B4a-007", {
+    move "Heat Charged", { onAttack { flip 3; if h >= 1 { attachFromZone h, energyType: "Fire" } } }
+    move "Netherwing", { onAttack { damage 130; discardEnergy 1, energyType: "Fire" } }
+}
+// Team Rocket's Houndoom
+effect "B4a-009", {
+    move "Toxfire Fang", { onAttack { damage 20; applyStatus POISONED; applyStatus BURNED } }
+}
+// Delphox
+effect "B4a-012", {
+    move "Psychic", { onAttack { damage 60 + 30 * oppEnergy } }
+}
+// Team Rocket's Articuno ex
+effect "B4a-014", {
+    move "Hailstorm", { onAttack { damage 130; damageEach 20, from: MY_BENCH } }
+}
+// Hisuian Basculegion
+effect "B4a-018", {
+    move "Soul Counter", { onAttack { damage 50 + 50 * oppPointsLastTurn } }
+}
+// Team Rocket's Electrode
+effect "B4a-020", {
+    ability "Destiny Burst", {
+        when KNOCKED_OUT, { if selfIsActive { damageAttacker 70 } }
+    }
+    move "Random Spark", { onAttack { damageChosen 30, from: OPP_ANY } }
+}
+// Team Rocket's Zapdos ex
+effect "B4a-021", {
+    move "Thunderclaw", { onAttack { damage 90; damageChosen 50, from: OPP_BENCH, where: damaged } }
+}
+// Blitzle
+effect "B4a-022", {
+    move "Double Headbutt", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Team Rocket's Pincurchin
+effect "B4a-024", {
+    move "Poison Jab", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Team Rocket's Slowpoke
+effect "B4a-025", {
+    move "Scavenge", { onAttack { fromPile 1, where: isItem } }
+}
+// Team Rocket's Slowking ex
+effect "B4a-026", {
+    ability "Evil Inspiration", {
+        oncePerTurn
+        requires selfIsActive && deckSize >= 1
+        onActivate { draw 1 }
+    }
+    move "Hand Kinesis", { onAttack { damage 0 + 20 * handSize } }
+}
+// Team Rocket's Hypno
+effect "B4a-028", {
+    move "Entrap", { onAttack { if oppBenchSize >= 1 { gustWhere; damage 50 } } }
+}
+// Team Rocket's Mewtwo
+effect "B4a-030", {
+    move "Psychic Explosion", { onAttack { damage 130; damageSelf 70 } }
+}
+// Oranguru
+effect "B4a-033", {
+    move "Punch and Draw", { onAttack { damage 40; draw 1 } }
+}
+// Landorus
+effect "B4a-037", {
+    move "Gaia Impact", { onAttack { damage 130; discardEnergy ALL } }
+}
+// Team Rocket's Arbok
+effect "B4a-039", {
+    move "Shadow Seeker", { onAttack { damage 70 + 10 * oppRetreat } }
+}
+// Team Rocket's Grimer
+effect "B4a-040", {
+    move "Sludge", { onAttack { damage 20; applyStatus POISONED } }
+}
+// Team Rocket's Muk
+effect "B4a-041", {
+    move "Poison Absorption", { onAttack { damage 80; if oppIs("Poisoned") { healSelf 60 } } }
+}
+// Team Rocket's Koffing
+effect "B4a-042", {
+    move "Reverse Thrust", { onAttack { damage 10; switchSelf } }
+}
+// Team Rocket's Weezing ex
+effect "B4a-043", {
+    ability "Boiler Smog", {
+        optional
+        when EVOLVED, { applyStatus POISONED; applyStatus BURNED }
+    }
+    move "Confusion Gas", { onAttack { damage 60; applyStatus CONFUSED } }
+}
+// Team Rocket's Sneasel
+effect "B4a-044", {
+    move "Group Beatdown", { onAttack { flip countInPlay; damage 0 + 30 * h } }
+}
+// Togedemaru
+effect "B4a-045", {
+    move "Tumbling Attack", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Team Rocket's Tinkaton
+effect "B4a-050", {
+    move "Pile-Driving Hammer", { onAttack { damage 80; addEffect COST_MORE, on: OPP_ACTIVE, turns: 1, n: 2; addEffect RETREAT_MORE, on: OPP_ACTIVE, turns: 1, n: 2 } }
+}
+// Garchomp
+effect "B4a-054", {
+    ability "Mach Stealth", {
+        when KO_FOE, { addEffect IMMUNE, on: SELF, turns: 1 }
+    }
+}
+// Archaludon
+effect "B4a-056", {
+    move "Protect Charge", { onAttack { damage 110; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Regidrago
+effect "B4a-057", {
+    move "Draconic Slam", { onAttack { damage 140 - ifElse(selfDamage > 0, 100, 0) } }
+}
+// Team Rocket's Rattata
+effect "B4a-058", {
+    move "Ambush", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 20, 0) } }
+}
+// Team Rocket's Persian
+effect "B4a-061", {
+    move "Dangerous Rogue", { onAttack { damage 10 + 40 * oppBenchSize } }
+}
+// Team Rocket's Kecleon
+effect "B4a-062", {
+    move "Hit and Hide", { onAttack { flip 1; damage 40; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Happiny
+effect "B4a-063", {
+    move "Chubby Cheer", { onAttack { damage 10; teamNextTurn 20 } }
+}
+// Furfrou
+effect "B4a-064", {
+    ability "Fur Coat", {
+        takeLess 20
+    }
+    move "Continuous Steps", { onAttack { flipUntil; damage 0 + 30 * h } }
+}
+// Oinkologne
+effect "B4a-066", {
+    move "Sitdown Splash", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 60, 0) } }
+}
+// Bulbasaur
+effect "C1-001", {
+    move "Leech Seed", { onAttack { damage 30; healSelf 10 } }
+}
+// Ivysaur
+effect "C1-002", {
+    move "Leaf Drain", { onAttack { damage 50; healSelf 20 } }
+}
+// Venusaur
+effect "C1-003", {
+    ability "Sunny Heal", {
+        oncePerTurn
+        requires countInPlayWhere(isActive && damaged) >= 1
+        onActivate { healActive 30 }
+    }
+}
+// Exeggcute
+effect "C1-004", {
+    move "Nap", { onAttack { healSelf 20 } }
+}
+// Alolan Exeggutor ex
+effect "C1-005", {
+    move "Long-Neck Hammering", { onAttack { damage 100; damageRandom 50, 1, from: OPP_BENCH } }
+}
+// Sawsbuck
+effect "C1-010", {
+    move "Leaf Litter Tackle", { onAttack { damage 100; discardEnergy 1, energyType: "Grass" } }
+}
+// Amoonguss
+effect "C1-012", {
+    move "Astonish", { onAttack { damage 50; oppRandomToDeck 1 } }
+}
+// Genesect
+effect "C1-013", {
+    move "Signal Beam", { onAttack { damage 60; applyStatus CONFUSED } }
+}
+// Charmander
+effect "C1-016", {
+    move "Ember", { onAttack { damage 50; discardEnergy 1, energyType: "Fire" } }
+}
+// Volcanion
+effect "C1-019", {
+    move "Dynamite Steam", { onAttack { flip 2; damage 0 + 110 * h } }
+}
+// Scorbunny
+effect "C1-022", {
+    move "Rabbit Jumping", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Cinderace
+effect "C1-024", {
+    move "Spinning Kick", { onAttack { damage 100; damageSelf 20 } }
+}
+// Fuecoco ex
+effect "C1-025", {
+    move "Feisty Flames", { onAttack { damage 50 + ifElse(selfDamage > 0, 70, 0) } }
+}
+// Armarouge
+effect "C1-027", {
+    move "Boundless Power", { onAttack { damage 130; addEffect NO_ATTACK, on: SELF, turns: 2 } }
+}
+// Ceruledge
+effect "C1-028", {
+    move "Rally Back", { onAttack { damage 70 + ifElse(koLastTurn, 70, 0) } }
+}
+// Squirtle
+effect "C1-029", {
+    move "Bubble", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Dewgong
+effect "C1-033", {
+    move "Dual Blizzard", { onAttack { discardEnergy 2, energyType: "Water"; damageChosen 60, from: OPP_ANY, count: 2 } }
+}
+// Cloyster
+effect "C1-035", {
+    move "Blizzard", { onAttack { damage 60; damageEach 20, from: OPP_BENCH } }
+}
+// Lapras
+effect "C1-037", {
+    move "Ice Blade", { onAttack { damageChosen 20, from: OPP_ANY } }
+}
+// Palkia
+effect "C1-038", {
+    move "Spacial Rend", { onAttack { damage 70; if oppStadium { discardStadium } } }
+}
+// Basculin
+effect "C1-039", {
+    move "Rock Head", { onAttack { damage 40; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Frogadier
+effect "C1-041", {
+    ability "Sudden Duplication", {
+        optional
+        when EVOLVED, { benchRandom 1, where: isPokemon && (nameIs("Frogadier")) }
+    }
+}
+// Mega Greninja ex
+effect "C1-042", {
+    move "Splash of Darkness", { onAttack { damage 100; addEffect NO_RETREAT, on: OPP_ACTIVE, turns: 1 } }
+}
+// Pikachu ex
+effect "C1-043", {
+    move "Thundertail", { onAttack { damage 130; discardEnergy 2, energyType: "Lightning" } }
+}
+// Electrode
+effect "C1-045", {
+    move "Self-Destruct", { onAttack { damage 90; damageSelf 90 } }
+}
+// Zeraora
+effect "C1-047", {
+    move "Thunderbolt", { onAttack { damage 90; discardEnergy ALL } }
+}
+// Pawmot
+effect "C1-050", {
+    ability "Electrocreation", {
+        oncePerTurn
+        requires activeIsType("Lightning")
+        onActivate { if activeIsType("Lightning") { attachFromZone 1, energyType: "Lightning", to: ACTIVE } }
+    }
+}
+// Wigglytuff
+effect "C1-052", {
+    move "Do the Wave", { onAttack { damage 0 + 30 * benchSize } }
+}
+// Alakazam
+effect "C1-055", {
+    move "Mind Jack", { onAttack { damage 50 + 30 * oppBenchSize } }
+}
+// Mega Mewtwo X ex
+effect "C1-056", {
+    move "Dual Impact", { onAttack { damage 100 + ifElse(stadiumInPlay, 40, 0) } }
+}
+// Mew ex
+effect "C1-057", {
+    move "Secret Guidance", { onAttack { flip 3; attachPick h, energyType: "Psychic", spread: 1, to: BENCH, where: typeIs("Psychic") } }
+}
+// Azumarill
+effect "C1-059", {
+    move "Rabbit Jumping", { onAttack { flip 2; damage 0 + 60 * h } }
+}
+// Espeon
+effect "C1-060", {
+    move "Brainwave", { onAttack { damage 10 + 20 * energyOnSelf("Psychic") } }
+}
+// Mimikyu
+effect "C1-063", {
+    move "Dress Up", { onAttack { damage 20 + ifElse(selfHasTool, 30, 0) } }
+}
+// Cosmog
+effect "C1-064", {
+    move "Dust Gathering", { onAttack { draw 1 } }
+}
+// Diglett
+effect "C1-067", {
+    move "Dig", { onAttack { flip 1; damage 10; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Dugtrio
+effect "C1-068", {
+    move "Triple Smash", { onAttack { flip 3; damage 0 + 30 * h } }
+}
+// Rhydon
+effect "C1-070", {
+    move "Megahorn", { onAttack { flip 1; if !(h == 0) { damage 100 } } }
+}
+// Paldean Clodsire
+effect "C1-074", {
+    move "Earthquake", { onAttack { damage 130; damageEach 20, from: MY_BENCH } }
+}
+// Pupitar
+effect "C1-076", {
+    move "Amass", { onAttack { attachFromZone 2, energyType: "Fighting" } }
+}
+// Whiscash
+effect "C1-078", {
+    move "Power Press", { onAttack { damage 40 + ifElse(extraEnergy("Fighting") >= 3, 60, 0) } }
+}
+// Lycanroc ex
+effect "C1-080", {
+    ability "Reflexive Retaliation", {
+        when DAMAGED, { if selfIsActive { damageAttacker 30 } }
+    }
+}
+// Gastly
+effect "C1-081", {
+    move "Severe Gas", { onAttack { applyStatus POISONED } }
+}
+// Gengar
+effect "C1-083", {
+    move "Twilight Poison", { onAttack { damage 50; applyStatus POISONED; applyStatus ASLEEP } }
+}
+// Umbreon
+effect "C1-084", {
+    move "Moonlit Raid", { onAttack { damage 30 + ifElse(oppActiveBasic, 50, 0) } }
+}
+// Mega Tyranitar ex
+effect "C1-085", {
+    move "Crushing Rampage", { onAttack { damage 180; millSelf 2 } }
+}
+// Seviper
+effect "C1-086", {
+    move "Venomous Fang", { onAttack { damage 40; applyStatus POISONED } }
+}
+// Zoroark
+effect "C1-088", {
+    move "Foul Play", { onAttack { copyAttack from: OPP } }
+}
+// Mega Skarmory ex
+effect "C1-091", {
+    move "Shredding Claw", { onAttack { flipUntil; damage 90 + 50 * h } }
+}
+// Dialga
+effect "C1-092", {
+    move "Roar of Time", { onAttack { damage 70; millOpp 1 * 1 } }
+}
+// Solgaleo
+effect "C1-095", {
+    move "Claws of the Sunne", { onAttack { damage 90 + 30 * myPoints } }
+}
+// Melmetal
+effect "C1-097", {
+    ability "Metal Scrum", {
+        takeLessTeam 20, type: "Metal", once: 1
+    }
+}
+// Mega Dragonite ex
+effect "C1-100", {
+    move "Draconic Meteor", { onAttack { damageRandom 250, 1, from: OPP_ANY } }
+}
+// Giratina ex
+effect "C1-101", {
+    move "Dragon Impact", { onAttack { damage 140; discardRandom 2 } }
+}
+// Pidgey
+effect "C1-102", {
+    move "Find a Friend", { onAttack { takeRandom 1, where: isPokemon && typeIs("Colorless") } }
+}
+// Pidgeot
+effect "C1-104", {
+    move "Clean Hit", { onAttack { damage 40 + ifElse(oppActiveEvolved, 80, 0) } }
+}
+// Eevee
+effect "C1-107", {
+    move "Signs of Evolution", { onAttack { takeRandom 1, where: evolvesFrom("Eevee") } }
+}
+// Porygon
+effect "C1-108", {
+    move "Powered Ball", { onAttack { damage 30; discardRandom 1 } }
+}
+// Porygon-Z
+effect "C1-110", {
+    move "Overdrive Smash", { onAttack { damage 50; addEffect PLUS, on: SELF, turns: 2, n: 50, s: "Overdrive Smash" } }
+}
+// Snorlax
+effect "C1-111", {
+    move "Body Slam", { onAttack { flip 1; damage 80; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Zangoose
+effect "C1-112", {
+    ability "Immunity", {
+        statusProof 1
+    }
+}
+// Buneary
+effect "C1-115", {
+    move "Rabbit Jumping", { onAttack { flip 2; damage 0 + 20 * h } }
+}
+// Lopunny
+effect "C1-116", {
+    move "Rabbit Jumping", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Bewear ex
+effect "C1-118", {
+    move "Hyper Lariat", { onAttack { flip 2; damage 100 + ifElse(h == 2, 100, 0) } }
+}
+// Mega Mewtwo Y ex
+effect "P-C-002", {
+    move "Psychic Blaster", { onAttack { flip energyOnSelf("Psychic"); damage 0 + 60 * h } }
+}
+// Inkay
+effect "P-C-004", {
+    move "Perplex", { onAttack { applyStatus CONFUSED } }
+}
+// Malamar
+effect "P-C-005", {
+    move "Pester the Dizzy", { onAttack { damage 10 + ifElse(oppIs("Confused"), 90, 0) } }
+}
+// Venomoth
+effect "P-C-014", {
+    ability "Stinging Scales", {
+        oncePerTurn
+        onActivate { damageEach 10, from: OPP_ANY, where: damaged }
+    }
+}
+// Bellsprout
+effect "P-C-015", {
+    move "Trip Over", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Weepinbell
+effect "P-C-016", {
+    move "Blot", { onAttack { damage 30; healSelf 10 } }
+}
+// Mega Victreebel ex
+effect "P-C-017", {
+    move "Noxious Acid", { onAttack { damage 80; applyStatus POISONED; addEffect TOXIC, on: OPP_ACTIVE, turns: 99, n: 20 } }
+}
+// Heracross
+effect "P-C-018", {
+    move "Megahorn", { onAttack { flip 1; if !(h == 0) { damage 130 } } }
+}
+// Volcarona
+effect "P-C-019", {
+    move "Flare Shot", { onAttack { damage 180; discardEnergy ALL } }
+}
+// Bouffalant
+effect "P-C-021", {
+    move "Rising Lunge", { onAttack { flip 1; damage 40 + ifElse(h >= 1, 40, 0) } }
+}
+// Lechonk
+effect "P-C-022", {
+    move "Follow the Scent", { onAttack { flip 1; if h >= 1 { fromPile 1, where: isAny } } }
+}
+// Mew
+effect "SP1-028", {
+    move "Psychic", { onAttack { damage 30 + 20 * oppEnergy } }
+}
+// Chimchar
+effect "SP1-011", {
+    move "Fury Swipes", { onAttack { flip 3; damage 0 + 10 * h } }
+}
+// Tepig
+effect "SP1-014", {
+    move "Ember", { onAttack { damage 30; discardEnergy 1, energyType: "Fire" } }
+}
+// Oshawott
+effect "SP1-015", {
+    move "Razor Shell", { onAttack { flip 1; damage 20 + ifElse(h >= 1, 30, 0) } }
+}
+// Chespin
+effect "SP1-016", {
+    move "Pin Missile", { onAttack { flip 4; damage 0 + 20 * h } }
+}
+// Litten
+effect "SP1-020", {
+    move "Fire Fang", { onAttack { damage 40; applyStatus BURNED } }
+}
+// Popplio
+effect "SP1-021", {
+    move "Disarming Voice", { onAttack { damage 30; applyStatus CONFUSED } }
+}
+// Scorbunny
+effect "SP1-023", {
+    move "Double Kick", { onAttack { flip 2; damage 0 + 40 * h } }
+}
+// Fuecoco
+effect "SP1-026", {
+    move "Flamethrower", { onAttack { damage 50; discardEnergy 1, energyType: "Fire" } }
+}
+// Bellossom
+effect "C2-003", {
+    move "Petal Blizzard", { onAttack { damageEach 40, from: OPP_ANY } }
+}
+// Shuckle
+effect "C2-006", {
+    move "Double Whip", { onAttack { flip 2; damage 0 + 30 * h } }
+}
+// Golisopod
+effect "C2-008", {
+    move "Armor Press", { onAttack { damage 60; addEffect TAKE_LESS, on: SELF, turns: 1, n: 30 } }
+}
+// Dhelmise
+effect "C2-009", {
+    move "Push Down", { onAttack { damage 50; oppSwitch } }
+}
+// Volcarona
+effect "C2-011", {
+    move "Heat Wave", { onAttack { damage 30; applyStatus BURNED } }
+}
+// Braixen
+effect "C2-013", {
+    move "Alluring Fireball", { onAttack { if oppBenchSize >= 1 { gustWhere; damage 40 } } }
+}
+// Mega Delphox ex
+effect "C2-014", {
+    move "Mystic Flare", { onAttack { damage 110; applyStatus BURNED; applyStatus CONFUSED } }
+}
+// Kingdra
+effect "C2-019", {
+    move "Aqua Burst", { onAttack { damage 0 + 30 * energyOnSelf("Water") } }
+}
+// Mega Starmie ex
+effect "C2-021", {
+    move "Galaxy Knuckle", { onAttack { damage 150; damageSelf 20 } }
+}
+// Lapras
+effect "C2-022", {
+    move "Tornado Shot", { onAttack { damage 40; discardEnergy 1, energyType: "Water"; damageChosen 30, from: OPP_BENCH } }
+}
+// Wailmer
+effect "C2-023", {
+    move "Hold Still", { onAttack { healSelf 30 } }
+}
+// Piplup ex
+effect "C2-025", {
+    move "Bratty Bubble", { onAttack { damage 40; attachPick 1, energyType: "Water", to: BENCH } }
+}
+// Wishiwashi
+effect "C2-026", {
+    move "Dive", { onAttack { flip 1; damage 40; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Toxapex
+effect "C2-028", {
+    move "Pin Missile", { onAttack { flip 4; damage 0 + 40 * h } }
+}
+// Pikachu
+effect "C2-029", {
+    move "Volt Switch", { onAttack { damage 20; switchSelf where: typeIs("Lightning") } }
+}
+// Alolan Raichu
+effect "C2-030", {
+    move "Zip-Zap Surfing", { onAttack { damage 80; if movedIn { applyStatus PARALYZED } } }
+}
+// Lanturn
+effect "C2-032", {
+    move "Aqua Spark", { onAttack { damage 60 + ifElse(energyOnSelf("Water") >= 1, 60, 0) } }
+}
+// Rotom
+effect "C2-033", {
+    move "Junk Spark", { onAttack { damage 10 + 10 * inDiscard(isItem) } }
+}
+// Tynamo
+effect "C2-034", {
+    move "Thunder Wave", { onAttack { flip 1; damage 10; if h >= 1 { applyStatus PARALYZED } } }
+}
+// Mega Eelektross ex
+effect "C2-036", {
+    move "Thunderstrike Cannon", { onAttack { damage 120 + ifElse(extraEnergy("Lightning") >= 2, 80, 0) } }
+}
+// Stunfisk
+effect "C2-037", {
+    ability "Body Trap", {
+        when DAMAGED, { if selfIsActive { damageAttacker 20 } }
+    }
+}
+// Togekiss
+effect "C2-041", {
+    ability "Cheering Tailwind", {
+        boostDamage 30, where: isBasic
+    }
+}
+// Natu
+effect "C2-042", {
+    move "Triple Strike", { onAttack { flip 3; damage 0 + 10 * h } }
+}
+// Xatu
+effect "C2-043", {
+    move "Psychic", { onAttack { damage 10 + 40 * oppEnergy } }
+}
+// Sigilyph
+effect "C2-044", {
+    move "Powerjack", { onAttack { damage 10 + ifElse(oppActiveHasAbility, 40, 0) } }
+}
+// Hoopa
+effect "C2-047", {
+    move "Devilish Hands", { onAttack { damageRandom 20, 6, from: OPP_ANY } }
+}
+// Sinistea
+effect "C2-048", {
+    move "Dual Draw", { onAttack { draw 1; oppDraw 1 } }
+}
+// Machop
+effect "C2-050", {
+    move "Training", { onAttack { attachFromZone 1, energyType: "Fighting" } }
+}
+// Machamp
+effect "C2-052", {
+    move "Goal-Saving Chop", { onAttack { damage 100; lock "points" } }
+}
+// Barboach
+effect "C2-053", {
+    move "Slight Intrusion", { onAttack { damage 30; damageSelf 10 } }
+}
+// Whiscash
+effect "C2-054", {
+    move "Fight Back", { onAttack { damage 40 + ifElse(selfDamage > 0, 60, 0) } }
+}
+// Claydol
+effect "C2-056", {
+    ability "Seal in Clay", {
+        noTools
+    }
+}
+// Relicanth
+effect "C2-057", {
+    move "Dive", { onAttack { flip 1; damage 50; if h >= 1 { addEffect IMMUNE, on: SELF, turns: 1 } } }
+}
+// Sharpedo
+effect "C2-061", {
+    move "Crunch", { onAttack { damage 70; discardRandom 1 * 1, from: OPP } }
+}
+// Liepard
+effect "C2-063", {
+    move "Spike Draw", { onAttack { damage 30; draw 1 } }
+}
+// Bisharp
+effect "C2-065", {
+    move "Slashing Strike", { onAttack { damage 90; addEffect NO_MOVE, on: SELF, turns: 2, s: "Slashing Strike" } }
+}
+// Kingambit
+effect "C2-066", {
+    move "Slashing Strike", { onAttack { damage 130; addEffect NO_MOVE, on: SELF, turns: 2, s: "Slashing Strike" } }
+}
+// Skrelp
+effect "C2-067", {
+    move "Spit Poison", { onAttack { applyStatus POISONED } }
+}
+// Dragalge
+effect "C2-068", {
+    move "Smokescreen", { onAttack { damage 40; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } }
+}
+// Galarian Perrserker ex
+effect "C2-070", {
+    move "Scritch-Scratch Nails", { onAttack { flip 2; damage 70; if h >= 1 { discardRandom 1 * h, from: OPP } } }
+}
+// Mawile
+effect "C2-071", {
+    move "Surprise Attack", { onAttack { flip 1; if !(h == 0) { damage 60 } } }
+}
+// Jirachi
+effect "C2-072", {
+    move "Doom Desire", { onAttack { discardEnergy ALL; laterDamage ALL } }
+}
+// Dragapult
+effect "C2-075", {
+    move "Dragon Darts", { onAttack { damageChosen 60, from: OPP_ANY, count: 2 } }
+}
+// Pidgey
+effect "C2-076", {
+    move "Quick Attack", { onAttack { flip 1; damage 10 + ifElse(h >= 1, 20, 0) } }
+}
+// Pidgeotto
+effect "C2-077", {
+    move "Peck Bugs", { onAttack { damage 30 + ifElse(oppActiveIsType("Grass"), 40, 0) } }
+}
+// Pidgeot
+effect "C2-078", {
+    ability "Mach Draw", {
+        oncePerTurn
+        requires deckSize >= 1
+        onActivate { draw 1 }
+    }
+}
+// Grafaiai
+effect "C2-082", {
+    move "Venomous Hit", { onAttack { damage 50; applyStatus POISONED } }
+}

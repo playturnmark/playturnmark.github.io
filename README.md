@@ -2,14 +2,14 @@
 Non-commercial fan deck tester for Pokémon TCG Pocket.
 
 **Done:** deck builder, battle screen, rules engine, computer player, simulator, battle logs, replay links, and top tournament decks.
-**Not built yet:** most card effects (60 of about 1,660 scripted), 2-player games online.
+**Not built yet:** 95 of the 2,573 cards still need their effect text added, and 2-player games online.
 
 Try it: on Windows double-click `START-TURNMARK.bat` (needs Python), or run `npm run site` and open http://localhost:8080
 
 New sets arrive by themselves: `update-cards.yml` checks the card sources every day.
 
     pip install pyjson5
-    npm run effects     # compile card scripts
+    npm run effects     # turn card text into scripts and compile them
     npm test            # needs Node 22.6+
     python tools/build_cards.py --deckgym <deckgym-core checkout> --tcgdex <cards-database checkout> --stats <folder with sets.json>
 
