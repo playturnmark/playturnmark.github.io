@@ -5,10 +5,10 @@ export type Where = "active" | "bench0" | "bench1" | "bench2";
 export type Ev = { t: string; p?: 1 | 2; [k: string]: any };
 export type Replay = {
   format: "turnmark-replay"; v: 1; engine: string; cards: string;
-  mode: "solo" | "ai" | "online"; seed: string; commit?: { hash: string; salt: string };
+  mode: "solo" | "watch" | "ai" | "online"; seed: string; commit?: { hash: string; salt: string };
   from?: { replay: string; turn: number };           // "play on from here" branches
   players: [{ name: string; deck: Deck }, { name: string; deck: Deck }];
-  actions: { p: 1 | 2; do: string; [k: string]: any }[];
+  answers: string[];                                  // the option picked at each decision, in order
   events: Ev[]; result?: { winner: 0 | 1 | 2; why: string };
 };
 export type Mon = { card: string; under: string[]; hp: number; damage: number; energy: string[]; tool?: string; status: string[] };
@@ -31,11 +31,17 @@ export function apply(b: Board, e: Ev): Board {
     case "active": fromHand(e.card); set("active", mon()); break;
     case "bench": fromHand(e.card); set(`bench${e.slot}` as Where, mon()); break;
     case "evolve": { fromHand(e.card); const m = get(e.target); m.under.push(m.card); m.card = e.card; m.hp = e.hp; m.status = []; break; }
+    case "move_energy": { const a = get(e.from).energy; a.splice(a.indexOf(e.type), 1); get(e.target).energy.push(e.type); break; }
     case "energy": get(e.target).energy.push(e.type); break;
     case "discard_energy": { const m = get(e.target), i = m.energy.indexOf(e.type); if (i < 0) throw new Error(`no ${e.type} energy to discard`); m.energy.splice(i, 1); break; }
     case "supporter": case "item": fromHand(e.card); s.discard.push(e.card); break;
-    case "tool": fromHand(e.card); get(e.target).tool = e.card; break;
+    case "tool": fromHand(e.card); { const m = get(e.target); m.tool = e.card; m.hp = e.hp ?? m.hp; break; }
+    case "tool_off": { const m = get(e.target); s.discard.push(m.tool!); delete m.tool; m.hp = e.hp ?? m.hp; break; }
     case "stadium": fromHand(e.card); b.stadium = e.card; break;
+    case "stadium_off": b.stadium = null; s.discard.push(e.card); break;
+    case "recover": s.discard.splice(s.discard.lastIndexOf(e.card), 1); s.hand.push(e.card); break;
+    case "discard": fromHand(e.card); s.discard.push(e.card); break;
+    case "to_hand": case "to_deck": { const m = get(e.target); if (m.tool) s.discard.push(m.tool); if (e.t === "to_hand") s.hand.push(...m.under, m.card); set(e.target, null); break; }
     case "damage": get(e.target).damage += e.amount; break;      // p = whose Pokémon is hurt
     case "heal": { const m = get(e.target); m.damage = Math.max(0, m.damage - e.amount); break; }
     case "status": get(e.target).status = e.now; break;
@@ -44,7 +50,7 @@ export function apply(b: Board, e: Ev): Board {
     case "switch": { const w = `bench${e.with}` as Where, a = get("active"), m = get(w); a.status = []; set("active", m); set(w, a); break; }
     case "point": s.points += e.amount; break;
     case "win": b.winner = (e.p ?? 0) as 0 | 1 | 2; break;
-    case "attack": case "ability": case "coin": case "shuffle": break;   // shown, but the board change is its own event
+    case "attack": case "ability": case "coin": case "shuffle": case "zone": case "reveal": case "miss": break;   // shown, but the board change is its own event
     default: throw new Error(`unknown event ${e.t}`);
   }
   return b;
@@ -64,6 +70,5 @@ export function redact(e: Ev, viewer: 1 | 2): Ev {
 }
 /** Plain battle log, one event per line, for replay viewers and video tools. */
 export function toBattleLog(r: Replay): string {
-  const known = new Set(["turn","hand","draw","active","bench","evolve","energy","discard_energy","supporter","item","attack","ko","promote","point","coin","win"]);
-  return r.events.filter(e => known.has(e.t)).map(e => JSON.stringify(e)).join("\n") + "\n";
+  return r.events.filter(e => e.t !== "zone").map(e => JSON.stringify(e)).join("\n") + "\n";
 }

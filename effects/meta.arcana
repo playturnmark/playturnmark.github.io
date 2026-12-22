@@ -1,0 +1,101 @@
+// Effects for the preset decks. Attack numbers are the printed ones.
+
+// ---- Lightning sample
+effect "A1-104", { move "Thundering Hurricane", { onAttack { damage 50 * heads(4) } } }                  // Zapdos ex
+effect "A1-106", { move "Thunder Spear", { onAttack { damageChosen 30, from: OPP_ANY } } }               // Zebstrika
+effect "P-A-001", { requires countInPlayWhere(damaged) >= 1; onPlay { healPick 20 } }                    // Potion
+effect "P-A-002", { onPlay { turnRetreatLess 1 } }                                                       // X Speed
+effect "P-A-005", { requires deckSize >= 1; onPlay { takeRandom 1, where: isBasic } }                    // Poké Ball
+effect "A1-223", { onPlay { turnBoost 10 } }                                                             // Giovanni
+effect "A1-225", { requires oppBenchSize >= 1; onPlay { oppSwitch } }                                    // Sabrina
+
+// ---- Supporters and Items
+effect "C1-127", { requires deckSize >= 1; onPlay { lookTop 3, take: 1 } }                               // Serena's Choice
+effect "A3-149", { requires countInPlay >= 2 && countInPlayWhere(damaged && typeIs("Colorless")) >= 1    // Ilima
+    onPlay { scoopUp where: damaged && typeIs("Colorless") } }
+effect "C1-126", {                                                                                       // Blue's Provocation
+    requires oppBenchSize >= 1 && countInPlayWhere(nameIs("Venusaur") || nameIs("Charizard") || nameIs("Blastoise") || nameIs("Pidgeot")) >= 1
+    onPlay { gustWhere }
+}
+effect "A3-144", { onPlay { rareCandy } }                                                                // Rare Candy
+effect "C2-083", { requires activeNameIs("Lugia ex") && energyInDiscard("Water") >= 1                    // Silver Feather
+    onPlay { attachFromDiscard 2, energyType: "Water", to: ACTIVE } }
+effect "A4-151", { requires benchEnergy("Fire|Water|Lightning") >= 1; onPlay { moveEnergy energyType: "Fire|Water|Lightning" } }   // Elemental Switch
+effect "A2b-070", { requires countInPlayWhere(damaged || hasCondition) >= 1; onPlay { healPick 30, cure: 1 } }   // Pokémon Center Lady
+effect "B1-225", { onPlay { shuffleHandDraw oppHandSize } }                                              // Copycat
+effect "A2-150", { requires countOppWhere(damaged && !isActive) >= 1; onPlay { gustWhere where: damaged } }   // Cyrus
+effect "B2-145", { requires countInPlayWhere(damaged && isActive) >= 1                                   // Lucky Ice Pop
+    onPlay { healActive 20; if healed > 0 { if heads(1) == 1 { returnThis } } } }
+effect "C2-085", { requires deckSize >= 1; onPlay { takeRandom 2, where: isBasic && typeIs("Lightning") } }   // Canari
+effect "B1a-068", { requires deckSize >= 1                                                               // Clemont
+    onPlay { takeRandom 2, where: nameIs("Magneton") || nameIs("Heliolisk") || nameIs("Clemont's Backpack") } }
+effect "B3a-073", { requires countInPlay >= 2 && countInPlayWhere(isFuture) >= 1; onPlay { shuffleIntoDeck where: isFuture } }   // Professor Turo
+effect "B1-217", { requires activeIsType("Fire") && energyInDiscard("Fire") >= 1                         // Flame Patch
+    onPlay { attachFromDiscard 1, energyType: "Fire", to: ACTIVE } }
+effect "B3-149", { onPlay { turnBoost 30, type: "Fighting", vs: "ex" } }                                 // Korrina
+effect "B3-147", { requires toolsOrStadium >= 1; onPlay { discardToolOrStadium } }                       // Field Blower
+
+// ---- Tools
+effect "B4-148", { when TURN_END, { if selfIsActive && selfIsType("Darkness") { damageOppActive 10 } } } // Deceptive Needle
+effect "A2-147", { hpBonus 20 }                                                                          // Giant Cape
+effect "B3b-064", { retreatLess 1, where: isBasic }                                                      // Small Balloon
+effect "B3-148", { when KNOCKED_OUT, { drawUntil 5 } }                                                   // Lucky Egg
+
+// ---- Stadiums
+effect "B2b-069", { when TURN_END, { drawUntil 3 } }                                                     // Hiking Trail
+effect "B4-155", { oncePerTurn; requires hasZoneEnergy; onActivate { skipZoneEnergy } }                  // Rainbow Cave
+effect "B3-154", { boostDamage 20, type: "Fighting", vs: "ex" }                                          // Arena of Antiquity
+effect "B2-153", { boostDamage 10, where: isStage1 }                                                     // Training Area
+
+// ---- Water
+effect "C1-031", { ability "Aqua Charge", { oncePerTurn; onActivate { attachFromZone 1, energyType: "Water" } } }   // Blastoise
+effect "A4a-020", {                                                                                      // Suicune ex
+    ability "Legendary Pulse", { when TURN_END, { if selfIsActive { draw 1 } } }
+    move "Crystal Waltz", { onAttack { damage 20 * allBenchSize } }
+}
+effect "C2-079", { move "Sea Guardian's Storm", { onAttack { damage 200; discardEnergy ALL } } }         // Lugia ex
+effect "A1-089", { ability "Water Shuriken", { oncePerTurn; onActivate { damageChosen 20, from: OPP_ANY } } }       // Greninja
+
+// ---- Darkness
+effect "B1-157", {                                                                                       // Hydreigon
+    ability "Roar in Unison", { oncePerTurn; onActivate { attachFromZone 2, energyType: "Darkness"; damageSelf 30 } }
+    move "Hyper Ray", { onAttack { damage 130; discardEnergy ALL } }
+}
+effect "B3-115", { ability "Villainous Delivery", { activeRetreatLess 1, where: typeIs("Darkness") } }   // Bombirdier
+effect "B1-151", { move "Darkness Claw", { onAttack { damage 80; oppHandDiscard 1, where: isSupporter } } }         // Mega Absol ex
+effect "P-B-095", {                                                                                      // Darkrai
+    ability "Bad Dreams", { when EVERY_TURN_END, { if oppActiveAsleep { damageOppActive 20 } } }
+    move "Dark Slumber", { onAttack { damage 40; applyStatus ASLEEP } }
+}
+
+// ---- Lightning
+effect "A1-098", { ability "Volt Charge", { oncePerTurn; onActivate { attachFromZone 1, energyType: "Lightning" } } }   // Magneton
+effect "B1a-026", { move "Mirror Shot", { onAttack { damage 90; addEffect ATTACK_FLIP, on: OPP_ACTIVE, turns: 1 } } }   // Magnezone
+effect "B3a-019", {                                                                                      // Miraidon ex
+    ability "Legendary Drive", { optional; when PLAYED_FROM_HAND, { switchSelfIn; moveAllEnergyToSelf } }
+    move "Hadron Ray", { onAttack { damage 20 + 20 * energyOnSelf("Lightning") } }
+}
+effect "P-A-074", { ability "Thunderclap Flash", { when TURN_END, { if myFirstTurn { attachFromZone 1, energyType: "Lightning" } } } }   // Zeraora
+
+// ---- Fire
+effect "B2b-008", { ability "Ignition", { optional; when EVOLVED, {                                      // Charmeleon
+    if activeIsType("Fire") { attachFromZone 1, energyType: "Fire", to: ACTIVE } } } }
+effect "C1-018", { ability "Flame Aura", { when ZONE_ENERGY, { if attachedType == "Fire" { damageOppActive 30 } } } }   // Charizard
+effect "P-A-110", {                                                                                      // Entei ex
+    ability "Legendary Pulse", { when TURN_END, { if selfIsActive { draw 1 } } }
+    move "Blazing Beatdown", { onAttack { damage 60 + ifElse(extraEnergy("Fire") >= 2, 60, 0) } }
+}
+
+// ---- Fighting
+effect "B3-079", { move "Fighting Fist", { onAttack { damage 10 + ifElse(oppActiveIsEx, 30, 0) } } }     // Riolu
+effect "B3-081", { move "Fighting Pulse", { onAttack { damage 90 + ifElse(extraEnergy("Fighting") >= 1, 50, 0) } } }    // Mega Lucario ex
+effect "A2-092", { ability "Fighting Coach", { boostDamage 20, type: "Fighting" } }                      // Lucario
+effect "A4-102", { move "Piercing Spin", { onAttack { damage 20; damageChosen 20, from: OPP_BENCH } } }  // Hitmontop
+
+// ---- Psychic and Colorless
+effect "B1-196", { move "Sing", { onAttack { applyStatus ASLEEP } } }                                    // Swablu
+effect "B1-102", { move "Mega Harmony", { onAttack { damage 40 + 30 * benchSize } } }                    // Mega Altaria ex
+effect "B1-184", { ability "Boosted Evolution", { evolveEarly } }                                        // Eevee
+effect "B3a-020", { move "Hypnoblast", { onAttack { damage 40; applyStatus ASLEEP } } }                  // Espeon
+effect "A4a-059", { move "Sleepy Lullaby", { onAttack { damage 10; applyStatus ASLEEP } } }              // Igglybuff
+effect "B1-109", { move "Jingly Noise", { onAttack { damage 10; itemLock } } }                           // Chingling

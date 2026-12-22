@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.4.0 (2026-12-21)
+- New Play view with a battle screen of Turnmark's own design.
+- Watch: the computer plays both decks, with pause, four speeds and hidden or shown hands.
+- Play both sides, or play against the computer. Undo any choice.
+- Simulate: 100, 500 or 2,000 fast games with win rates, average length and how often going first wins.
+- Turn list: look back at any turn, mark turns, and play on from any turn.
+- Share links to a whole game or one turn. Save or copy the battle log.
+- 7 tournament decks from Legend of the Silver Ocean plus a simple starter deck, in Play and in the deck list.
+- Rules engine for Pocket: Energy Zone, evolving, retreating, Weakness, Special Conditions, points, Tools, Stadiums, 30-turn limit.
+- 56 new card effects, 60 in total. Cards without one yet are named before a game starts.
+- Card ids stay fixed even when an older-dated promo print is added later.
+- Menu no longer overlaps the name on narrow screens.
+
+## v0.3.1 (2026-12-21)
+- `UPLOAD-TO-GITHUB.bat` for uploading from a Windows PC.
+- Cleaner battle log wording and file names.
+
 ## v0.3.0 (2026-12-21)
 - Card pictures for all 28 sets: TCGdex first, Limitless TCG when TCGdex doesn't have one, Turnmark's text frame if both fail.
 - Sharper pictures on phones.

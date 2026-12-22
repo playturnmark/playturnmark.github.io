@@ -37,14 +37,14 @@ One JSON object, typed in `src/replay.ts`:
 | `engine`, `cards` | versions used |
 | `seed` | 128-bit; decides every shuffle, flip and random pick (`src/rng.ts`) |
 | `players` | names and decks |
-| `actions` | what each player chose. Used to resume, test and branch |
+| `answers` | the option picked at each decision. Used to resume, test and branch |
 | `events` | what happened. Used for viewing |
 | `from` | the replay and turn this game was branched from |
 
 - **Why both lists:** viewing uses events only, so fixing a card later never breaks an old link.
 - **Turn links:** `/r/<id>?t=7` shows the board at the end of turn 7. `t=0` is setup.
 - **Battle logs:** `toBattleLog()` exports a game as one event per line for replay viewers and video tools.
-- **Online fairness:** the server alone holds the seed and hidden cards. It publishes a hash of the seed before the first draw and reveals the seed at the end. `redact()` hides opponent draws during play. Actions and the seed must not be sent to players mid-game either.
+- **Online fairness:** the server alone holds the seed and hidden cards. It publishes a hash of the seed before the first draw and reveals the seed at the end. `redact()` hides opponent draws during play. Answers and the seed must not be sent to players mid-game either.
 
 ## 4. Deck links
 `/d/<code>`. The code holds the whole deck, so a link needs no account or database. The set list in `src/deck.ts` may only grow at the end; reordering it would break every shared link. Plain text also imports and exports: `2 Pikachu ex A1 096`.

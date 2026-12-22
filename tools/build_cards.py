@@ -32,7 +32,10 @@ def damage(pid, i, at):
 dates = {SET.get(x['code'], x['code']): x['releaseDate'] for g in json.load(open(os.path.join(o.stats, 'sets.json'))).values() for x in g}
 def age(w):
     s, n = next(iter(w.values()))['id'].split(' '); return dates.get(s, '9999'), s, int(n)
-cards, prints, ids = {}, {}, {}
+old = {}   # card ids already in use never change, even if an older-dated promo print turns up later
+try: old = {k: v['card'] for k, v in json.load(open(os.path.join(here, 'data', 'cards.json'), encoding='utf8'))['prints'].items()}
+except FileNotFoundError: pass
+cards, prints, ids, taken = {}, {}, {}, set()
 for w in sorted(json.load(open(os.path.join(o.deckgym, 'database.json'), encoding='utf8')), key=age):
     kind, v = next(iter(w.items())); sid, no = v['id'].split(' ')
     pid = f'{sid}-{int(no) if int(no) > 0 else 31 + int(no):03d}'   # DeckGym numbers the First Partners Mews -3 to -1; everyone else uses 28 to 30
@@ -46,7 +49,10 @@ for w in sorted(json.load(open(os.path.join(o.deckgym, 'database.json'), encodin
         c = dict(name=v['name'], kind='trainer', trainer=low(v['trainer_card_type']), effect=txt(v['effect']))
     # printed damage signs are derived, so they don't decide whether two prints are the same card
     k = json.dumps({**c, 'attacks': [{**x, 'damage': re.sub(r'\D', '', x['damage'])} for x in c.get('attacks', [])]}, sort_keys=True)
-    cid = ids.setdefault(k, pid); cards.setdefault(cid, c); prints[pid] = dict(card=cid, rarity=v['rarity'])
+    cid = ids.get(k)
+    if not cid:
+        cid = old.get(pid, pid); cid = ids[k] = pid if cid in taken else cid; taken.add(cid)
+    cards.setdefault(cid, c); prints[pid] = dict(card=cid, rarity=v['rarity'])
 sets = [dict(id=SET.get(x['code'], x['code']), name=x['name']['en'], released=x['releaseDate']) for g in json.load(open(os.path.join(o.stats, 'sets.json'))).values() for x in g]
 for sid in dict.fromkeys(p.rsplit('-', 1)[0] for p in prints):
     if sid not in {s['id'] for s in sets}: sets.append(dict(id=sid, name='First Partners' if sid == 'SP1' else sid, released=None))

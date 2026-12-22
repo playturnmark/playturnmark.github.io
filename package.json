@@ -1,12 +1,12 @@
 {
  "name": "turnmark",
- "version": "0.3.0",
+ "version": "0.4.0",
  "private": true,
  "type": "module",
  "scripts": {
   "cards": "python3 tools/build_cards.py",
   "effects": "python3 tools/build_effects.py",
-  "test": "node --experimental-strip-types --test test/formats.test.ts",
+  "test": "node --experimental-strip-types --test test/*.test.ts",
   "site": "node tools/build_site.mjs && python3 -m http.server 8080 -d site"
  },
  "engines": {

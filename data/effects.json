@@ -2,6 +2,2830 @@
  "format": "turnmark-effects",
  "v": 1,
  "effects": {
+  "A1-104": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Thundering Hurricane"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "*",
+              [
+               "num",
+               50
+              ],
+              [
+               "call",
+               "heads",
+               [
+                [
+                 "num",
+                 4
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-106": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Thunder Spear"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damageChosen",
+            "args": [
+             [
+              "num",
+              30
+             ]
+            ],
+            "kw": {
+             "from": [
+              "name",
+              "OPP_ANY"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-001": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "call",
+       "countInPlayWhere",
+       [
+        [
+         "name",
+         "damaged"
+        ]
+       ]
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "healPick",
+        "args": [
+         [
+          "num",
+          20
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-002": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "turnRetreatLess",
+        "args": [
+         [
+          "num",
+          1
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-005": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "deckSize"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "takeRandom",
+        "args": [
+         [
+          "num",
+          1
+         ]
+        ],
+        "kw": {
+         "where": [
+          "name",
+          "isBasic"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-223": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "turnBoost",
+        "args": [
+         [
+          "num",
+          10
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-225": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "oppBenchSize"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "oppSwitch"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C1-127": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "deckSize"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "lookTop",
+        "args": [
+         [
+          "num",
+          3
+         ]
+        ],
+        "kw": {
+         "take": [
+          "num",
+          1
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A3-149": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      "&&",
+      [
+       "bin",
+       ">=",
+       [
+        "name",
+        "countInPlay"
+       ],
+       [
+        "num",
+        2
+       ]
+      ],
+      [
+       "bin",
+       ">=",
+       [
+        "call",
+        "countInPlayWhere",
+        [
+         [
+          "bin",
+          "&&",
+          [
+           "name",
+           "damaged"
+          ],
+          [
+           "call",
+           "typeIs",
+           [
+            [
+             "str",
+             "Colorless"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "num",
+        1
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "scoopUp",
+        "kw": {
+         "where": [
+          "bin",
+          "&&",
+          [
+           "name",
+           "damaged"
+          ],
+          [
+           "call",
+           "typeIs",
+           [
+            [
+             "str",
+             "Colorless"
+            ]
+           ]
+          ]
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C1-126": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      "&&",
+      [
+       "bin",
+       ">=",
+       [
+        "name",
+        "oppBenchSize"
+       ],
+       [
+        "num",
+        1
+       ]
+      ],
+      [
+       "bin",
+       ">=",
+       [
+        "call",
+        "countInPlayWhere",
+        [
+         [
+          "bin",
+          "||",
+          [
+           "bin",
+           "||",
+           [
+            "bin",
+            "||",
+            [
+             "call",
+             "nameIs",
+             [
+              [
+               "str",
+               "Venusaur"
+              ]
+             ]
+            ],
+            [
+             "call",
+             "nameIs",
+             [
+              [
+               "str",
+               "Charizard"
+              ]
+             ]
+            ]
+           ],
+           [
+            "call",
+            "nameIs",
+            [
+             [
+              "str",
+              "Blastoise"
+             ]
+            ]
+           ]
+          ],
+          [
+           "call",
+           "nameIs",
+           [
+            [
+             "str",
+             "Pidgeot"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "num",
+        1
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "gustWhere"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A3-144": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "rareCandy"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C2-083": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      "&&",
+      [
+       "call",
+       "activeNameIs",
+       [
+        [
+         "str",
+         "Lugia ex"
+        ]
+       ]
+      ],
+      [
+       "bin",
+       ">=",
+       [
+        "call",
+        "energyInDiscard",
+        [
+         [
+          "str",
+          "Water"
+         ]
+        ]
+       ],
+       [
+        "num",
+        1
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "attachFromDiscard",
+        "args": [
+         [
+          "num",
+          2
+         ]
+        ],
+        "kw": {
+         "energyType": [
+          "str",
+          "Water"
+         ],
+         "to": [
+          "name",
+          "ACTIVE"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A4-151": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "call",
+       "benchEnergy",
+       [
+        [
+         "str",
+         "Fire|Water|Lightning"
+        ]
+       ]
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "moveEnergy",
+        "kw": {
+         "energyType": [
+          "str",
+          "Fire|Water|Lightning"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A2b-070": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "call",
+       "countInPlayWhere",
+       [
+        [
+         "bin",
+         "||",
+         [
+          "name",
+          "damaged"
+         ],
+         [
+          "name",
+          "hasCondition"
+         ]
+        ]
+       ]
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "healPick",
+        "args": [
+         [
+          "num",
+          30
+         ]
+        ],
+        "kw": {
+         "cure": [
+          "num",
+          1
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-225": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "shuffleHandDraw",
+        "args": [
+         [
+          "name",
+          "oppHandSize"
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A2-150": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "call",
+       "countOppWhere",
+       [
+        [
+         "bin",
+         "&&",
+         [
+          "name",
+          "damaged"
+         ],
+         [
+          "not",
+          [
+           "name",
+           "isActive"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "gustWhere",
+        "kw": {
+         "where": [
+          "name",
+          "damaged"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B2-145": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "call",
+       "countInPlayWhere",
+       [
+        [
+         "bin",
+         "&&",
+         [
+          "name",
+          "damaged"
+         ],
+         [
+          "name",
+          "isActive"
+         ]
+        ]
+       ]
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "healActive",
+        "args": [
+         [
+          "num",
+          20
+         ]
+        ]
+       },
+       {
+        "name": "if",
+        "args": [
+         [
+          "bin",
+          ">",
+          [
+           "name",
+           "healed"
+          ],
+          [
+           "num",
+           0
+          ]
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "bin",
+              "==",
+              [
+               "call",
+               "heads",
+               [
+                [
+                 "num",
+                 1
+                ]
+               ]
+              ],
+              [
+               "num",
+               1
+              ]
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "returnThis"
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C2-085": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "deckSize"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "takeRandom",
+        "args": [
+         [
+          "num",
+          2
+         ]
+        ],
+        "kw": {
+         "where": [
+          "bin",
+          "&&",
+          [
+           "name",
+           "isBasic"
+          ],
+          [
+           "call",
+           "typeIs",
+           [
+            [
+             "str",
+             "Lightning"
+            ]
+           ]
+          ]
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1a-068": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "deckSize"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "takeRandom",
+        "args": [
+         [
+          "num",
+          2
+         ]
+        ],
+        "kw": {
+         "where": [
+          "bin",
+          "||",
+          [
+           "bin",
+           "||",
+           [
+            "call",
+            "nameIs",
+            [
+             [
+              "str",
+              "Magneton"
+             ]
+            ]
+           ],
+           [
+            "call",
+            "nameIs",
+            [
+             [
+              "str",
+              "Heliolisk"
+             ]
+            ]
+           ]
+          ],
+          [
+           "call",
+           "nameIs",
+           [
+            [
+             "str",
+             "Clemont's Backpack"
+            ]
+           ]
+          ]
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3a-073": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      "&&",
+      [
+       "bin",
+       ">=",
+       [
+        "name",
+        "countInPlay"
+       ],
+       [
+        "num",
+        2
+       ]
+      ],
+      [
+       "bin",
+       ">=",
+       [
+        "call",
+        "countInPlayWhere",
+        [
+         [
+          "name",
+          "isFuture"
+         ]
+        ]
+       ],
+       [
+        "num",
+        1
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "shuffleIntoDeck",
+        "kw": {
+         "where": [
+          "name",
+          "isFuture"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-217": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      "&&",
+      [
+       "call",
+       "activeIsType",
+       [
+        [
+         "str",
+         "Fire"
+        ]
+       ]
+      ],
+      [
+       "bin",
+       ">=",
+       [
+        "call",
+        "energyInDiscard",
+        [
+         [
+          "str",
+          "Fire"
+         ]
+        ]
+       ],
+       [
+        "num",
+        1
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "attachFromDiscard",
+        "args": [
+         [
+          "num",
+          1
+         ]
+        ],
+        "kw": {
+         "energyType": [
+          "str",
+          "Fire"
+         ],
+         "to": [
+          "name",
+          "ACTIVE"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-149": [
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "turnBoost",
+        "args": [
+         [
+          "num",
+          30
+         ]
+        ],
+        "kw": {
+         "type": [
+          "str",
+          "Fighting"
+         ],
+         "vs": [
+          "str",
+          "ex"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-147": [
+   {
+    "name": "requires",
+    "args": [
+     [
+      "bin",
+      ">=",
+      [
+       "name",
+       "toolsOrStadium"
+      ],
+      [
+       "num",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "onPlay",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "discardToolOrStadium"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B4-148": [
+   {
+    "name": "when",
+    "args": [
+     [
+      "name",
+      "TURN_END"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "if",
+        "args": [
+         [
+          "bin",
+          "&&",
+          [
+           "name",
+           "selfIsActive"
+          ],
+          [
+           "call",
+           "selfIsType",
+           [
+            [
+             "str",
+             "Darkness"
+            ]
+           ]
+          ]
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "damageOppActive",
+            "args": [
+             [
+              "num",
+              10
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A2-147": [
+   {
+    "name": "hpBonus",
+    "args": [
+     [
+      "num",
+      20
+     ]
+    ]
+   }
+  ],
+  "B3b-064": [
+   {
+    "name": "retreatLess",
+    "args": [
+     [
+      "num",
+      1
+     ]
+    ],
+    "kw": {
+     "where": [
+      "name",
+      "isBasic"
+     ]
+    }
+   }
+  ],
+  "B3-148": [
+   {
+    "name": "when",
+    "args": [
+     [
+      "name",
+      "KNOCKED_OUT"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "drawUntil",
+        "args": [
+         [
+          "num",
+          5
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B2b-069": [
+   {
+    "name": "when",
+    "args": [
+     [
+      "name",
+      "TURN_END"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "drawUntil",
+        "args": [
+         [
+          "num",
+          3
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B4-155": [
+   {
+    "name": "oncePerTurn"
+   },
+   {
+    "name": "requires",
+    "args": [
+     [
+      "name",
+      "hasZoneEnergy"
+     ]
+    ]
+   },
+   {
+    "name": "onActivate",
+    "args": [
+     [
+      "block",
+      [
+       {
+        "name": "skipZoneEnergy"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-154": [
+   {
+    "name": "boostDamage",
+    "args": [
+     [
+      "num",
+      20
+     ]
+    ],
+    "kw": {
+     "type": [
+      "str",
+      "Fighting"
+     ],
+     "vs": [
+      "str",
+      "ex"
+     ]
+    }
+   }
+  ],
+  "B2-153": [
+   {
+    "name": "boostDamage",
+    "args": [
+     [
+      "num",
+      10
+     ]
+    ],
+    "kw": {
+     "where": [
+      "name",
+      "isStage1"
+     ]
+    }
+   }
+  ],
+  "C1-031": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Aqua Charge"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "oncePerTurn"
+       },
+       {
+        "name": "onActivate",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "attachFromZone",
+            "args": [
+             [
+              "num",
+              1
+             ]
+            ],
+            "kw": {
+             "energyType": [
+              "str",
+              "Water"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A4a-020": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Legendary Pulse"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "TURN_END"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "name",
+              "selfIsActive"
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "draw",
+                "args": [
+                 [
+                  "num",
+                  1
+                 ]
+                ]
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Crystal Waltz"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "*",
+              [
+               "num",
+               20
+              ],
+              [
+               "name",
+               "allBenchSize"
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C2-079": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Sea Guardian's Storm"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              200
+             ]
+            ]
+           },
+           {
+            "name": "discardEnergy",
+            "args": [
+             [
+              "name",
+              "ALL"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-089": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Water Shuriken"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "oncePerTurn"
+       },
+       {
+        "name": "onActivate",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damageChosen",
+            "args": [
+             [
+              "num",
+              20
+             ]
+            ],
+            "kw": {
+             "from": [
+              "name",
+              "OPP_ANY"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-157": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Roar in Unison"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "oncePerTurn"
+       },
+       {
+        "name": "onActivate",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "attachFromZone",
+            "args": [
+             [
+              "num",
+              2
+             ]
+            ],
+            "kw": {
+             "energyType": [
+              "str",
+              "Darkness"
+             ]
+            }
+           },
+           {
+            "name": "damageSelf",
+            "args": [
+             [
+              "num",
+              30
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Hyper Ray"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              130
+             ]
+            ]
+           },
+           {
+            "name": "discardEnergy",
+            "args": [
+             [
+              "name",
+              "ALL"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-115": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Villainous Delivery"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "activeRetreatLess",
+        "args": [
+         [
+          "num",
+          1
+         ]
+        ],
+        "kw": {
+         "where": [
+          "call",
+          "typeIs",
+          [
+           [
+            "str",
+            "Darkness"
+           ]
+          ]
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-151": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Darkness Claw"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              80
+             ]
+            ]
+           },
+           {
+            "name": "oppHandDiscard",
+            "args": [
+             [
+              "num",
+              1
+             ]
+            ],
+            "kw": {
+             "where": [
+              "name",
+              "isSupporter"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-B-095": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Bad Dreams"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "EVERY_TURN_END"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "name",
+              "oppActiveAsleep"
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "damageOppActive",
+                "args": [
+                 [
+                  "num",
+                  20
+                 ]
+                ]
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Dark Slumber"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              40
+             ]
+            ]
+           },
+           {
+            "name": "applyStatus",
+            "args": [
+             [
+              "name",
+              "ASLEEP"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A1-098": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Volt Charge"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "oncePerTurn"
+       },
+       {
+        "name": "onActivate",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "attachFromZone",
+            "args": [
+             [
+              "num",
+              1
+             ]
+            ],
+            "kw": {
+             "energyType": [
+              "str",
+              "Lightning"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1a-026": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Mirror Shot"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              90
+             ]
+            ]
+           },
+           {
+            "name": "addEffect",
+            "args": [
+             [
+              "name",
+              "ATTACK_FLIP"
+             ]
+            ],
+            "kw": {
+             "on": [
+              "name",
+              "OPP_ACTIVE"
+             ],
+             "turns": [
+              "num",
+              1
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3a-019": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Legendary Drive"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "optional"
+       },
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "PLAYED_FROM_HAND"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "switchSelfIn"
+           },
+           {
+            "name": "moveAllEnergyToSelf"
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Hadron Ray"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "+",
+              [
+               "num",
+               20
+              ],
+              [
+               "bin",
+               "*",
+               [
+                "num",
+                20
+               ],
+               [
+                "call",
+                "energyOnSelf",
+                [
+                 [
+                  "str",
+                  "Lightning"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-074": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Thunderclap Flash"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "TURN_END"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "name",
+              "myFirstTurn"
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "attachFromZone",
+                "args": [
+                 [
+                  "num",
+                  1
+                 ]
+                ],
+                "kw": {
+                 "energyType": [
+                  "str",
+                  "Lightning"
+                 ]
+                }
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B2b-008": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Ignition"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "optional"
+       },
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "EVOLVED"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "call",
+              "activeIsType",
+              [
+               [
+                "str",
+                "Fire"
+               ]
+              ]
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "attachFromZone",
+                "args": [
+                 [
+                  "num",
+                  1
+                 ]
+                ],
+                "kw": {
+                 "energyType": [
+                  "str",
+                  "Fire"
+                 ],
+                 "to": [
+                  "name",
+                  "ACTIVE"
+                 ]
+                }
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "C1-018": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Flame Aura"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "ZONE_ENERGY"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "bin",
+              "==",
+              [
+               "name",
+               "attachedType"
+              ],
+              [
+               "str",
+               "Fire"
+              ]
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "damageOppActive",
+                "args": [
+                 [
+                  "num",
+                  30
+                 ]
+                ]
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "P-A-110": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Legendary Pulse"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "when",
+        "args": [
+         [
+          "name",
+          "TURN_END"
+         ],
+         [
+          "block",
+          [
+           {
+            "name": "if",
+            "args": [
+             [
+              "name",
+              "selfIsActive"
+             ],
+             [
+              "block",
+              [
+               {
+                "name": "draw",
+                "args": [
+                 [
+                  "num",
+                  1
+                 ]
+                ]
+               }
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Blazing Beatdown"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "+",
+              [
+               "num",
+               60
+              ],
+              [
+               "call",
+               "ifElse",
+               [
+                [
+                 "bin",
+                 ">=",
+                 [
+                  "call",
+                  "extraEnergy",
+                  [
+                   [
+                    "str",
+                    "Fire"
+                   ]
+                  ]
+                 ],
+                 [
+                  "num",
+                  2
+                 ]
+                ],
+                [
+                 "num",
+                 60
+                ],
+                [
+                 "num",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-079": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Fighting Fist"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "+",
+              [
+               "num",
+               10
+              ],
+              [
+               "call",
+               "ifElse",
+               [
+                [
+                 "name",
+                 "oppActiveIsEx"
+                ],
+                [
+                 "num",
+                 30
+                ],
+                [
+                 "num",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3-081": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Fighting Pulse"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "+",
+              [
+               "num",
+               90
+              ],
+              [
+               "call",
+               "ifElse",
+               [
+                [
+                 "bin",
+                 ">=",
+                 [
+                  "call",
+                  "extraEnergy",
+                  [
+                   [
+                    "str",
+                    "Fighting"
+                   ]
+                  ]
+                 ],
+                 [
+                  "num",
+                  1
+                 ]
+                ],
+                [
+                 "num",
+                 50
+                ],
+                [
+                 "num",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A2-092": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Fighting Coach"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "boostDamage",
+        "args": [
+         [
+          "num",
+          20
+         ]
+        ],
+        "kw": {
+         "type": [
+          "str",
+          "Fighting"
+         ]
+        }
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A4-102": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Piercing Spin"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              20
+             ]
+            ]
+           },
+           {
+            "name": "damageChosen",
+            "args": [
+             [
+              "num",
+              20
+             ]
+            ],
+            "kw": {
+             "from": [
+              "name",
+              "OPP_BENCH"
+             ]
+            }
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-196": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Sing"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "applyStatus",
+            "args": [
+             [
+              "name",
+              "ASLEEP"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-102": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Mega Harmony"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "bin",
+              "+",
+              [
+               "num",
+               40
+              ],
+              [
+               "bin",
+               "*",
+               [
+                "num",
+                30
+               ],
+               [
+                "name",
+                "benchSize"
+               ]
+              ]
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-184": [
+   {
+    "name": "ability",
+    "args": [
+     [
+      "str",
+      "Boosted Evolution"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "evolveEarly"
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B3a-020": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Hypnoblast"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              40
+             ]
+            ]
+           },
+           {
+            "name": "applyStatus",
+            "args": [
+             [
+              "name",
+              "ASLEEP"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "A4a-059": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Sleepy Lullaby"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              10
+             ]
+            ]
+           },
+           {
+            "name": "applyStatus",
+            "args": [
+             [
+              "name",
+              "ASLEEP"
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
+  "B1-109": [
+   {
+    "name": "move",
+    "args": [
+     [
+      "str",
+      "Jingly Noise"
+     ],
+     [
+      "block",
+      [
+       {
+        "name": "onAttack",
+        "args": [
+         [
+          "block",
+          [
+           {
+            "name": "damage",
+            "args": [
+             [
+              "num",
+              10
+             ]
+            ]
+           },
+           {
+            "name": "itemLock"
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  ],
   "A1-033": [
    {
     "name": "move",

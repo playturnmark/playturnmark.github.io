@@ -40,6 +40,7 @@ function face(p, q = "small") {
 }
 
 // ---------- decks
+let play = null; const presets = await fetch("presets.json").then(r => r.json());
 const KEY = "turnmark.v1", SAMPLE = { name:"Lightning sample", energy:["lightning"], cards:[["A1-096",2],["A1-104",2],["A1-105",2],["A1-106",2],["P-A-007",2],["P-A-005",2],["A1-223",2],["A1-225",2],["P-A-001",2],["P-A-002",2]] };
 const okDeck = d => d && typeof d.name === "string" && Array.isArray(d.energy) && Array.isArray(d.cards);
 let store = { decks: [SAMPLE], at: 0 }, past = [];
@@ -60,7 +61,7 @@ function add(p, n) {
 const step = p => `<button data-less="${p}" aria-label="Remove one ${esc(cardOf(p).name)}" ${copies(p) ? "" : "disabled"}>−</button><span>${copies(p)}</span><button data-add="${p}" aria-label="Add one ${esc(cardOf(p).name)}" ${canAdd(p) ? "" : "disabled"}>+</button>`;
 function drawDeck() {
   const d = deck(), n = total(), sum = k => d.cards.filter(([p]) => k(cardOf(p))).reduce((a, x) => a + x[1], 0);
-  $("count").textContent = `${n}/20`; $("pick").innerHTML = store.decks.map((x, i) => `<option value="${i}" ${i === store.at ? "selected" : ""}>${esc(x.name || "Untitled deck")}</option>`).join("");
+  $("count").textContent = `${n}/20`; $("pick").innerHTML = store.decks.map((x, i) => `<option value="${i}" ${i === store.at ? "selected" : ""}>${esc(x.name || "Untitled deck")}</option>`).join("") + `<optgroup label="Add a top deck">${presets.decks.map((x, i) => `<option value="m${i}">${esc(x.name)}</option>`).join("")}</optgroup>`;
   if ($("name").value !== d.name) $("name").value = d.name;
   $("bar").firstChild.style.width = Math.min(100, n * 5) + "%";
   $("sum").textContent = `${n} of 20 cards · ${sum(c => c.kind === "pokemon")} Pokémon (${sum(c => c.stage === "basic")} Basic) · ${sum(c => c.kind === "trainer")} Trainer`;
@@ -122,14 +123,14 @@ const drawHand = () => { $("drawn").innerHTML = hand.map(p => `<button class="op
 
 // ---------- sharing
 const framed = window.top !== window.self; if (framed) { $("s-link").hidden = true; $("s-code").classList.add("go"); }
-const copy = async (t, what) => { try { await navigator.clipboard.writeText(t); say(`${what} copied.`); } catch { $("i-text").value = t; $("i-err").textContent = "Copying is blocked here. Select the text and copy it."; $("imp").showModal(); $("i-text").select(); } };
+const copy = async (t, what, at = "said") => { try { await navigator.clipboard.writeText(t); $(at).textContent = `${what} copied.`; } catch { $("i-text").value = t; $("i-err").textContent = "Copying is blocked here. Select the text and copy it."; $("imp").showModal(); $("i-text").select(); } };
 function take(raw) {
   const t = raw.trim(), code = /#d-([\w-]+)/.exec(t)?.[1] ?? (/^1[\w-]+$/.test(t) ? t : null), d = code ? decodeDeck(code) : fromText(t);
   if (!d.cards.length) throw new Error("No cards found in that text.");
   const bad = d.cards.find(([p, n]) => !db.prints[p] || !(n > 0)); if (bad) throw new Error(`There's no card ${bad[0]}.`);
   change(() => { store.decks.push(d); store.at = store.decks.length - 1; });
 }
-const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); if (v === "hand" && !hand) newHand(); };
+const view = v => { document.body.dataset.v = v; document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); if (v === "hand" && !hand) newHand(); if (v === "play") play?.fill(); };
 
 // ---------- events
 document.addEventListener("click", e => {
@@ -140,7 +141,7 @@ document.addEventListener("click", e => {
 let wait; $("q").oninput = () => { clearTimeout(wait); wait = setTimeout(search, 120); };
 for (const f of ["kind", "type", "set", "sort", "art"]) $("f-" + f).onchange = search;
 $("more").onclick = more; $("d-x").onclick = () => $("dlg").close(); $("i-x").onclick = () => $("imp").close();
-$("pick").onchange = e => { store.at = +e.target.value; save(); drawDeck(); };
+$("pick").onchange = e => { const v = e.target.value; if (v[0] === "m") { const { name, energy, cards } = structuredClone(presets.decks[+v.slice(1)]); change(() => { store.decks.push({ name, energy, cards }); store.at = store.decks.length - 1; }); return say(`${name} added to your decks. ${presets.decks[+v.slice(1)].source}.`); } store.at = +e.target.value; save(); drawDeck(); };
 $("name").onchange = e => change(() => { deck().name = e.target.value.trim() || "Untitled deck"; });
 $("new").onclick = () => { change(() => { store.decks.push({ name: "New deck", energy: [], cards: [] }); store.at = store.decks.length - 1; }); say("New deck started."); };
 $("copy").onclick = () => change(() => { const d = structuredClone(deck()); d.name += " copy"; store.decks.push(d); store.at = store.decks.length - 1; });
@@ -152,5 +153,6 @@ $("i-go").onclick = () => { try { take($("i-text").value); $("imp").close(); vie
 $("h-new").onclick = newHand; $("h-draw").onclick = () => { if (pile.length) { hand.push(pile.shift()); drawHand(); } };
 
 view("cards"); drawDeck(); search();
-function fromLink() { if (/^#d-/.test(location.hash)) { try { take(location.hash); view("deck"); say("Shared deck opened and saved to your decks."); } catch { say("That deck link is damaged."); view("deck"); } history.replaceState(null, "", location.pathname); } }
+play = await (await import("./play.js")).start({ db, esc, chip, cap, face, picture, cardOf, detail, myDecks: () => store.decks, presets, copy, view });
+function fromLink() { const g = /^#g-([\w.-]+)(?:~(\d+))?$/.exec(location.hash); if (g) { view("play"); play.open(g[1], g[2] === undefined ? null : +g[2]); history.replaceState(null, "", location.pathname); return; } if (/^#d-/.test(location.hash)) { try { take(location.hash); view("deck"); say("Shared deck opened and saved to your decks."); } catch { say("That deck link is damaged."); view("deck"); } history.replaceState(null, "", location.pathname); } }
 fromLink(); addEventListener("hashchange", fromLink);

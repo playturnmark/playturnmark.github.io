@@ -47,5 +47,5 @@ test("replay: open any turn", () => {
 test("replay: hidden cards stay hidden, and it exports a battle log", () => {
   assert.ok(!JSON.stringify(events.map(e => redact(e, 1)).filter(e => e.p === 2 && ["hand", "draw"].includes(e.t))).includes("A1-"));
   const log = toBattleLog({ events } as Replay).trim().split("\n");
-  assert.equal(log.length, events.filter(e => e.t !== "damage").length);
+  assert.equal(log.length, events.length);
 });
